@@ -1,0 +1,64 @@
+{
+  "_about": "Fighter and Champion.",
+
+  "srd:feature/fighter-fighting-style": [
+    { "type": "feat", "choose": { "category": ["fighting-style"], "recommended": ["srd:feat/defense"] }, "change": "levelUp" }
+  ],
+  "srd:feature/fighter-second-wind": [
+    { "type": "resource", "id": "secondWind", "name": "Second Wind", "max": "col.secondWind",
+      "recharge": [{ "on": "short", "amount": 1 }, { "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Second Wind", "cost": "bonusAction", "uses": "secondWind",
+      "text": "Regain 1d10 + your Fighter level Hit Points." }
+  ],
+  "srd:feature/fighter-weapon-mastery": [
+    { "type": "weaponMastery", "count": "col.weaponMastery", "from": "simpleOrMartial", "change": "longRest" }
+  ],
+  "srd:feature/fighter-action-surge": [
+    { "type": "resource", "id": "actionSurge", "name": "Action Surge", "max": { "byLevel": { "2": 1, "17": 2 } },
+      "recharge": [{ "on": "short", "amount": "all" }, { "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Action Surge", "cost": "free", "uses": "actionSurge",
+      "text": "Take one additional action (not the Magic action); once per turn." }
+  ],
+  "srd:feature/fighter-tactical-mind": [
+    { "type": "action", "name": "Tactical Mind", "cost": "free", "uses": "secondWind",
+      "text": "After failing an ability check, add 1d10; not expended if it still fails." }
+  ],
+  "srd:feature/fighter-fighter-subclass": [{ "type": "subclass" }],
+  "srd:feature/fighter-ability-score-improvement": [
+    { "type": "feat", "choose": { "default": "srd:feat/ability-score-improvement" }, "atLevels": [4, 6, 8, 12, 14, 16] }
+  ],
+  "srd:feature/fighter-extra-attack": [{ "type": "extraAttack", "attacks": 2 }],
+  "srd:feature/fighter-tactical-shift": [
+    { "type": "text", "text": "When you use Second Wind as a Bonus Action, move up to half your Speed without provoking Opportunity Attacks." }
+  ],
+  "srd:feature/fighter-indomitable": [
+    { "type": "resource", "id": "indomitable", "name": "Indomitable", "max": { "byLevel": { "9": 1, "13": 2, "17": 3 } },
+      "recharge": [{ "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Indomitable", "cost": "free", "uses": "indomitable",
+      "text": "Reroll a failed saving throw with a bonus equal to your Fighter level; use the new roll." }
+  ],
+  "srd:feature/fighter-tactical-master": [
+    { "type": "text", "text": "Replace a weapon's mastery property with Push, Sap or Slow for an attack." }
+  ],
+  "srd:feature/fighter-two-extra-attacks": [{ "type": "extraAttack", "attacks": 3 }],
+  "srd:feature/fighter-studied-attacks": [
+    { "type": "text", "text": "After missing a creature, Advantage on your next attack roll against it before the end of your next turn." }
+  ],
+  "srd:feature/fighter-epic-boon": [{ "type": "feat", "choose": { "recommended": ["srd:feat/boon-of-combat-prowess"] } }],
+  "srd:feature/fighter-three-extra-attacks": [{ "type": "extraAttack", "attacks": 4 }],
+
+  "srd:feature/champion-improved-critical": [{ "type": "critRange", "min": 19, "attacks": "weaponOrUnarmed" }],
+  "srd:feature/champion-remarkable-athlete": [
+    { "type": "advantage", "on": ["initiative", "skill:athletics"] },
+    { "type": "text", "text": "After scoring a Critical Hit, move up to half your Speed without provoking Opportunity Attacks." }
+  ],
+  "srd:feature/champion-additional-fighting-style": [{ "type": "feat", "choose": { "category": ["fighting-style"] } }],
+  "srd:feature/champion-heroic-warrior": [
+    { "type": "text", "text": "In combat, gain Heroic Inspiration at the start of your turn if you don't have it." }
+  ],
+  "srd:feature/champion-superior-critical": [{ "type": "critRange", "min": 18, "attacks": "weaponOrUnarmed" }],
+  "srd:feature/champion-survivor": [
+    { "type": "advantage", "on": ["deathSave"] },
+    { "type": "text", "text": "A Death Saving Throw of 18–20 counts as a 20. While Bloodied with at least 1 Hit Point, regain 5 + CON modifier Hit Points at the start of each turn." }
+  ]
+}

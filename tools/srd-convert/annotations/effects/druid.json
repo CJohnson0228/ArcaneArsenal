@@ -1,0 +1,137 @@
+{
+  "_about": "Druid and Circle of the Land.",
+
+  "srd:feature/druid-spellcasting": [
+    { "type": "spellcasting", "ability": "wis", "progression": "full", "list": "srd:class/druid",
+      "cantrips": "col.cantrips", "prepared": "col.preparedSpells", "changePrepared": "longRest",
+      "focus": ["srd:item/druidic-focus"] }
+  ],
+  "srd:feature/druid-druidic": [
+    { "type": "proficiency", "kind": "language", "ids": ["srd:language/druidic"] },
+    { "type": "grantSpell", "spell": "srd:spell/speak-with-animals", "mode": "alwaysPrepared" }
+  ],
+  "srd:feature/druid-primal-order": [
+    { "type": "choice", "id": "primalOrder", "name": "Primal Order", "options": [
+      { "id": "magician", "name": "Magician", "effects": [
+        { "type": "grantSpell", "mode": "known", "choose": { "count": 1, "list": ["srd:class/druid"], "level": 0 },
+          "ability": "class", "note": "An extra Druid cantrip." },
+        { "type": "rollBonus", "on": ["skill:arcana", "skill:nature"], "amount": "max(1, wis)" } ] },
+      { "id": "warden", "name": "Warden", "effects": [
+        { "type": "proficiency", "kind": "weapon", "ids": ["martial"] },
+        { "type": "proficiency", "kind": "armor", "ids": ["medium"] } ] }
+    ] }
+  ],
+  "srd:feature/druid-wild-shape": [
+    { "type": "resource", "id": "wildShape", "name": "Wild Shape", "max": "col.wildShape",
+      "recharge": [
+        { "on": "short", "amount": 1 }, { "on": "long", "amount": "all" },
+        { "on": "initiative", "amount": 1, "until": 1, "when": { "classLevel": 20 } }
+      ],
+      "note": "Archdruid (level 20): on Initiative with no uses left, regain one." },
+    { "type": "choice", "id": "wildShapeForms", "name": "Known Beast forms",
+      "count": { "byLevel": { "2": 4, "4": 6, "8": 8 } }, "from": "monsters:beast", "change": "longRest",
+      "note": "Max CR 1/4 (level 2), 1/2 (level 4), 1 (level 8); a Fly Speed only from level 8." },
+    { "type": "toggle", "id": "wildShaped", "name": "Wild Shape", "action": "bonusAction", "spend": "wildShape",
+      "duration": "half your Druid level in hours",
+      "effects": [{ "type": "text", "text": "Use the chosen Beast form's statistics (see Wild Shape for what you keep)." }] }
+  ],
+  "srd:feature/druid-wild-companion": [
+    { "type": "grantSpell", "spell": "srd:spell/find-familiar", "mode": "resource", "resource": "wildShape", "noComponents": true,
+      "note": "Or expend a spell slot. The familiar is Fey and disappears when you finish a Long Rest." }
+  ],
+  "srd:feature/druid-druid-subclass": [{ "type": "subclass" }],
+  "srd:feature/druid-ability-score-improvement": [
+    { "type": "feat", "choose": { "default": "srd:feat/ability-score-improvement" }, "atLevels": [4, 8, 12, 16] }
+  ],
+  "srd:feature/druid-wild-resurgence": [
+    { "type": "action", "name": "Regain Wild Shape", "cost": "free",
+      "text": "Once per turn with no Wild Shape uses left: expend a spell slot to regain one." },
+    { "type": "resource", "id": "wildResurgence", "name": "Wild Resurgence spell slot", "max": 1,
+      "recharge": [{ "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Wild Shape into a level 1 slot", "cost": "free", "uses": "wildResurgence",
+      "text": "Expend a use of Wild Shape to gain a level 1 spell slot." }
+  ],
+  "srd:feature/druid-elemental-fury": [
+    { "type": "choice", "id": "elementalFury", "name": "Elemental Fury", "options": [
+      { "id": "potent-spellcasting", "name": "Potent Spellcasting", "effects": [
+        { "type": "damageBonus", "amount": "wis", "attacks": "cantrip", "note": "Druid cantrips." } ] },
+      { "id": "primal-strike", "name": "Primal Strike", "effects": [
+        { "type": "damageBonus", "amount": { "byLevel": { "7": "1d8", "15": "2d8" } }, "attacks": "weapon", "oncePerTurn": true,
+          "note": "Cold, Fire, Lightning or Thunder (choose on a hit); also a Beast form's attacks." } ] }
+    ] }
+  ],
+  "srd:feature/druid-improved-elemental-fury": [
+    { "type": "text", "when": { "choice": "elementalFury=potent-spellcasting" },
+      "text": "Druid cantrips with a range of 10 feet or more gain 300 feet of range." },
+    { "type": "text", "when": { "choice": "elementalFury=primal-strike" }, "text": "Primal Strike deals 2d8 (applied by Elemental Fury)." }
+  ],
+  "srd:feature/druid-beast-spells": [
+    { "type": "text", "when": { "toggle": "wildShaped" },
+      "text": "You can cast spells, except those with a costly or consumed Material component." }
+  ],
+  "srd:feature/druid-epic-boon": [{ "type": "feat", "choose": { "recommended": ["srd:feat/boon-of-dimensional-travel"] } }],
+  "srd:feature/druid-archdruid": [
+    { "type": "resource", "id": "natureMagician", "name": "Nature Magician", "max": 1, "recharge": [{ "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Nature Magician", "cost": "free", "uses": "natureMagician",
+      "text": "Convert Wild Shape uses into one spell slot, 2 spell levels per use." },
+    { "type": "text", "text": "Evergreen Wild Shape is applied by Wild Shape. Longevity: you age one year per ten." }
+  ],
+
+  "srd:feature/circle-of-the-land-circle-of-the-land-spells": [
+    { "type": "choice", "id": "landType", "name": "Land type", "change": "longRest", "options": [
+      { "id": "arid", "name": "Arid", "effects": [
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/blur" },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/burning-hands" },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/fire-bolt" },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/fireball", "when": { "classLevel": 5 } },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/blight", "when": { "classLevel": 7 } },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/wall-of-stone", "when": { "classLevel": 9 } } ] },
+      { "id": "polar", "name": "Polar", "effects": [
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/fog-cloud" },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/hold-person" },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/ray-of-frost" },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/sleet-storm", "when": { "classLevel": 5 } },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/ice-storm", "when": { "classLevel": 7 } },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/cone-of-cold", "when": { "classLevel": 9 } } ] },
+      { "id": "temperate", "name": "Temperate", "effects": [
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/misty-step" },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/shocking-grasp" },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/sleep" },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/lightning-bolt", "when": { "classLevel": 5 } },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/freedom-of-movement", "when": { "classLevel": 7 } },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/tree-stride", "when": { "classLevel": 9 } } ] },
+      { "id": "tropical", "name": "Tropical", "effects": [
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/acid-splash" },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/ray-of-sickness" },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/web" },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/stinking-cloud", "when": { "classLevel": 5 } },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/polymorph", "when": { "classLevel": 7 } },
+        { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/insect-plague", "when": { "classLevel": 9 } } ] }
+    ] }
+  ],
+  "srd:feature/circle-of-the-land-lands-aid": [
+    { "type": "attack", "name": "Land’s Aid", "kind": "save", "save": "con", "dc": "8 + wis + pb", "uses": "wildShape",
+      "damage": { "dice": { "byLevel": { "3": "2d6", "10": "3d6", "14": "4d6" } }, "type": "necrotic" },
+      "range": "10-foot-radius Sphere within 60 feet",
+      "note": "Magic action; half damage on a success. One creature in the area regains the same dice in Hit Points." }
+  ],
+  "srd:feature/circle-of-the-land-natural-recovery": [
+    { "type": "resource", "id": "naturalRecoveryCast", "name": "Natural Recovery: free Circle spell", "max": 1,
+      "recharge": [{ "on": "long", "amount": "all" }] },
+    { "type": "resource", "id": "naturalRecoverySlots", "name": "Natural Recovery: recover slots", "max": 1,
+      "recharge": [{ "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Natural Recovery (slots)", "cost": "none", "uses": "naturalRecoverySlots",
+      "text": "On a Short Rest, recover spell slots totalling up to half your Druid level (round up), none of level 6+." }
+  ],
+  "srd:feature/circle-of-the-land-natures-ward": [
+    { "type": "conditionImmunity", "conditions": ["poisoned"] },
+    { "type": "resistance", "damage": ["fire"], "when": { "choice": "landType=arid" } },
+    { "type": "resistance", "damage": ["cold"], "when": { "choice": "landType=polar" } },
+    { "type": "resistance", "damage": ["lightning"], "when": { "choice": "landType=temperate" } },
+    { "type": "resistance", "damage": ["poison"], "when": { "choice": "landType=tropical" } }
+  ],
+  "srd:feature/circle-of-the-land-natures-sanctuary": [
+    { "type": "action", "name": "Nature’s Sanctuary", "cost": "magicAction", "uses": "wildShape",
+      "text": "A 15-foot Cube within 120 feet for 1 minute: you and allies have Half Cover; allies gain your Nature's Ward Resistance." }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "_about": "Paladin and Oath of Devotion. Aura effects also reach allies in the aura; the sheet shows the paladin's side.",
+
+  "srd:feature/paladin-lay-on-hands": [
+    { "type": "resource", "id": "layOnHands", "name": "Lay On Hands pool", "max": "5 * level.paladin",
+      "recharge": [{ "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Lay On Hands", "cost": "bonusAction", "uses": "layOnHands",
+      "text": "Touch a creature and restore Hit Points from the pool; 5 points remove the Poisoned condition (and, from level 14, Blinded, Charmed, Deafened, Frightened, Paralyzed or Stunned)." }
+  ],
+  "srd:feature/paladin-spellcasting": [
+    { "type": "spellcasting", "ability": "cha", "progression": "half", "list": "srd:class/paladin",
+      "prepared": "col.preparedSpells", "changePrepared": "longRest", "focus": ["srd:item/holy-symbol"] }
+  ],
+  "srd:feature/paladin-weapon-mastery": [
+    { "type": "weaponMastery", "count": 2, "from": "any", "change": "longRest", "note": "Weapons you're proficient with." }
+  ],
+  "srd:feature/paladin-fighting-style": [
+    { "type": "choice", "id": "paladinFightingStyle", "name": "Fighting Style", "options": [
+      { "id": "feat", "name": "Fighting Style feat", "effects": [{ "type": "feat", "choose": { "category": ["fighting-style"] } }] },
+      { "id": "blessed-warrior", "name": "Blessed Warrior", "effects": [
+        { "type": "grantSpell", "mode": "known", "choose": { "count": 2, "list": ["srd:class/cleric"], "level": 0 }, "ability": "cha",
+          "note": "They count as Paladin spells; replace one whenever you gain a Paladin level." } ] }
+    ] }
+  ],
+  "srd:feature/paladin-paladins-smite": [
+    { "type": "grantSpell", "spell": "srd:spell/divine-smite", "mode": "alwaysPrepared" },
+    { "type": "grantSpell", "spell": "srd:spell/divine-smite", "mode": "perLongRest", "uses": 1, "note": "Once without a spell slot." }
+  ],
+  "srd:feature/paladin-channel-divinity": [
+    { "type": "resource", "id": "paladinChannelDivinity", "name": "Channel Divinity", "max": "col.channelDivinity",
+      "recharge": [{ "on": "short", "amount": 1 }, { "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Divine Sense", "cost": "bonusAction", "uses": "paladinChannelDivinity",
+      "text": "For 10 minutes, sense Celestials, Fiends and Undead within 60 feet (and consecrated or desecrated places)." }
+  ],
+  "srd:feature/paladin-paladin-subclass": [{ "type": "subclass" }],
+  "srd:feature/paladin-ability-score-improvement": [
+    { "type": "feat", "choose": { "default": "srd:feat/ability-score-improvement" }, "atLevels": [4, 8, 12, 16] }
+  ],
+  "srd:feature/paladin-extra-attack": [{ "type": "extraAttack", "attacks": 2 }],
+  "srd:feature/paladin-faithful-steed": [
+    { "type": "grantSpell", "spell": "srd:spell/find-steed", "mode": "alwaysPrepared" },
+    { "type": "grantSpell", "spell": "srd:spell/find-steed", "mode": "perLongRest", "uses": 1, "note": "Once without a spell slot." }
+  ],
+  "srd:feature/paladin-aura-of-protection": [
+    { "type": "rollBonus", "on": ["save:any"], "amount": "max(1, cha)", "when": { "notCondition": "incapacitated" },
+      "note": "You and allies in a 10-foot Emanation (30 feet from level 18)." }
+  ],
+  "srd:feature/paladin-abjure-foes": [
+    { "type": "attack", "name": "Abjure Foes", "kind": "save", "save": "wis", "dc": "8 + cha + pb", "uses": "paladinChannelDivinity",
+      "range": "60 feet", "note": "Magic action; up to max(1, CHA) creatures are Frightened for 1 minute or until damaged." }
+  ],
+  "srd:feature/paladin-aura-of-courage": [
+    { "type": "conditionImmunity", "conditions": ["frightened"], "when": { "notCondition": "incapacitated" },
+      "note": "You and allies in your Aura of Protection." }
+  ],
+  "srd:feature/paladin-radiant-strikes": [
+    { "type": "damageBonus", "amount": "1d8", "damageType": "radiant", "attacks": "melee", "note": "Melee weapons and Unarmed Strikes." }
+  ],
+  "srd:feature/paladin-restoring-touch": [{ "type": "text", "text": "Applied by Lay On Hands." }],
+  "srd:feature/paladin-aura-expansion": [{ "type": "text", "text": "Aura of Protection becomes a 30-foot Emanation." }],
+  "srd:feature/paladin-epic-boon": [{ "type": "feat", "choose": { "recommended": ["srd:feat/boon-of-truesight"] } }],
+
+  "srd:feature/oath-of-devotion-oath-of-devotion-spells": [
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/protection-from-evil-and-good" },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/shield-of-faith" },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/aid", "when": { "classLevel": 5 } },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/zone-of-truth", "when": { "classLevel": 5 } },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/beacon-of-hope", "when": { "classLevel": 9 } },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/dispel-magic", "when": { "classLevel": 9 } },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/freedom-of-movement", "when": { "classLevel": 13 } },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/guardian-of-faith", "when": { "classLevel": 13 } },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/commune", "when": { "classLevel": 17 } },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/flame-strike", "when": { "classLevel": 17 } }
+  ],
+  "srd:feature/oath-of-devotion-sacred-weapon": [
+    { "type": "toggle", "id": "sacredWeapon", "name": "Sacred Weapon", "action": "free", "spend": "paladinChannelDivinity",
+      "duration": "10 minutes",
+      "effects": [
+        { "type": "rollBonus", "on": ["attack:weapon"], "amount": "max(1, cha)", "note": "With the imbued Melee weapon only." },
+        { "type": "text", "text": "The weapon can deal Radiant damage and sheds Bright Light 20 feet, Dim Light 20 more." }
+      ],
+      "note": "When you take the Attack action." }
+  ],
+  "srd:feature/oath-of-devotion-aura-of-devotion": [
+    { "type": "conditionImmunity", "conditions": ["charmed"], "when": { "notCondition": "incapacitated" },
+      "note": "You and allies in your Aura of Protection." }
+  ],
+  "srd:feature/oath-of-devotion-smite-of-protection": [
+    { "type": "text", "text": "When you cast Divine Smite, you and allies in your aura have Half Cover until the start of your next turn." }
+  ],
+  "srd:feature/oath-of-devotion-holy-nimbus": [
+    { "type": "resource", "id": "holyNimbus", "name": "Holy Nimbus", "max": 1, "recharge": [{ "on": "long", "amount": "all" }],
+      "note": "Or restore it by expending a level 5 spell slot." },
+    { "type": "toggle", "id": "holyNimbusActive", "name": "Holy Nimbus", "action": "bonusAction", "spend": "holyNimbus", "duration": "10 minutes",
+      "effects": [{ "type": "text", "text": "Advantage on saves forced by Fiends or Undead; enemies starting their turn in the aura take CHA + PB Radiant damage; the aura is sunlight." }] }
+  ]
+}

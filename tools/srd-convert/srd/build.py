@@ -92,6 +92,9 @@ def rules() -> dict:
         for roll, name in table_rows("character-creation", "Standard Languages")
     ] + [{"id": ref("language", row[0].rstrip("*")), "name": row[0].rstrip("*"), "rarity": "rare"}
          for row in table_rows("character-creation", "Rare Languages")]  # fmt: skip
+    # Secret languages granted by class features (Druidic; Rogue's Thieves' Cant).
+    languages += [{"id": ref("language", n), "name": n, "rarity": "secret", "grantedBy": f}
+                  for n, f in (("Druidic", "srd:feature/druid-druidic"), ("Thieves’ Cant", "srd:feature/rogue-thieves-cant"))]
     return {
         "abilities": [{"id": ref("ability", n), "key": k, "name": n.title()} for n, k in ABILITIES.items()],
         "skills": skills,
@@ -292,7 +295,8 @@ def render(content: dict, fixes: list[dict]) -> dict[str, str]:
 
 def main(argv: list[str]) -> int:
     errors: list[str] = []
-    if crosscheck.run() != 0:
+    # --skip-crosscheck: for quick local iteration on annotations only; tests run the full check.
+    if "--skip-crosscheck" not in argv and crosscheck.run() != 0:
         print("cross-check has unreviewed differences or parse errors; see crosscheck-report.md", file=sys.stderr)
         return 1
     src = Source()

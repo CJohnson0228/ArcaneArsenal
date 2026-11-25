@@ -84,6 +84,11 @@ def formulas(node, path=""):
         for k, v in node.items():
             if k in ids:
                 continue
+            if k in FORMULA_KEYS and isinstance(v, dict) and "byLevel" in v:
+                for lv, x in v["byLevel"].items():
+                    if isinstance(x, str):
+                        yield f"{path}.{k}.byLevel.{lv}", x
+                continue
             if k in FORMULA_KEYS and isinstance(v, str) and v != "all" and k != "range" or (k == "range" and isinstance(v, str) and node.get("type") == "sense"):
                 yield f"{path}.{k}", v
             yield from formulas(v, f"{path}.{k}")
@@ -142,6 +147,33 @@ def referenced_locals(node, out=None):
     return out
 
 
+def choices(node, out=None) -> dict[str, set[str]]:
+    """Inline choices: choice id → option ids."""
+    out = {} if out is None else out
+    if isinstance(node, dict):
+        if node.get("type") == "choice" and isinstance(node.get("options"), list):
+            out[node["id"]] = {o["id"] for o in node["options"]}
+        for v in node.values():
+            choices(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            choices(v, out)
+    return out
+
+
+def choice_refs(node, path="", out=None):
+    out = [] if out is None else out
+    if isinstance(node, dict):
+        if isinstance(node.get("choice"), str) and "=" in node["choice"]:
+            out.append((path, node["choice"]))
+        for k, v in node.items():
+            choice_refs(v, f"{path}.{k}", out)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            choice_refs(v, f"{path}[{i}]", out)
+    return out
+
+
 def apply(content: dict, errors: list[str]) -> dict:
     """Validate the annotations, attach them as `effects`, and write the coverage report."""
     annotations = load()
@@ -168,6 +200,14 @@ def apply(content: dict, errors: list[str]) -> dict:
         for ref_ in referenced_locals(annotations[key]):
             if ref_ not in all_locals and ref_ not in {"all"}:
                 errors.append(f"{key}: refers to {ref_!r}, which no annotation defines")
+    known = choices(annotations)
+    for key, effects_ in annotations.items():
+        for path, ref_ in choice_refs(effects_):
+            cid, _, opt = ref_.partition("=")
+            if cid not in known:
+                errors.append(f"{key}{path}: no choice {cid!r}")
+            elif opt not in known[cid]:
+                errors.append(f"{key}{path}: choice {cid!r} has no option {opt!r}")
     write_coverage(entries, annotations)
     return content
 

@@ -1,0 +1,69 @@
+{
+  "_about": "Bard and College of Lore.",
+
+  "srd:feature/bard-bardic-inspiration": [
+    { "type": "resource", "id": "bardicInspiration", "name": "Bardic Inspiration", "max": "max(1, cha)", "die": "col.bardicDie",
+      "recharge": [
+        { "on": "long", "amount": "all" },
+        { "on": "short", "amount": "all", "when": { "classLevel": 5 } },
+        { "on": "initiative", "amount": 2, "until": 2, "when": { "classLevel": 18 } }
+      ],
+      "note": "Font of Inspiration (level 5) adds the Short Rest; Superior Inspiration (level 18) tops up to two on Initiative." },
+    { "type": "action", "name": "Bardic Inspiration", "cost": "bonusAction", "uses": "bardicInspiration",
+      "text": "A creature within 60 feet that can see or hear you gains your Bardic Inspiration die for 1 hour; it can add it to a failed D20 Test." }
+  ],
+  "srd:feature/bard-spellcasting": [
+    { "type": "spellcasting", "ability": "cha", "progression": "full", "list": "srd:class/bard",
+      "cantrips": "col.cantrips", "prepared": "col.preparedSpells", "changePrepared": "levelUp",
+      "focus": ["srd:item/musical-instrument"] }
+  ],
+  "srd:feature/bard-expertise": [
+    { "type": "expertise", "choose": { "count": 2, "from": "proficientSkills" }, "atLevels": [2, 9] }
+  ],
+  "srd:feature/bard-jack-of-all-trades": [
+    { "type": "rollBonus", "on": ["check:any"], "amount": "floor(pb / 2)", "onlyIfNotProficient": true }
+  ],
+  "srd:feature/bard-bard-subclass": [{ "type": "subclass" }],
+  "srd:feature/bard-ability-score-improvement": [
+    { "type": "feat", "choose": { "default": "srd:feat/ability-score-improvement" }, "atLevels": [4, 8, 12, 16] }
+  ],
+  "srd:feature/bard-font-of-inspiration": [
+    { "type": "action", "name": "Regain Bardic Inspiration", "cost": "free", "text": "Expend a spell slot to regain one use." },
+    { "type": "text", "text": "Bardic Inspiration also recharges on a Short Rest (applied by Bardic Inspiration)." }
+  ],
+  "srd:feature/bard-countercharm": [
+    { "type": "action", "name": "Countercharm", "cost": "reaction",
+      "text": "You or a creature within 30 feet fails a save against being Charmed or Frightened: reroll with Advantage." }
+  ],
+  "srd:feature/bard-magical-secrets": [
+    { "type": "spellList", "add": ["srd:class/cleric", "srd:class/druid", "srd:class/wizard"] }
+  ],
+  "srd:feature/bard-superior-inspiration": [
+    { "type": "text", "text": "On Initiative, regain Bardic Inspiration up to two (applied by Bardic Inspiration)." }
+  ],
+  "srd:feature/bard-epic-boon": [
+    { "type": "feat", "choose": { "recommended": ["srd:feat/boon-of-spell-recall"] } }
+  ],
+  "srd:feature/bard-words-of-creation": [
+    { "type": "grantSpell", "spell": "srd:spell/power-word-heal", "mode": "alwaysPrepared" },
+    { "type": "grantSpell", "spell": "srd:spell/power-word-kill", "mode": "alwaysPrepared",
+      "note": "Either spell can also target a second creature within 10 feet of the first." }
+  ],
+
+  "srd:feature/college-of-lore-bonus-proficiencies": [
+    { "type": "proficiency", "kind": "skill", "choose": { "count": 3, "from": "any" } }
+  ],
+  "srd:feature/college-of-lore-cutting-words": [
+    { "type": "action", "name": "Cutting Words", "cost": "reaction", "uses": "bardicInspiration",
+      "text": "A creature within 60 feet makes a damage roll or succeeds on a check or attack: subtract your Bardic Inspiration die." }
+  ],
+  "srd:feature/college-of-lore-magical-discoveries": [
+    { "type": "grantSpell", "mode": "alwaysPrepared",
+      "choose": { "count": 2, "list": ["srd:class/cleric", "srd:class/druid", "srd:class/wizard"], "level": "max" },
+      "note": "A cantrip or a spell of a level you have slots for; one can be replaced whenever you gain a Bard level." }
+  ],
+  "srd:feature/college-of-lore-peerless-skill": [
+    { "type": "action", "name": "Peerless Skill", "cost": "free", "uses": "bardicInspiration",
+      "text": "After failing an ability check or attack roll, add your Bardic Inspiration die; not expended if you still fail." }
+  ]
+}

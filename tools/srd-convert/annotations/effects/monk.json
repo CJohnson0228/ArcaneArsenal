@@ -1,0 +1,377 @@
+{
+  "_about": "Monk and Warrior of the Open Hand. 'Unarmored' below means no armor and no Shield.",
+  "srd:feature/monk-martial-arts": [
+    {
+      "type": "attack",
+      "name": "Unarmed Strike (Martial Arts)",
+      "kind": "melee",
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "damage": {
+        "dice": "col.martialArts",
+        "type": "bludgeoning"
+      },
+      "when": {
+        "all": [
+          {
+            "armor": "none"
+          },
+          {
+            "shield": false
+          },
+          {
+            "wielding": "monkWeapon"
+          }
+        ]
+      },
+      "note": "Monk weapons (Simple Melee, and Martial Melee with Light) can also use the Martial Arts die and DEX."
+    },
+    {
+      "type": "action",
+      "name": "Bonus Unarmed Strike",
+      "cost": "bonusAction",
+      "when": {
+        "all": [
+          {
+            "armor": "none"
+          },
+          {
+            "shield": false
+          },
+          {
+            "wielding": "monkWeapon"
+          }
+        ]
+      }
+    }
+  ],
+  "srd:feature/monk-unarmored-defense": [
+    {
+      "type": "acFormula",
+      "name": "Unarmored Defense",
+      "formula": "10 + dex + wis",
+      "shield": false,
+      "when": {
+        "all": [
+          {
+            "armor": "none"
+          },
+          {
+            "shield": false
+          }
+        ]
+      }
+    }
+  ],
+  "srd:feature/monk-monks-focus": [
+    {
+      "type": "resource",
+      "id": "focus",
+      "name": "Focus Points",
+      "max": "col.focusPoints",
+      "recharge": [
+        {
+          "on": "short",
+          "amount": "all"
+        },
+        {
+          "on": "long",
+          "amount": "all"
+        },
+        {
+          "on": "initiative",
+          "amount": 4,
+          "until": 4,
+          "when": {
+            "classLevel": 15
+          }
+        }
+      ],
+      "note": "Perfect Focus (level 15): on Initiative without Uncanny Metabolism, regain up to 4."
+    },
+    {
+      "type": "action",
+      "name": "Flurry of Blows",
+      "cost": "bonusAction",
+      "uses": "focus",
+      "text": "Two Unarmed Strikes (three from level 10)."
+    },
+    {
+      "type": "action",
+      "name": "Patient Defense",
+      "cost": "bonusAction",
+      "text": "Disengage; or spend 1 Focus Point to Disengage and Dodge (level 10+: also gain two Martial Arts dice of Temporary Hit Points)."
+    },
+    {
+      "type": "action",
+      "name": "Step of the Wind",
+      "cost": "bonusAction",
+      "text": "Dash; or spend 1 Focus Point to Disengage and Dash with doubled jump distance (level 10+: carry a willing creature)."
+    }
+  ],
+  "srd:feature/monk-unarmored-movement": [
+    {
+      "type": "speed",
+      "kind": "walk",
+      "bonus": "col.unarmoredMovement",
+      "when": {
+        "all": [
+          {
+            "armor": "none"
+          },
+          {
+            "shield": false
+          }
+        ]
+      }
+    }
+  ],
+  "srd:feature/monk-uncanny-metabolism": [
+    {
+      "type": "resource",
+      "id": "uncannyMetabolism",
+      "name": "Uncanny Metabolism",
+      "max": 1,
+      "recharge": [
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "Uncanny Metabolism",
+      "cost": "free",
+      "uses": "uncannyMetabolism",
+      "text": "On Initiative: regain all Focus Points and Martial Arts die + Monk level Hit Points."
+    }
+  ],
+  "srd:feature/monk-deflect-attacks": [
+    {
+      "type": "action",
+      "name": "Deflect Attacks",
+      "cost": "reaction",
+      "text": "Reduce a hit's damage by 1d10 + DEX + Monk level (Bludgeoning, Piercing or Slashing; any type from level 13). At 0, spend 1 Focus Point to redirect: DEX save or two Martial Arts dice + DEX."
+    }
+  ],
+  "srd:feature/monk-monk-subclass": [
+    {
+      "type": "subclass"
+    }
+  ],
+  "srd:feature/monk-ability-score-improvement": [
+    {
+      "type": "feat",
+      "choose": {
+        "default": "srd:feat/ability-score-improvement"
+      },
+      "atLevels": [
+        4,
+        8,
+        12,
+        16
+      ]
+    }
+  ],
+  "srd:feature/monk-slow-fall": [
+    {
+      "type": "action",
+      "name": "Slow Fall",
+      "cost": "reaction",
+      "text": "Reduce falling damage by 5 × your Monk level."
+    }
+  ],
+  "srd:feature/monk-extra-attack": [
+    {
+      "type": "extraAttack",
+      "attacks": 2
+    }
+  ],
+  "srd:feature/monk-stunning-strike": [
+    {
+      "type": "attack",
+      "name": "Stunning Strike",
+      "kind": "save",
+      "save": "con",
+      "dc": "8 + wis + pb",
+      "uses": "focus",
+      "note": "Once per turn on a hit with a Monk weapon or Unarmed Strike. Fail: Stunned until the start of your next turn; success: Speed halved and the next attack against it has Advantage."
+    }
+  ],
+  "srd:feature/monk-empowered-strikes": [
+    {
+      "type": "text",
+      "text": "Your Unarmed Strikes can deal Force damage instead of their normal type."
+    }
+  ],
+  "srd:feature/monk-evasion": [
+    {
+      "type": "text",
+      "when": {
+        "notCondition": "incapacitated"
+      },
+      "text": "Dexterity saves for half damage: no damage on a success, half on a failure."
+    }
+  ],
+  "srd:feature/monk-acrobatic-movement": [
+    {
+      "type": "text",
+      "when": {
+        "all": [
+          {
+            "armor": "none"
+          },
+          {
+            "shield": false
+          }
+        ]
+      },
+      "text": "Move along vertical surfaces and across liquids on your turn."
+    }
+  ],
+  "srd:feature/monk-heightened-focus": [
+    {
+      "type": "text",
+      "text": "Improves Flurry of Blows, Patient Defense and Step of the Wind (described there)."
+    }
+  ],
+  "srd:feature/monk-self-restoration": [
+    {
+      "type": "text",
+      "text": "End Charmed, Frightened or Poisoned on yourself at the end of each turn; no Exhaustion from forgoing food and drink."
+    }
+  ],
+  "srd:feature/monk-deflect-energy": [
+    {
+      "type": "text",
+      "text": "Deflect Attacks works against any damage type."
+    }
+  ],
+  "srd:feature/monk-disciplined-survivor": [
+    {
+      "type": "proficiency",
+      "kind": "save",
+      "ids": [
+        "srd:ability/strength",
+        "srd:ability/dexterity",
+        "srd:ability/constitution",
+        "srd:ability/intelligence",
+        "srd:ability/wisdom",
+        "srd:ability/charisma"
+      ]
+    },
+    {
+      "type": "action",
+      "name": "Reroll a failed save",
+      "cost": "free",
+      "uses": "focus",
+      "text": "Must use the new roll."
+    }
+  ],
+  "srd:feature/monk-perfect-focus": [
+    {
+      "type": "text",
+      "text": "Applied by Focus Points: on Initiative, regain up to 4."
+    }
+  ],
+  "srd:feature/monk-superior-defense": [
+    {
+      "type": "toggle",
+      "id": "superiorDefense",
+      "name": "Superior Defense",
+      "action": "free",
+      "duration": "1 minute",
+      "effects": [
+        {
+          "type": "resistance",
+          "damage": [
+            "acid",
+            "bludgeoning",
+            "cold",
+            "fire",
+            "lightning",
+            "necrotic",
+            "piercing",
+            "poison",
+            "psychic",
+            "radiant",
+            "slashing",
+            "thunder"
+          ]
+        }
+      ],
+      "note": "Start of your turn: spend 3 Focus Points."
+    }
+  ],
+  "srd:feature/monk-epic-boon": [
+    {
+      "type": "feat",
+      "choose": {
+        "recommended": [
+          "srd:feat/boon-of-irresistible-offense"
+        ]
+      }
+    }
+  ],
+  "srd:feature/monk-body-and-mind": [
+    {
+      "type": "abilityScore",
+      "increase": {
+        "dex": 4,
+        "wis": 4
+      },
+      "max": 25,
+      "raiseMax": 25
+    }
+  ],
+  "srd:feature/warrior-of-the-open-hand-open-hand-technique": [
+    {
+      "type": "text",
+      "text": "Flurry of Blows hits can Addle (no Opportunity Attacks), Push (STR save or 15 feet) or Topple (DEX save or Prone). DC 8 + WIS + PB."
+    }
+  ],
+  "srd:feature/warrior-of-the-open-hand-wholeness-of-body": [
+    {
+      "type": "resource",
+      "id": "wholenessOfBody",
+      "name": "Wholeness of Body",
+      "max": "max(1, wis)",
+      "recharge": [
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "Wholeness of Body",
+      "cost": "bonusAction",
+      "uses": "wholenessOfBody",
+      "text": "Regain Martial Arts die + WIS Hit Points (minimum 1)."
+    }
+  ],
+  "srd:feature/warrior-of-the-open-hand-fleet-step": [
+    {
+      "type": "text",
+      "text": "After any other Bonus Action, you can also use Step of the Wind."
+    }
+  ],
+  "srd:feature/warrior-of-the-open-hand-quivering-palm": [
+    {
+      "type": "attack",
+      "name": "Quivering Palm",
+      "kind": "save",
+      "save": "con",
+      "dc": "8 + wis + pb",
+      "damage": {
+        "dice": "10d12",
+        "type": "force"
+      },
+      "note": "Spend 4 Focus Points on an Unarmed Strike hit; end the vibrations later (an action, or forgo an attack) for the save. Half on a success."
+    }
+  ]
+}

@@ -1,0 +1,501 @@
+{
+  "_about": "Sorcerer, Draconic Sorcery and Metamagic options.",
+  "srd:feature/sorcerer-spellcasting": [
+    {
+      "type": "spellcasting",
+      "ability": "cha",
+      "progression": "full",
+      "list": "srd:class/sorcerer",
+      "cantrips": "col.cantrips",
+      "prepared": "col.preparedSpells",
+      "changePrepared": "levelUp",
+      "focus": [
+        "srd:item/arcane-focus"
+      ]
+    }
+  ],
+  "srd:feature/sorcerer-innate-sorcery": [
+    {
+      "type": "resource",
+      "id": "innateSorcery",
+      "name": "Innate Sorcery",
+      "max": 2,
+      "recharge": [
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "innateSorceryActive",
+      "name": "Innate Sorcery",
+      "action": "bonusAction",
+      "spend": "innateSorcery",
+      "duration": "1 minute",
+      "effects": [
+        {
+          "type": "spellDC",
+          "amount": 1
+        },
+        {
+          "type": "advantage",
+          "on": [
+            "attack:spell"
+          ],
+          "note": "Sorcerer spells."
+        },
+        {
+          "type": "text",
+          "when": {
+            "classLevel": 7
+          },
+          "text": "Sorcery Incarnate: up to two Metamagic options per spell."
+        },
+        {
+          "type": "text",
+          "when": {
+            "classLevel": 20
+          },
+          "text": "Arcane Apotheosis: one Metamagic option per turn costs no Sorcery Points."
+        }
+      ],
+      "note": "From level 7 you can also activate it by spending 2 Sorcery Points when no uses are left."
+    }
+  ],
+  "srd:feature/sorcerer-font-of-magic": [
+    {
+      "type": "resource",
+      "id": "sorceryPoints",
+      "name": "Sorcery Points",
+      "max": "col.sorceryPoints",
+      "recharge": [
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "Convert a spell slot",
+      "cost": "free",
+      "text": "Expend a spell slot to gain Sorcery Points equal to its level."
+    },
+    {
+      "type": "action",
+      "name": "Create a spell slot",
+      "cost": "bonusAction",
+      "uses": "sorceryPoints",
+      "text": "Spend Sorcery Points for a slot: level 1 = 2, 2 = 3, 3 = 5, 4 = 6, 5 = 7 (Sorcerer level 2/3/5/7/9+). It vanishes on a Long Rest."
+    }
+  ],
+  "srd:feature/sorcerer-metamagic": [
+    {
+      "type": "choice",
+      "id": "metamagic",
+      "name": "Metamagic",
+      "count": 2,
+      "from": "srd:optionGroup/metamagic",
+      "change": "levelUp",
+      "atLevels": [
+        2,
+        10,
+        17
+      ]
+    }
+  ],
+  "srd:feature/sorcerer-sorcerer-subclass": [
+    {
+      "type": "subclass"
+    }
+  ],
+  "srd:feature/sorcerer-ability-score-improvement": [
+    {
+      "type": "feat",
+      "choose": {
+        "default": "srd:feat/ability-score-improvement"
+      },
+      "atLevels": [
+        4,
+        8,
+        12,
+        16
+      ]
+    }
+  ],
+  "srd:feature/sorcerer-sorcerous-restoration": [
+    {
+      "type": "resource",
+      "id": "sorcerousRestoration",
+      "name": "Sorcerous Restoration",
+      "max": 1,
+      "recharge": [
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "Sorcerous Restoration",
+      "cost": "none",
+      "uses": "sorcerousRestoration",
+      "text": "On a Short Rest, regain up to half your Sorcerer level (round down) Sorcery Points."
+    }
+  ],
+  "srd:feature/sorcerer-sorcery-incarnate": [
+    {
+      "type": "text",
+      "text": "Applied by Innate Sorcery."
+    }
+  ],
+  "srd:feature/sorcerer-epic-boon": [
+    {
+      "type": "feat",
+      "choose": {
+        "recommended": [
+          "srd:feat/boon-of-dimensional-travel"
+        ]
+      }
+    }
+  ],
+  "srd:feature/sorcerer-arcane-apotheosis": [
+    {
+      "type": "text",
+      "text": "Applied by Innate Sorcery."
+    }
+  ],
+  "srd:feature/draconic-sorcery-draconic-resilience": [
+    {
+      "type": "hpBonus",
+      "amount": "level.sorcerer",
+      "note": "3 at Sorcerer level 3, +1 per Sorcerer level after."
+    },
+    {
+      "type": "acFormula",
+      "name": "Draconic Resilience",
+      "formula": "10 + dex + cha",
+      "shield": true,
+      "when": {
+        "armor": "none"
+      }
+    }
+  ],
+  "srd:feature/draconic-sorcery-draconic-spells": [
+    {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/alter-self"
+    },
+    {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/chromatic-orb"
+    },
+    {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/command"
+    },
+    {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/dragons-breath"
+    },
+    {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/fear",
+      "when": {
+        "classLevel": 5
+      }
+    },
+    {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/fly",
+      "when": {
+        "classLevel": 5
+      }
+    },
+    {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/arcane-eye",
+      "when": {
+        "classLevel": 7
+      }
+    },
+    {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/charm-monster",
+      "when": {
+        "classLevel": 7
+      }
+    },
+    {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/legend-lore",
+      "when": {
+        "classLevel": 9
+      }
+    },
+    {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/summon-dragon",
+      "when": {
+        "classLevel": 9
+      }
+    }
+  ],
+  "srd:feature/draconic-sorcery-elemental-affinity": [
+    {
+      "type": "choice",
+      "id": "elementalAffinity",
+      "name": "Elemental Affinity",
+      "options": [
+        {
+          "id": "acid",
+          "name": "Acid",
+          "effects": [
+            {
+              "type": "resistance",
+              "damage": [
+                "acid"
+              ]
+            },
+            {
+              "type": "damageBonus",
+              "amount": "cha",
+              "attacks": "spell",
+              "damageType": "acid",
+              "note": "One damage roll of the spell."
+            }
+          ]
+        },
+        {
+          "id": "cold",
+          "name": "Cold",
+          "effects": [
+            {
+              "type": "resistance",
+              "damage": [
+                "cold"
+              ]
+            },
+            {
+              "type": "damageBonus",
+              "amount": "cha",
+              "attacks": "spell",
+              "damageType": "cold",
+              "note": "One damage roll of the spell."
+            }
+          ]
+        },
+        {
+          "id": "fire",
+          "name": "Fire",
+          "effects": [
+            {
+              "type": "resistance",
+              "damage": [
+                "fire"
+              ]
+            },
+            {
+              "type": "damageBonus",
+              "amount": "cha",
+              "attacks": "spell",
+              "damageType": "fire",
+              "note": "One damage roll of the spell."
+            }
+          ]
+        },
+        {
+          "id": "lightning",
+          "name": "Lightning",
+          "effects": [
+            {
+              "type": "resistance",
+              "damage": [
+                "lightning"
+              ]
+            },
+            {
+              "type": "damageBonus",
+              "amount": "cha",
+              "attacks": "spell",
+              "damageType": "lightning",
+              "note": "One damage roll of the spell."
+            }
+          ]
+        },
+        {
+          "id": "poison",
+          "name": "Poison",
+          "effects": [
+            {
+              "type": "resistance",
+              "damage": [
+                "poison"
+              ]
+            },
+            {
+              "type": "damageBonus",
+              "amount": "cha",
+              "attacks": "spell",
+              "damageType": "poison",
+              "note": "One damage roll of the spell."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "srd:feature/draconic-sorcery-dragon-wings": [
+    {
+      "type": "resource",
+      "id": "dragonWings",
+      "name": "Dragon Wings",
+      "max": 1,
+      "recharge": [
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ],
+      "note": "Or restore it by spending 3 Sorcery Points."
+    },
+    {
+      "type": "toggle",
+      "id": "dragonWingsActive",
+      "name": "Dragon Wings",
+      "action": "bonusAction",
+      "spend": "dragonWings",
+      "duration": "1 hour",
+      "effects": [
+        {
+          "type": "speed",
+          "kind": "fly",
+          "set": 60
+        }
+      ]
+    }
+  ],
+  "srd:feature/draconic-sorcery-dragon-companion": [
+    {
+      "type": "grantSpell",
+      "spell": "srd:spell/summon-dragon",
+      "mode": "perLongRest",
+      "uses": 1,
+      "noComponents": true,
+      "note": "Also castable without its Material component; can be cast without Concentration (duration 1 minute)."
+    }
+  ],
+  "srd:option/metamagic-careful-spell": [
+    {
+      "type": "action",
+      "name": "Careful Spell",
+      "cost": "none",
+      "uses": "sorceryPoints",
+      "spend": 1,
+      "text": "Chosen creatures (up to max(1, CHA)) automatically succeed on the spell's save and take no damage if they'd take half."
+    }
+  ],
+  "srd:option/metamagic-distant-spell": [
+    {
+      "type": "action",
+      "name": "Distant Spell",
+      "cost": "none",
+      "uses": "sorceryPoints",
+      "spend": 1,
+      "text": "Double a spell's range of 5 feet or more, or make a Touch spell's range 30 feet."
+    }
+  ],
+  "srd:option/metamagic-empowered-spell": [
+    {
+      "type": "action",
+      "name": "Empowered Spell",
+      "cost": "none",
+      "uses": "sorceryPoints",
+      "spend": 1,
+      "text": "Reroll up to max(1, CHA) damage dice. Can combine with another option."
+    }
+  ],
+  "srd:option/metamagic-extended-spell": [
+    {
+      "type": "action",
+      "name": "Extended Spell",
+      "cost": "none",
+      "uses": "sorceryPoints",
+      "spend": 1,
+      "text": "Double a duration of 1 minute or more (max 24 hours); Advantage on saves to maintain its Concentration."
+    }
+  ],
+  "srd:option/metamagic-heightened-spell": [
+    {
+      "type": "action",
+      "name": "Heightened Spell",
+      "cost": "none",
+      "uses": "sorceryPoints",
+      "spend": 2,
+      "text": "One target has Disadvantage on saves against the spell."
+    }
+  ],
+  "srd:option/metamagic-quickened-spell": [
+    {
+      "type": "action",
+      "name": "Quickened Spell",
+      "cost": "none",
+      "uses": "sorceryPoints",
+      "spend": 2,
+      "text": "A spell with a casting time of an action becomes a Bonus Action (not if you've cast, or will cast, a level 1+ spell this turn)."
+    }
+  ],
+  "srd:option/metamagic-seeking-spell": [
+    {
+      "type": "action",
+      "name": "Seeking Spell",
+      "cost": "none",
+      "uses": "sorceryPoints",
+      "spend": 1,
+      "text": "Reroll a missed spell attack's d20. Can combine with another option."
+    }
+  ],
+  "srd:option/metamagic-subtle-spell": [
+    {
+      "type": "action",
+      "name": "Subtle Spell",
+      "cost": "none",
+      "uses": "sorceryPoints",
+      "spend": 1,
+      "text": "Cast without Verbal, Somatic or Material components (except costly or consumed ones)."
+    }
+  ],
+  "srd:option/metamagic-transmuted-spell": [
+    {
+      "type": "action",
+      "name": "Transmuted Spell",
+      "cost": "none",
+      "uses": "sorceryPoints",
+      "spend": 1,
+      "text": "Change the damage type among Acid, Cold, Fire, Lightning, Poison, Thunder."
+    }
+  ],
+  "srd:option/metamagic-twinned-spell": [
+    {
+      "type": "action",
+      "name": "Twinned Spell",
+      "cost": "none",
+      "uses": "sorceryPoints",
+      "spend": 1,
+      "text": "Increase the effective level by 1 of a spell that targets an extra creature per higher slot."
+    }
+  ]
+}

@@ -108,25 +108,69 @@
     "id": "srd:feature/college-of-lore-bonus-proficiencies",
     "name": "Bonus Proficiencies",
     "level": 3,
-    "text": "You gain proficiency with three skills of your choice."
+    "text": "You gain proficiency with three skills of your choice.",
+    "effects": [
+     {
+      "type": "proficiency",
+      "kind": "skill",
+      "choose": {
+       "count": 3,
+       "from": "any"
+      }
+     }
+    ]
    },
    {
     "id": "srd:feature/college-of-lore-cutting-words",
     "name": "Cutting Words",
     "level": 3,
-    "text": "You learn to use your wit to supernaturally distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 60 feet of yourself makes a damage roll or succeeds on an ability check or attack roll, you can take a Reaction to expend one use of your Bardic Inspiration; roll your Bardic Inspiration die, and subtract the number rolled from the creature’s roll, reducing the damage or potentially turning the success into a failure."
+    "text": "You learn to use your wit to supernaturally distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 60 feet of yourself makes a damage roll or succeeds on an ability check or attack roll, you can take a Reaction to expend one use of your Bardic Inspiration; roll your Bardic Inspiration die, and subtract the number rolled from the creature’s roll, reducing the damage or potentially turning the success into a failure.",
+    "effects": [
+     {
+      "type": "action",
+      "name": "Cutting Words",
+      "cost": "reaction",
+      "uses": "bardicInspiration",
+      "text": "A creature within 60 feet makes a damage roll or succeeds on a check or attack: subtract your Bardic Inspiration die."
+     }
+    ]
    },
    {
     "id": "srd:feature/college-of-lore-magical-discoveries",
     "name": "Magical Discoveries",
     "level": 6,
-    "text": "You learn two spells of your choice. These spells can come from the Cleric, Druid, or Wizard spell list or any combination thereof (see a class’s section for its spell list). A spell you choose must be a cantrip or a spell for which you have spell slots, as shown in the Bard Features table.\n\nYou always have the chosen spells prepared, and whenever you gain a Bard level, you can replace one of the spells with another spell that meets these requirements."
+    "text": "You learn two spells of your choice. These spells can come from the Cleric, Druid, or Wizard spell list or any combination thereof (see a class’s section for its spell list). A spell you choose must be a cantrip or a spell for which you have spell slots, as shown in the Bard Features table.\n\nYou always have the chosen spells prepared, and whenever you gain a Bard level, you can replace one of the spells with another spell that meets these requirements.",
+    "effects": [
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "choose": {
+       "count": 2,
+       "list": [
+        "srd:class/cleric",
+        "srd:class/druid",
+        "srd:class/wizard"
+       ],
+       "level": "max"
+      },
+      "note": "A cantrip or a spell of a level you have slots for; one can be replaced whenever you gain a Bard level."
+     }
+    ]
    },
    {
     "id": "srd:feature/college-of-lore-peerless-skill",
     "name": "Peerless Skill",
     "level": 14,
-    "text": "When you make an ability check or attack roll and fail, you can expend one use of Bardic Inspiration; roll the Bardic Inspiration die, and add the number rolled to the d20, potentially turning a failure into a success. On a failure, the Bardic Inspiration isn’t expended."
+    "text": "When you make an ability check or attack roll and fail, you can expend one use of Bardic Inspiration; roll the Bardic Inspiration die, and add the number rolled to the d20, potentially turning a failure into a success. On a failure, the Bardic Inspiration isn’t expended.",
+    "effects": [
+     {
+      "type": "action",
+      "name": "Peerless Skill",
+      "cost": "free",
+      "uses": "bardicInspiration",
+      "text": "After failing an ability check or attack roll, add your Bardic Inspiration die; not expended if you still fail."
+     }
+    ]
    }
   ]
  },
@@ -141,7 +185,13 @@
     "id": "srd:feature/life-domain-disciple-of-life",
     "name": "Disciple of Life",
     "level": 3,
-    "text": "When a spell you cast with a spell slot restores Hit Points to a creature, that creature regains additional Hit Points on the turn you cast the spell. The additional Hit Points equal 2 plus the spell slot’s level."
+    "text": "When a spell you cast with a spell slot restores Hit Points to a creature, that creature regains additional Hit Points on the turn you cast the spell. The additional Hit Points equal 2 plus the spell slot’s level.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "Spells cast with a slot that restore Hit Points restore 2 + the slot's level more."
+     }
+    ]
    },
    {
     "id": "srd:feature/life-domain-life-domain-spells",
@@ -174,25 +224,116 @@
        ]
       ]
      }
+    ],
+    "effects": [
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/aid"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/bless"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/cure-wounds"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/lesser-restoration"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/mass-healing-word",
+      "when": {
+       "classLevel": 5
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/revivify",
+      "when": {
+       "classLevel": 5
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/aura-of-life",
+      "when": {
+       "classLevel": 7
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/death-ward",
+      "when": {
+       "classLevel": 7
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/greater-restoration",
+      "when": {
+       "classLevel": 9
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/mass-cure-wounds",
+      "when": {
+       "classLevel": 9
+      }
+     }
     ]
    },
    {
     "id": "srd:feature/life-domain-preserve-life",
     "name": "Preserve Life",
     "level": 3,
-    "text": "As a Magic action, you present your Holy Symbol and expend a use of your Channel Divinity to evoke healing energy that can restore a number of Hit Points equal to five times your Cleric level. Choose Bloodied creatures within 30 feet of yourself (which can include you), and divide those Hit Points among them. This feature can restore a creature to no more than half its Hit Point maximum."
+    "text": "As a Magic action, you present your Holy Symbol and expend a use of your Channel Divinity to evoke healing energy that can restore a number of Hit Points equal to five times your Cleric level. Choose Bloodied creatures within 30 feet of yourself (which can include you), and divide those Hit Points among them. This feature can restore a creature to no more than half its Hit Point maximum.",
+    "effects": [
+     {
+      "type": "action",
+      "name": "Preserve Life",
+      "cost": "magicAction",
+      "uses": "channelDivinity",
+      "text": "Divide 5 × your Cleric level Hit Points among Bloodied creatures within 30 feet (each to at most half its maximum)."
+     }
+    ]
    },
    {
     "id": "srd:feature/life-domain-blessed-healer",
     "name": "Blessed Healer",
     "level": 6,
-    "text": "The healing spells you cast on others heal you as well. Immediately after you cast a spell with a spell slot that restores Hit Points to one or more creatures other than yourself, you regain Hit Points equal to 2 plus the spell slot’s level."
+    "text": "The healing spells you cast on others heal you as well. Immediately after you cast a spell with a spell slot that restores Hit Points to one or more creatures other than yourself, you regain Hit Points equal to 2 plus the spell slot’s level.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "After a slot spell heals others, you regain 2 + the slot's level Hit Points."
+     }
+    ]
    },
    {
     "id": "srd:feature/life-domain-supreme-healing",
     "name": "Supreme Healing",
     "level": 17,
-    "text": "When you would normally roll one or more dice to restore Hit Points to a creature with a spell or Channel Divinity, don’t roll those dice for the healing; instead use the highest number possible for each die. For example, instead of restoring 2d6 Hit Points to a creature with a spell, you restore 12."
+    "text": "When you would normally roll one or more dice to restore Hit Points to a creature with a spell or Channel Divinity, don’t roll those dice for the healing; instead use the highest number possible for each die. For example, instead of restoring 2d6 Hit Points to a creature with a spell, you restore 12.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "Healing dice from your spells and Channel Divinity are maximised."
+     }
+    ]
    }
   ]
  },
@@ -309,19 +450,264 @@
        ]
       ]
      }
+    ],
+    "effects": [
+     {
+      "type": "choice",
+      "id": "landType",
+      "name": "Land type",
+      "change": "longRest",
+      "options": [
+       {
+        "id": "arid",
+        "name": "Arid",
+        "effects": [
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/blur"
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/burning-hands"
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/fire-bolt"
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/fireball",
+          "when": {
+           "classLevel": 5
+          }
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/blight",
+          "when": {
+           "classLevel": 7
+          }
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/wall-of-stone",
+          "when": {
+           "classLevel": 9
+          }
+         }
+        ]
+       },
+       {
+        "id": "polar",
+        "name": "Polar",
+        "effects": [
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/fog-cloud"
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/hold-person"
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/ray-of-frost"
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/sleet-storm",
+          "when": {
+           "classLevel": 5
+          }
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/ice-storm",
+          "when": {
+           "classLevel": 7
+          }
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/cone-of-cold",
+          "when": {
+           "classLevel": 9
+          }
+         }
+        ]
+       },
+       {
+        "id": "temperate",
+        "name": "Temperate",
+        "effects": [
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/misty-step"
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/shocking-grasp"
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/sleep"
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/lightning-bolt",
+          "when": {
+           "classLevel": 5
+          }
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/freedom-of-movement",
+          "when": {
+           "classLevel": 7
+          }
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/tree-stride",
+          "when": {
+           "classLevel": 9
+          }
+         }
+        ]
+       },
+       {
+        "id": "tropical",
+        "name": "Tropical",
+        "effects": [
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/acid-splash"
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/ray-of-sickness"
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/web"
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/stinking-cloud",
+          "when": {
+           "classLevel": 5
+          }
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/polymorph",
+          "when": {
+           "classLevel": 7
+          }
+         },
+         {
+          "type": "grantSpell",
+          "mode": "alwaysPrepared",
+          "spell": "srd:spell/insect-plague",
+          "when": {
+           "classLevel": 9
+          }
+         }
+        ]
+       }
+      ]
+     }
     ]
    },
    {
     "id": "srd:feature/circle-of-the-land-lands-aid",
     "name": "Land’s Aid",
     "level": 3,
-    "text": "As a Magic action, you can expend a use of your Wild Shape and choose a point within 60 feet of yourself. Vitality-giving flowers and life-draining thorns appear for a moment in a 10-foot-radius Sphere centered on that point. Each creature of your choice in the Sphere must make a Constitution saving throw against your spell save DC, taking 2d6 Necrotic damage on a failed save or half as much damage on a successful one. One creature of your choice in that area regains 2d6 Hit Points.\n\nThe damage and healing increase by 1d6 when you reach Druid levels 10 (3d6) and 14 (4d6)."
+    "text": "As a Magic action, you can expend a use of your Wild Shape and choose a point within 60 feet of yourself. Vitality-giving flowers and life-draining thorns appear for a moment in a 10-foot-radius Sphere centered on that point. Each creature of your choice in the Sphere must make a Constitution saving throw against your spell save DC, taking 2d6 Necrotic damage on a failed save or half as much damage on a successful one. One creature of your choice in that area regains 2d6 Hit Points.\n\nThe damage and healing increase by 1d6 when you reach Druid levels 10 (3d6) and 14 (4d6).",
+    "effects": [
+     {
+      "type": "attack",
+      "name": "Land’s Aid",
+      "kind": "save",
+      "save": "con",
+      "dc": "8 + wis + pb",
+      "uses": "wildShape",
+      "damage": {
+       "dice": {
+        "byLevel": {
+         "3": "2d6",
+         "10": "3d6",
+         "14": "4d6"
+        }
+       },
+       "type": "necrotic"
+      },
+      "range": "10-foot-radius Sphere within 60 feet",
+      "note": "Magic action; half damage on a success. One creature in the area regains the same dice in Hit Points."
+     }
+    ]
    },
    {
     "id": "srd:feature/circle-of-the-land-natural-recovery",
     "name": "Natural Recovery",
     "level": 6,
-    "text": "You can cast one of the level 1+ spells that you have prepared from your Circle Spells feature without expending a spell slot, and you must finish a Long Rest before you do so again.\n\nIn addition, when you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your Druid level (round up), and none of them can be level 6+. For example, if you’re a level 6 Druid, you can recover up to three levels’ worth of spell slots. You can recover a level 3 spell slot, a level 2 and a level 1 spell slot, or three level 1 spell slots. Once you recover spell slots with this feature, you can’t do so again until you finish a Long Rest."
+    "text": "You can cast one of the level 1+ spells that you have prepared from your Circle Spells feature without expending a spell slot, and you must finish a Long Rest before you do so again.\n\nIn addition, when you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your Druid level (round up), and none of them can be level 6+. For example, if you’re a level 6 Druid, you can recover up to three levels’ worth of spell slots. You can recover a level 3 spell slot, a level 2 and a level 1 spell slot, or three level 1 spell slots. Once you recover spell slots with this feature, you can’t do so again until you finish a Long Rest.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "naturalRecoveryCast",
+      "name": "Natural Recovery: free Circle spell",
+      "max": 1,
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ]
+     },
+     {
+      "type": "resource",
+      "id": "naturalRecoverySlots",
+      "name": "Natural Recovery: recover slots",
+      "max": 1,
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ]
+     },
+     {
+      "type": "action",
+      "name": "Natural Recovery (slots)",
+      "cost": "none",
+      "uses": "naturalRecoverySlots",
+      "text": "On a Short Rest, recover spell slots totalling up to half your Druid level (round up), none of level 6+."
+     }
+    ]
    },
    {
     "id": "srd:feature/circle-of-the-land-natures-ward",
@@ -354,13 +740,66 @@
        ]
       ]
      }
+    ],
+    "effects": [
+     {
+      "type": "conditionImmunity",
+      "conditions": [
+       "poisoned"
+      ]
+     },
+     {
+      "type": "resistance",
+      "damage": [
+       "fire"
+      ],
+      "when": {
+       "choice": "landType=arid"
+      }
+     },
+     {
+      "type": "resistance",
+      "damage": [
+       "cold"
+      ],
+      "when": {
+       "choice": "landType=polar"
+      }
+     },
+     {
+      "type": "resistance",
+      "damage": [
+       "lightning"
+      ],
+      "when": {
+       "choice": "landType=temperate"
+      }
+     },
+     {
+      "type": "resistance",
+      "damage": [
+       "poison"
+      ],
+      "when": {
+       "choice": "landType=tropical"
+      }
+     }
     ]
    },
    {
     "id": "srd:feature/circle-of-the-land-natures-sanctuary",
     "name": "Nature’s Sanctuary",
     "level": 14,
-    "text": "As a Magic action, you can expend a use of your Wild Shape and cause spectral trees and vines to appear in a 15-foot Cube on the ground within 120 feet of yourself. They last there for 1 minute or until you have the Incapacitated condition or die. You and your allies have Half Cover while in that area, and your allies gain the current Resistance of your Nature’s Ward while there.\n\nAs a Bonus Action, you can move the Cube up to 60 feet to ground within 120 feet of yourself."
+    "text": "As a Magic action, you can expend a use of your Wild Shape and cause spectral trees and vines to appear in a 15-foot Cube on the ground within 120 feet of yourself. They last there for 1 minute or until you have the Incapacitated condition or die. You and your allies have Half Cover while in that area, and your allies gain the current Resistance of your Nature’s Ward while there.\n\nAs a Bonus Action, you can move the Cube up to 60 feet to ground within 120 feet of yourself.",
+    "effects": [
+     {
+      "type": "action",
+      "name": "Nature’s Sanctuary",
+      "cost": "magicAction",
+      "uses": "wildShape",
+      "text": "A 15-foot Cube within 120 feet for 1 minute: you and allies have Half Cover; allies gain your Nature's Ward Resistance."
+     }
+    ]
    }
   ]
  },
@@ -375,37 +814,92 @@
     "id": "srd:feature/champion-improved-critical",
     "name": "Improved Critical",
     "level": 3,
-    "text": "Your attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20."
+    "text": "Your attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20.",
+    "effects": [
+     {
+      "type": "critRange",
+      "min": 19,
+      "attacks": "weaponOrUnarmed"
+     }
+    ]
    },
    {
     "id": "srd:feature/champion-remarkable-athlete",
     "name": "Remarkable Athlete",
     "level": 3,
-    "text": "Thanks to your athleticism, you have Advantage on Initiative rolls and Strength (Athletics) checks.\n\nIn addition, immediately after you score a Critical Hit, you can move up to half your Speed without provoking Opportunity Attacks."
+    "text": "Thanks to your athleticism, you have Advantage on Initiative rolls and Strength (Athletics) checks.\n\nIn addition, immediately after you score a Critical Hit, you can move up to half your Speed without provoking Opportunity Attacks.",
+    "effects": [
+     {
+      "type": "advantage",
+      "on": [
+       "initiative",
+       "skill:athletics"
+      ]
+     },
+     {
+      "type": "text",
+      "text": "After scoring a Critical Hit, move up to half your Speed without provoking Opportunity Attacks."
+     }
+    ]
    },
    {
     "id": "srd:feature/champion-additional-fighting-style",
     "name": "Additional Fighting Style",
     "level": 7,
-    "text": "You gain another Fighting Style feat of your choice."
+    "text": "You gain another Fighting Style feat of your choice.",
+    "effects": [
+     {
+      "type": "feat",
+      "choose": {
+       "category": [
+        "fighting-style"
+       ]
+      }
+     }
+    ]
    },
    {
     "id": "srd:feature/champion-heroic-warrior",
     "name": "Heroic Warrior",
     "level": 10,
-    "text": "The thrill of battle drives you toward victory. During combat, you can give yourself Heroic Inspiration whenever you start your turn without it."
+    "text": "The thrill of battle drives you toward victory. During combat, you can give yourself Heroic Inspiration whenever you start your turn without it.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "In combat, gain Heroic Inspiration at the start of your turn if you don't have it."
+     }
+    ]
    },
    {
     "id": "srd:feature/champion-superior-critical",
     "name": "Superior Critical",
     "level": 15,
-    "text": "Your attack rolls with weapons and Unarmed Strikes can now score a Critical Hit on a roll of 18–20 on the d20."
+    "text": "Your attack rolls with weapons and Unarmed Strikes can now score a Critical Hit on a roll of 18–20 on the d20.",
+    "effects": [
+     {
+      "type": "critRange",
+      "min": 18,
+      "attacks": "weaponOrUnarmed"
+     }
+    ]
    },
    {
     "id": "srd:feature/champion-survivor",
     "name": "Survivor",
     "level": 18,
-    "text": "You attain the pinnacle of resilience in battle, giving you these benefits.\n\n*Defy Death.* You have Advantage on Death Saving Throws. Moreover, when you roll 18–20 on a Death Saving Throw, you gain the benefit of rolling a 20 on it.\n\n*Heroic Rally.* At the start of each of your turns, you regain Hit Points equal to 5 plus your Constitution modifier if you are Bloodied and have at least 1 Hit Point."
+    "text": "You attain the pinnacle of resilience in battle, giving you these benefits.\n\n*Defy Death.* You have Advantage on Death Saving Throws. Moreover, when you roll 18–20 on a Death Saving Throw, you gain the benefit of rolling a 20 on it.\n\n*Heroic Rally.* At the start of each of your turns, you regain Hit Points equal to 5 plus your Constitution modifier if you are Bloodied and have at least 1 Hit Point.",
+    "effects": [
+     {
+      "type": "advantage",
+      "on": [
+       "deathSave"
+      ]
+     },
+     {
+      "type": "text",
+      "text": "A Death Saving Throw of 18–20 counts as a 20. While Bloodied with at least 1 Hit Point, regain 5 + CON modifier Hit Points at the start of each turn."
+     }
+    ]
    }
   ]
  },
@@ -420,25 +914,72 @@
     "id": "srd:feature/warrior-of-the-open-hand-open-hand-technique",
     "name": "Open Hand Technique",
     "level": 3,
-    "text": "Whenever you hit a creature with an attack granted by your Flurry of Blows, you can impose one of the following effects on that target.\n\n**Addle.** The target can’t make Opportunity Attacks until the start of its next turn.\n\n**Push.** The target must succeed on a Strength saving throw or be pushed up to 15 feet away from you.\n\n**Topple.** The target must succeed on a Dexterity saving throw or have the Prone condition."
+    "text": "Whenever you hit a creature with an attack granted by your Flurry of Blows, you can impose one of the following effects on that target.\n\n**Addle.** The target can’t make Opportunity Attacks until the start of its next turn.\n\n**Push.** The target must succeed on a Strength saving throw or be pushed up to 15 feet away from you.\n\n**Topple.** The target must succeed on a Dexterity saving throw or have the Prone condition.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "Flurry of Blows hits can Addle (no Opportunity Attacks), Push (STR save or 15 feet) or Topple (DEX save or Prone). DC 8 + WIS + PB."
+     }
+    ]
    },
    {
     "id": "srd:feature/warrior-of-the-open-hand-wholeness-of-body",
     "name": "Wholeness of Body",
     "level": 6,
-    "text": "You gain the ability to heal yourself. As a Bonus Action, you can roll your Martial Arts die. You regain a number of Hit Points equal to the number rolled plus your Wisdom modifier (minimum of 1 Hit Point regained).\n\nYou can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest."
+    "text": "You gain the ability to heal yourself. As a Bonus Action, you can roll your Martial Arts die. You regain a number of Hit Points equal to the number rolled plus your Wisdom modifier (minimum of 1 Hit Point regained).\n\nYou can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "wholenessOfBody",
+      "name": "Wholeness of Body",
+      "max": "max(1, wis)",
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ]
+     },
+     {
+      "type": "action",
+      "name": "Wholeness of Body",
+      "cost": "bonusAction",
+      "uses": "wholenessOfBody",
+      "text": "Regain Martial Arts die + WIS Hit Points (minimum 1)."
+     }
+    ]
    },
    {
     "id": "srd:feature/warrior-of-the-open-hand-fleet-step",
     "name": "Fleet Step",
     "level": 11,
-    "text": "When you take a Bonus Action other than Step of the Wind, you can also use Step of the Wind immediately after that Bonus Action."
+    "text": "When you take a Bonus Action other than Step of the Wind, you can also use Step of the Wind immediately after that Bonus Action.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "After any other Bonus Action, you can also use Step of the Wind."
+     }
+    ]
    },
    {
     "id": "srd:feature/warrior-of-the-open-hand-quivering-palm",
     "name": "Quivering Palm",
     "level": 17,
-    "text": "You gain the ability to set up lethal vibrations in someone’s body. When you hit a creature with an Unarmed Strike, you can expend 4 Focus Points to start these imperceptible vibrations, which last for a number of days equal to your Monk level. The vibrations are harmless unless you take an action to end them. Alternatively, when you take the Attack action on your turn, you can forgo one of the attacks to end the vibrations. To end them, you and the target must be on the same plane of existence. When you end them, the target must make a Constitution saving throw, taking 10d12 Force damage on a failed save or half as much damage on a successful one.\n\nYou can have only one creature under the effect of this feature at a time. You can end the vibrations harmlessly (no action required)."
+    "text": "You gain the ability to set up lethal vibrations in someone’s body. When you hit a creature with an Unarmed Strike, you can expend 4 Focus Points to start these imperceptible vibrations, which last for a number of days equal to your Monk level. The vibrations are harmless unless you take an action to end them. Alternatively, when you take the Attack action on your turn, you can forgo one of the attacks to end the vibrations. To end them, you and the target must be on the same plane of existence. When you end them, the target must make a Constitution saving throw, taking 10d12 Force damage on a failed save or half as much damage on a successful one.\n\nYou can have only one creature under the effect of this feature at a time. You can end the vibrations harmlessly (no action required).",
+    "effects": [
+     {
+      "type": "attack",
+      "name": "Quivering Palm",
+      "kind": "save",
+      "save": "con",
+      "dc": "8 + wis + pb",
+      "damage": {
+       "dice": "10d12",
+       "type": "force"
+      },
+      "note": "Spend 4 Focus Points on an Unarmed Strike hit; end the vibrations later (an action, or forgo an attack) for the save. Half on a success."
+     }
+    ]
    }
   ]
  },
@@ -484,31 +1025,179 @@
        ]
       ]
      }
+    ],
+    "effects": [
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/protection-from-evil-and-good"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/shield-of-faith"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/aid",
+      "when": {
+       "classLevel": 5
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/zone-of-truth",
+      "when": {
+       "classLevel": 5
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/beacon-of-hope",
+      "when": {
+       "classLevel": 9
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/dispel-magic",
+      "when": {
+       "classLevel": 9
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/freedom-of-movement",
+      "when": {
+       "classLevel": 13
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/guardian-of-faith",
+      "when": {
+       "classLevel": 13
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/commune",
+      "when": {
+       "classLevel": 17
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/flame-strike",
+      "when": {
+       "classLevel": 17
+      }
+     }
     ]
    },
    {
     "id": "srd:feature/oath-of-devotion-sacred-weapon",
     "name": "Sacred Weapon",
     "level": 3,
-    "text": "When you take the Attack action, you can expend one use of your Channel Divinity to imbue one Melee weapon that you are holding with positive energy. For 10 minutes or until you use this feature again, you add your Charisma modifier to attack rolls you make with that weapon (minimum bonus of +1), and each time you hit with it, you cause it to deal its normal damage type or Radiant damage.\n\nThe weapon also emits Bright Light in a 20-foot radius and Dim Light 20 feet beyond that.\n\nYou can end this effect early (no action required). This effect also ends if you aren’t carrying the weapon."
+    "text": "When you take the Attack action, you can expend one use of your Channel Divinity to imbue one Melee weapon that you are holding with positive energy. For 10 minutes or until you use this feature again, you add your Charisma modifier to attack rolls you make with that weapon (minimum bonus of +1), and each time you hit with it, you cause it to deal its normal damage type or Radiant damage.\n\nThe weapon also emits Bright Light in a 20-foot radius and Dim Light 20 feet beyond that.\n\nYou can end this effect early (no action required). This effect also ends if you aren’t carrying the weapon.",
+    "effects": [
+     {
+      "type": "toggle",
+      "id": "sacredWeapon",
+      "name": "Sacred Weapon",
+      "action": "free",
+      "spend": "paladinChannelDivinity",
+      "duration": "10 minutes",
+      "effects": [
+       {
+        "type": "rollBonus",
+        "on": [
+         "attack:weapon"
+        ],
+        "amount": "max(1, cha)",
+        "note": "With the imbued Melee weapon only."
+       },
+       {
+        "type": "text",
+        "text": "The weapon can deal Radiant damage and sheds Bright Light 20 feet, Dim Light 20 more."
+       }
+      ],
+      "note": "When you take the Attack action."
+     }
+    ]
    },
    {
     "id": "srd:feature/oath-of-devotion-aura-of-devotion",
     "name": "Aura of Devotion",
     "level": 7,
-    "text": "You and your allies have Immunity to the Charmed condition while in your Aura of Protection. If a Charmed ally enters the aura, that condition has no effect on that ally while there."
+    "text": "You and your allies have Immunity to the Charmed condition while in your Aura of Protection. If a Charmed ally enters the aura, that condition has no effect on that ally while there.",
+    "effects": [
+     {
+      "type": "conditionImmunity",
+      "conditions": [
+       "charmed"
+      ],
+      "when": {
+       "notCondition": "incapacitated"
+      },
+      "note": "You and allies in your Aura of Protection."
+     }
+    ]
    },
    {
     "id": "srd:feature/oath-of-devotion-smite-of-protection",
     "name": "Smite of Protection",
     "level": 15,
-    "text": "Your magical smite now radiates protective energy. Whenever you cast *Divine Smite*, you and your allies have Half Cover while in your Aura of Protection. The aura has this benefit until the start of your next turn."
+    "text": "Your magical smite now radiates protective energy. Whenever you cast *Divine Smite*, you and your allies have Half Cover while in your Aura of Protection. The aura has this benefit until the start of your next turn.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "When you cast Divine Smite, you and allies in your aura have Half Cover until the start of your next turn."
+     }
+    ]
    },
    {
     "id": "srd:feature/oath-of-devotion-holy-nimbus",
     "name": "Holy Nimbus",
     "level": 20,
-    "text": "As a Bonus Action, you can imbue your Aura of Protection with holy power, granting the benefits below for 10 minutes or until you end them (no action required). Once you use this feature, you can’t use it again until you finish a Long Rest. You can also restore your use of it by expending a level 5 spell slot (no action required).\n\n*Holy Ward.* You have Advantage on any saving throw you are forced to make by a Fiend or an Undead.\n\n*Radiant Damage.* Whenever an enemy starts its turn in the aura, that creature takes Radiant damage equal to your Charisma modifier plus your Proficiency Bonus.\n\n*Sunlight.* The aura is filled with Bright Light that is sunlight."
+    "text": "As a Bonus Action, you can imbue your Aura of Protection with holy power, granting the benefits below for 10 minutes or until you end them (no action required). Once you use this feature, you can’t use it again until you finish a Long Rest. You can also restore your use of it by expending a level 5 spell slot (no action required).\n\n*Holy Ward.* You have Advantage on any saving throw you are forced to make by a Fiend or an Undead.\n\n*Radiant Damage.* Whenever an enemy starts its turn in the aura, that creature takes Radiant damage equal to your Charisma modifier plus your Proficiency Bonus.\n\n*Sunlight.* The aura is filled with Bright Light that is sunlight.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "holyNimbus",
+      "name": "Holy Nimbus",
+      "max": 1,
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ],
+      "note": "Or restore it by expending a level 5 spell slot."
+     },
+     {
+      "type": "toggle",
+      "id": "holyNimbusActive",
+      "name": "Holy Nimbus",
+      "action": "bonusAction",
+      "spend": "holyNimbus",
+      "duration": "10 minutes",
+      "effects": [
+       {
+        "type": "text",
+        "text": "Advantage on saves forced by Fiends or Undead; enemies starting their turn in the aura take CHA + PB Radiant damage; the aura is sunlight."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -523,31 +1212,114 @@
     "id": "srd:feature/hunter-hunters-lore",
     "name": "Hunter’s Lore",
     "level": 3,
-    "text": "You can call on the forces of nature to reveal certain strengths and weaknesses of your prey. While a creature is marked by your *Hunter’s Mark*, you know whether that creature has any Immunities, Resistances, or Vulnerabilities, and if the creature has any, you know what they are."
+    "text": "You can call on the forces of nature to reveal certain strengths and weaknesses of your prey. While a creature is marked by your *Hunter’s Mark*, you know whether that creature has any Immunities, Resistances, or Vulnerabilities, and if the creature has any, you know what they are.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "You know the Immunities, Resistances and Vulnerabilities of the creature marked by your Hunter's Mark."
+     }
+    ]
    },
    {
     "id": "srd:feature/hunter-hunters-prey",
     "name": "Hunter’s Prey",
     "level": 3,
-    "text": "You gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n*Colossus Slayer.* Your tenacity can wear down even the most resilient foes. When you hit a creature with a weapon, the weapon deals an extra 1d8 damage to the target if it’s missing any of its Hit Points. You can deal this extra damage only once per turn.\n\n*Horde Breaker.* Once on each of your turns when you make an attack with a weapon, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target, that is within the weapon’s range, and that you haven’t attacked this turn."
+    "text": "You gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n*Colossus Slayer.* Your tenacity can wear down even the most resilient foes. When you hit a creature with a weapon, the weapon deals an extra 1d8 damage to the target if it’s missing any of its Hit Points. You can deal this extra damage only once per turn.\n\n*Horde Breaker.* Once on each of your turns when you make an attack with a weapon, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target, that is within the weapon’s range, and that you haven’t attacked this turn.",
+    "effects": [
+     {
+      "type": "choice",
+      "id": "huntersPrey",
+      "name": "Hunter’s Prey",
+      "change": "shortRest",
+      "options": [
+       {
+        "id": "colossus-slayer",
+        "name": "Colossus Slayer",
+        "effects": [
+         {
+          "type": "damageBonus",
+          "amount": "1d8",
+          "attacks": "weapon",
+          "oncePerTurn": true,
+          "note": "Against a creature missing any Hit Points."
+         }
+        ]
+       },
+       {
+        "id": "horde-breaker",
+        "name": "Horde Breaker",
+        "effects": [
+         {
+          "type": "text",
+          "text": "Once per turn, another attack with the same weapon against a different creature within 5 feet of the target."
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "id": "srd:feature/hunter-defensive-tactics",
     "name": "Defensive Tactics",
     "level": 7,
-    "text": "You gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n*Escape the Horde.* Opportunity Attacks have Disadvantage against you.\n\n*Multiattack Defense.* When a creature hits you with an attack roll, that creature has Disadvantage on all other attack rolls against you this turn."
+    "text": "You gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n*Escape the Horde.* Opportunity Attacks have Disadvantage against you.\n\n*Multiattack Defense.* When a creature hits you with an attack roll, that creature has Disadvantage on all other attack rolls against you this turn.",
+    "effects": [
+     {
+      "type": "choice",
+      "id": "defensiveTactics",
+      "name": "Defensive Tactics",
+      "change": "shortRest",
+      "options": [
+       {
+        "id": "escape-the-horde",
+        "name": "Escape the Horde",
+        "effects": [
+         {
+          "type": "text",
+          "text": "Opportunity Attacks against you have Disadvantage."
+         }
+        ]
+       },
+       {
+        "id": "multiattack-defense",
+        "name": "Multiattack Defense",
+        "effects": [
+         {
+          "type": "text",
+          "text": "A creature that hits you has Disadvantage on its other attack rolls against you this turn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "id": "srd:feature/hunter-superior-hunters-prey",
     "name": "Superior Hunter’s Prey",
     "level": 11,
-    "text": "Once per turn when you deal damage to a creature marked by your *Hunter’s Mark*, you can also deal that spell’s extra damage to a different creature that you can see within 30 feet of the first creature."
+    "text": "Once per turn when you deal damage to a creature marked by your *Hunter’s Mark*, you can also deal that spell’s extra damage to a different creature that you can see within 30 feet of the first creature.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "Once per turn, Hunter's Mark's extra damage also hits a different creature within 30 feet of the first."
+     }
+    ]
    },
    {
     "id": "srd:feature/hunter-superior-hunters-defense",
     "name": "Superior Hunter’s Defense",
     "level": 15,
-    "text": "When you take damage, you can take a Reaction to give yourself Resistance to that damage and any other damage of the same type until the end of the current turn."
+    "text": "When you take damage, you can take a Reaction to give yourself Resistance to that damage and any other damage of the same type until the end of the current turn.",
+    "effects": [
+     {
+      "type": "action",
+      "name": "Superior Hunter’s Defense",
+      "cost": "reaction",
+      "text": "When you take damage: Resistance to that damage type until the end of the turn."
+     }
+    ]
    }
   ]
  },
@@ -562,31 +1334,72 @@
     "id": "srd:feature/thief-fast-hands",
     "name": "Fast Hands",
     "level": 3,
-    "text": "As a Bonus Action, you can do one of the following.\n\n*Sleight of Hand.* Make a Dexterity (Sleight of Hand) check to pick a lock or disarm a trap with Thieves’ Tools or to pick a pocket.\n\n*Use an Object.* Take the Utilize action, or take the Magic action to use a magic item that requires that action."
+    "text": "As a Bonus Action, you can do one of the following.\n\n*Sleight of Hand.* Make a Dexterity (Sleight of Hand) check to pick a lock or disarm a trap with Thieves’ Tools or to pick a pocket.\n\n*Use an Object.* Take the Utilize action, or take the Magic action to use a magic item that requires that action.",
+    "effects": [
+     {
+      "type": "action",
+      "name": "Fast Hands",
+      "cost": "bonusAction",
+      "text": "Sleight of Hand (pick a lock, disarm a trap, pick a pocket), or Utilize, or the Magic action to use a magic item."
+     }
+    ]
    },
    {
     "id": "srd:feature/thief-second-story-work",
     "name": "Second-Story Work",
     "level": 3,
-    "text": "You’ve trained to get into especially hard-to-reach places, granting you these benefits.\n\n*Climber.* You gain a Climb Speed equal to your Speed.\n\n*Jumper.* You can determine your jump distance using your Dexterity rather than your Strength."
+    "text": "You’ve trained to get into especially hard-to-reach places, granting you these benefits.\n\n*Climber.* You gain a Climb Speed equal to your Speed.\n\n*Jumper.* You can determine your jump distance using your Dexterity rather than your Strength.",
+    "effects": [
+     {
+      "type": "speed",
+      "kind": "climb",
+      "set": "walk"
+     },
+     {
+      "type": "text",
+      "text": "Use Dexterity instead of Strength to determine your jump distance."
+     }
+    ]
    },
    {
     "id": "srd:feature/thief-supreme-sneak",
     "name": "Supreme Sneak",
     "level": 9,
-    "text": "You gain the following Cunning Strike option.\n\n*Stealth Attack (Cost: 1d6).* If you have the Hide action’s Invisible condition, this attack doesn’t end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover."
+    "text": "You gain the following Cunning Strike option.\n\n*Stealth Attack (Cost: 1d6).* If you have the Hide action’s Invisible condition, this attack doesn’t end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "New Cunning Strike effect: Stealth Attack (1d6)."
+     }
+    ]
    },
    {
     "id": "srd:feature/thief-use-magic-device",
     "name": "Use Magic Device",
     "level": 13,
-    "text": "You’ve learned how to maximize use of magic items, granting you the following benefits.\n\n*Attunement.* You can attune to up to four magic items at once.\n\n*Charges.* Whenever you use a magic item property that expends charges, roll 1d6. On a roll of 6, you use the property without expending the charges.\n\n*Scrolls.* You can use any *Spell Scroll*, using Intelligence as your spellcasting ability for the spell. If the spell is a cantrip or a level 1 spell, you can cast it reliably. If the scroll contains a higher-level spell, you must first succeed on an Intelligence (Arcana) check (DC 10 plus the spell’s level). On a successful check, you cast the spell from the scroll. On a failed check, the scroll disintegrates."
+    "text": "You’ve learned how to maximize use of magic items, granting you the following benefits.\n\n*Attunement.* You can attune to up to four magic items at once.\n\n*Charges.* Whenever you use a magic item property that expends charges, roll 1d6. On a roll of 6, you use the property without expending the charges.\n\n*Scrolls.* You can use any *Spell Scroll*, using Intelligence as your spellcasting ability for the spell. If the spell is a cantrip or a level 1 spell, you can cast it reliably. If the scroll contains a higher-level spell, you must first succeed on an Intelligence (Arcana) check (DC 10 plus the spell’s level). On a successful check, you cast the spell from the scroll. On a failed check, the scroll disintegrates.",
+    "effects": [
+     {
+      "type": "attunement",
+      "slots": 4
+     },
+     {
+      "type": "text",
+      "text": "Roll 1d6 when expending charges: on a 6, no charges used. Use any Spell Scroll with Intelligence (higher than level 1: Arcana check, DC 10 + spell level)."
+     }
+    ]
    },
    {
     "id": "srd:feature/thief-thiefs-reflexes",
     "name": "Thief’s Reflexes",
     "level": 17,
-    "text": "You are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10."
+    "text": "You are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "In the first round of combat, take a second turn at your Initiative minus 10."
+     }
+    ]
    }
   ]
  },
@@ -601,7 +1414,23 @@
     "id": "srd:feature/draconic-sorcery-draconic-resilience",
     "name": "Draconic Resilience",
     "level": 3,
-    "text": "The magic in your body manifests physical traits of your draconic gift. Your Hit Point maximum increases by 3, and it increases by 1 whenever you gain another Sorcerer level.\n\nParts of you are also covered by dragon-like scales. While you aren’t wearing armor, your base Armor Class equals 10 plus your Dexterity and Charisma modifiers."
+    "text": "The magic in your body manifests physical traits of your draconic gift. Your Hit Point maximum increases by 3, and it increases by 1 whenever you gain another Sorcerer level.\n\nParts of you are also covered by dragon-like scales. While you aren’t wearing armor, your base Armor Class equals 10 plus your Dexterity and Charisma modifiers.",
+    "effects": [
+     {
+      "type": "hpBonus",
+      "amount": "level.sorcerer",
+      "note": "3 at Sorcerer level 3, +1 per Sorcerer level after."
+     },
+     {
+      "type": "acFormula",
+      "name": "Draconic Resilience",
+      "formula": "10 + dex + cha",
+      "shield": true,
+      "when": {
+       "armor": "none"
+      }
+     }
+    ]
    },
    {
     "id": "srd:feature/draconic-sorcery-draconic-spells",
@@ -634,25 +1463,239 @@
        ]
       ]
      }
+    ],
+    "effects": [
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/alter-self"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/chromatic-orb"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/command"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/dragons-breath"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/fear",
+      "when": {
+       "classLevel": 5
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/fly",
+      "when": {
+       "classLevel": 5
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/arcane-eye",
+      "when": {
+       "classLevel": 7
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/charm-monster",
+      "when": {
+       "classLevel": 7
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/legend-lore",
+      "when": {
+       "classLevel": 9
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/summon-dragon",
+      "when": {
+       "classLevel": 9
+      }
+     }
     ]
    },
    {
     "id": "srd:feature/draconic-sorcery-elemental-affinity",
     "name": "Elemental Affinity",
     "level": 6,
-    "text": "Your draconic magic has an affinity with a damage type associated with dragons. Choose one of those types: Acid, Cold, Fire, Lightning, or Poison.\n\nYou have Resistance to that damage type, and when you cast a spell that deals damage of that type, you can add your Charisma modifier to one damage roll of that spell."
+    "text": "Your draconic magic has an affinity with a damage type associated with dragons. Choose one of those types: Acid, Cold, Fire, Lightning, or Poison.\n\nYou have Resistance to that damage type, and when you cast a spell that deals damage of that type, you can add your Charisma modifier to one damage roll of that spell.",
+    "effects": [
+     {
+      "type": "choice",
+      "id": "elementalAffinity",
+      "name": "Elemental Affinity",
+      "options": [
+       {
+        "id": "acid",
+        "name": "Acid",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "acid"
+          ]
+         },
+         {
+          "type": "damageBonus",
+          "amount": "cha",
+          "attacks": "spell",
+          "damageType": "acid",
+          "note": "One damage roll of the spell."
+         }
+        ]
+       },
+       {
+        "id": "cold",
+        "name": "Cold",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "cold"
+          ]
+         },
+         {
+          "type": "damageBonus",
+          "amount": "cha",
+          "attacks": "spell",
+          "damageType": "cold",
+          "note": "One damage roll of the spell."
+         }
+        ]
+       },
+       {
+        "id": "fire",
+        "name": "Fire",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "fire"
+          ]
+         },
+         {
+          "type": "damageBonus",
+          "amount": "cha",
+          "attacks": "spell",
+          "damageType": "fire",
+          "note": "One damage roll of the spell."
+         }
+        ]
+       },
+       {
+        "id": "lightning",
+        "name": "Lightning",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "lightning"
+          ]
+         },
+         {
+          "type": "damageBonus",
+          "amount": "cha",
+          "attacks": "spell",
+          "damageType": "lightning",
+          "note": "One damage roll of the spell."
+         }
+        ]
+       },
+       {
+        "id": "poison",
+        "name": "Poison",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "poison"
+          ]
+         },
+         {
+          "type": "damageBonus",
+          "amount": "cha",
+          "attacks": "spell",
+          "damageType": "poison",
+          "note": "One damage roll of the spell."
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "id": "srd:feature/draconic-sorcery-dragon-wings",
     "name": "Dragon Wings",
     "level": 14,
-    "text": "As a Bonus Action, you can cause draconic wings to appear on your back. The wings last for 1 hour or until you dismiss them (no action required). For the duration, you have a Fly Speed of 60 feet.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you spend 3 Sorcery Points (no action required) to restore your use of it."
+    "text": "As a Bonus Action, you can cause draconic wings to appear on your back. The wings last for 1 hour or until you dismiss them (no action required). For the duration, you have a Fly Speed of 60 feet.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you spend 3 Sorcery Points (no action required) to restore your use of it.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "dragonWings",
+      "name": "Dragon Wings",
+      "max": 1,
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ],
+      "note": "Or restore it by spending 3 Sorcery Points."
+     },
+     {
+      "type": "toggle",
+      "id": "dragonWingsActive",
+      "name": "Dragon Wings",
+      "action": "bonusAction",
+      "spend": "dragonWings",
+      "duration": "1 hour",
+      "effects": [
+       {
+        "type": "speed",
+        "kind": "fly",
+        "set": 60
+       }
+      ]
+     }
+    ]
    },
    {
     "id": "srd:feature/draconic-sorcery-dragon-companion",
     "name": "Dragon Companion",
     "level": 18,
-    "text": "You can cast *Summon Dragon* without a Material component. You can also cast it once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest.\n\nWhenever you start casting the spell, you can modify it so that it doesn’t require Concentration. If you do so, the spell’s duration becomes 1 minute for that casting."
+    "text": "You can cast *Summon Dragon* without a Material component. You can also cast it once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest.\n\nWhenever you start casting the spell, you can modify it so that it doesn’t require Concentration. If you do so, the spell’s duration becomes 1 minute for that casting.",
+    "effects": [
+     {
+      "type": "grantSpell",
+      "spell": "srd:spell/summon-dragon",
+      "mode": "perLongRest",
+      "uses": 1,
+      "noComponents": true,
+      "note": "Also castable without its Material component; can be cast without Concentration (duration 1 minute)."
+     }
+    ]
    }
   ]
  },

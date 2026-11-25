@@ -1,0 +1,86 @@
+{
+  "_about": "Ranger and Hunter.",
+
+  "srd:feature/ranger-spellcasting": [
+    { "type": "spellcasting", "ability": "wis", "progression": "half", "list": "srd:class/ranger",
+      "prepared": "col.preparedSpells", "changePrepared": "longRest", "focus": ["srd:item/druidic-focus"] }
+  ],
+  "srd:feature/ranger-favored-enemy": [
+    { "type": "grantSpell", "spell": "srd:spell/hunters-mark", "mode": "alwaysPrepared" },
+    { "type": "grantSpell", "spell": "srd:spell/hunters-mark", "mode": "perLongRest", "uses": "col.favoredEnemy",
+      "note": "Without a spell slot." }
+  ],
+  "srd:feature/ranger-weapon-mastery": [
+    { "type": "weaponMastery", "count": 2, "from": "any", "change": "longRest", "note": "Weapons you're proficient with." }
+  ],
+  "srd:feature/ranger-deft-explorer": [
+    { "type": "expertise", "choose": { "count": 1, "from": "proficientSkills" } },
+    { "type": "proficiency", "kind": "language", "choose": { "count": 2, "from": "any" } }
+  ],
+  "srd:feature/ranger-fighting-style": [
+    { "type": "choice", "id": "rangerFightingStyle", "name": "Fighting Style", "options": [
+      { "id": "feat", "name": "Fighting Style feat", "effects": [{ "type": "feat", "choose": { "category": ["fighting-style"] } }] },
+      { "id": "druidic-warrior", "name": "Druidic Warrior", "effects": [
+        { "type": "grantSpell", "mode": "known", "choose": { "count": 2, "list": ["srd:class/druid"], "level": 0 }, "ability": "wis",
+          "note": "They count as Ranger spells; replace one whenever you gain a Ranger level." } ] }
+    ] }
+  ],
+  "srd:feature/ranger-ranger-subclass": [{ "type": "subclass" }],
+  "srd:feature/ranger-ability-score-improvement": [
+    { "type": "feat", "choose": { "default": "srd:feat/ability-score-improvement" }, "atLevels": [4, 8, 12, 16] }
+  ],
+  "srd:feature/ranger-extra-attack": [{ "type": "extraAttack", "attacks": 2 }],
+  "srd:feature/ranger-roving": [
+    { "type": "speed", "kind": "walk", "bonus": 10, "when": { "armor": "notHeavy" } },
+    { "type": "speed", "kind": "climb", "set": "walk" },
+    { "type": "speed", "kind": "swim", "set": "walk" }
+  ],
+  "srd:feature/ranger-expertise": [{ "type": "expertise", "choose": { "count": 2, "from": "proficientSkills" } }],
+  "srd:feature/ranger-tireless": [
+    { "type": "resource", "id": "tireless", "name": "Tireless", "max": "max(1, wis)", "recharge": [{ "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Tireless", "cost": "magicAction", "uses": "tireless",
+      "text": "Gain 1d8 + WIS (minimum 1) Temporary Hit Points." },
+    { "type": "text", "text": "Finishing a Short Rest reduces your Exhaustion level by 1." }
+  ],
+  "srd:feature/ranger-relentless-hunter": [
+    { "type": "text", "text": "Taking damage can't break your Concentration on Hunter's Mark." }
+  ],
+  "srd:feature/ranger-natures-veil": [
+    { "type": "resource", "id": "naturesVeil", "name": "Nature’s Veil", "max": "max(1, wis)", "recharge": [{ "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Nature’s Veil", "cost": "bonusAction", "uses": "naturesVeil",
+      "text": "You have the Invisible condition until the end of your next turn." }
+  ],
+  "srd:feature/ranger-precise-hunter": [
+    { "type": "text", "text": "Advantage on attack rolls against the creature marked by your Hunter's Mark." }
+  ],
+  "srd:feature/ranger-feral-senses": [{ "type": "sense", "kind": "blindsight", "range": 30 }],
+  "srd:feature/ranger-epic-boon": [{ "type": "feat", "choose": { "recommended": ["srd:feat/boon-of-dimensional-travel"] } }],
+  "srd:feature/ranger-foe-slayer": [{ "type": "text", "text": "Your Hunter's Mark damage die is a d10." }],
+
+  "srd:feature/hunter-hunters-lore": [
+    { "type": "text", "text": "You know the Immunities, Resistances and Vulnerabilities of the creature marked by your Hunter's Mark." }
+  ],
+  "srd:feature/hunter-hunters-prey": [
+    { "type": "choice", "id": "huntersPrey", "name": "Hunter’s Prey", "change": "shortRest", "options": [
+      { "id": "colossus-slayer", "name": "Colossus Slayer", "effects": [
+        { "type": "damageBonus", "amount": "1d8", "attacks": "weapon", "oncePerTurn": true, "note": "Against a creature missing any Hit Points." } ] },
+      { "id": "horde-breaker", "name": "Horde Breaker", "effects": [
+        { "type": "text", "text": "Once per turn, another attack with the same weapon against a different creature within 5 feet of the target." } ] }
+    ] }
+  ],
+  "srd:feature/hunter-defensive-tactics": [
+    { "type": "choice", "id": "defensiveTactics", "name": "Defensive Tactics", "change": "shortRest", "options": [
+      { "id": "escape-the-horde", "name": "Escape the Horde", "effects": [
+        { "type": "text", "text": "Opportunity Attacks against you have Disadvantage." } ] },
+      { "id": "multiattack-defense", "name": "Multiattack Defense", "effects": [
+        { "type": "text", "text": "A creature that hits you has Disadvantage on its other attack rolls against you this turn." } ] }
+    ] }
+  ],
+  "srd:feature/hunter-superior-hunters-prey": [
+    { "type": "text", "text": "Once per turn, Hunter's Mark's extra damage also hits a different creature within 30 feet of the first." }
+  ],
+  "srd:feature/hunter-superior-hunters-defense": [
+    { "type": "action", "name": "Superior Hunter’s Defense", "cost": "reaction",
+      "text": "When you take damage: Resistance to that damage type until the end of the turn." }
+  ]
+}

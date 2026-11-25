@@ -690,6 +690,18 @@
    "id": "srd:language/undercommon",
    "name": "Undercommon",
    "rarity": "rare"
+  },
+  {
+   "id": "srd:language/druidic",
+   "name": "Druidic",
+   "rarity": "secret",
+   "grantedBy": "srd:feature/druid-druidic"
+  },
+  {
+   "id": "srd:language/thieves-cant",
+   "name": "Thieves’ Cant",
+   "rarity": "secret",
+   "grantedBy": "srd:feature/rogue-thieves-cant"
   }
  ],
  "trinkets": [

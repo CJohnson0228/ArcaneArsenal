@@ -216,6 +216,9 @@ def cell(value: str):
         return int(v.replace("−", "-"))
     if re.fullmatch(r"D\d+", v):
         return v.lower()
+    m = re.fullmatch(r"\+(\d+) ft\.", v)  # Unarmored Movement: "+10 ft."
+    if m:
+        return int(m[1])
     return v
 
 

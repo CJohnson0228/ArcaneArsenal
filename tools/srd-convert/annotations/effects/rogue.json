@@ -1,0 +1,73 @@
+{
+  "_about": "Rogue and Thief.",
+
+  "srd:feature/rogue-expertise": [
+    { "type": "expertise", "choose": { "count": 2, "from": "proficientSkills" }, "atLevels": [1, 6] }
+  ],
+  "srd:feature/rogue-sneak-attack": [
+    { "type": "damageBonus", "amount": "col.sneakAttack", "attacks": "finesseOrRanged", "oncePerTurn": true,
+      "note": "With Advantage, or an ally within 5 feet of the target (and no Disadvantage)." }
+  ],
+  "srd:feature/rogue-thieves-cant": [
+    { "type": "proficiency", "kind": "language", "ids": ["srd:language/thieves-cant"] },
+    { "type": "proficiency", "kind": "language", "choose": { "count": 1, "from": "any" } }
+  ],
+  "srd:feature/rogue-weapon-mastery": [
+    { "type": "weaponMastery", "count": 2, "from": "any", "change": "longRest", "note": "Weapons you're proficient with." }
+  ],
+  "srd:feature/rogue-cunning-action": [
+    { "type": "action", "name": "Cunning Action", "cost": "bonusAction", "text": "Dash, Disengage or Hide." }
+  ],
+  "srd:feature/rogue-rogue-subclass": [{ "type": "subclass" }],
+  "srd:feature/rogue-steady-aim": [
+    { "type": "action", "name": "Steady Aim", "cost": "bonusAction",
+      "text": "If you haven't moved this turn: Advantage on your next attack roll this turn; your Speed is 0 until the end of the turn." }
+  ],
+  "srd:feature/rogue-ability-score-improvement": [
+    { "type": "feat", "choose": { "default": "srd:feat/ability-score-improvement" }, "atLevels": [4, 8, 10, 12, 16] }
+  ],
+  "srd:feature/rogue-cunning-strike": [
+    { "type": "text", "text": "Forgo Sneak Attack dice for Cunning Strike effects (Poison, Trip, Withdraw); save DC 8 + DEX + PB." }
+  ],
+  "srd:feature/rogue-uncanny-dodge": [
+    { "type": "action", "name": "Uncanny Dodge", "cost": "reaction", "text": "Halve the damage of an attack that hits you from an attacker you can see." }
+  ],
+  "srd:feature/rogue-evasion": [
+    { "type": "text", "when": { "notCondition": "incapacitated" },
+      "text": "Dexterity saves for half damage: no damage on a success, half on a failure." }
+  ],
+  "srd:feature/rogue-reliable-talent": [
+    { "type": "rollBonus", "on": ["check:any"], "minimumRoll": 10, "note": "Ability checks using a skill or tool proficiency." }
+  ],
+  "srd:feature/rogue-improved-cunning-strike": [{ "type": "text", "text": "Up to two Cunning Strike effects per Sneak Attack." }],
+  "srd:feature/rogue-devious-strikes": [{ "type": "text", "text": "New Cunning Strike effects: Daze, Knock Out, Obscure." }],
+  "srd:feature/rogue-slippery-mind": [
+    { "type": "proficiency", "kind": "save", "ids": ["srd:ability/wisdom", "srd:ability/charisma"] }
+  ],
+  "srd:feature/rogue-elusive": [
+    { "type": "text", "when": { "notCondition": "incapacitated" }, "text": "No attack roll can have Advantage against you." }
+  ],
+  "srd:feature/rogue-epic-boon": [{ "type": "feat", "choose": { "recommended": ["srd:feat/boon-of-the-night-spirit"] } }],
+  "srd:feature/rogue-stroke-of-luck": [
+    { "type": "resource", "id": "strokeOfLuck", "name": "Stroke of Luck", "max": 1,
+      "recharge": [{ "on": "short", "amount": "all" }, { "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Stroke of Luck", "cost": "free", "uses": "strokeOfLuck", "text": "Turn a failed D20 Test into a 20." }
+  ],
+
+  "srd:feature/thief-fast-hands": [
+    { "type": "action", "name": "Fast Hands", "cost": "bonusAction",
+      "text": "Sleight of Hand (pick a lock, disarm a trap, pick a pocket), or Utilize, or the Magic action to use a magic item." }
+  ],
+  "srd:feature/thief-second-story-work": [
+    { "type": "speed", "kind": "climb", "set": "walk" },
+    { "type": "text", "text": "Use Dexterity instead of Strength to determine your jump distance." }
+  ],
+  "srd:feature/thief-supreme-sneak": [{ "type": "text", "text": "New Cunning Strike effect: Stealth Attack (1d6)." }],
+  "srd:feature/thief-use-magic-device": [
+    { "type": "attunement", "slots": 4 },
+    { "type": "text", "text": "Roll 1d6 when expending charges: on a 6, no charges used. Use any Spell Scroll with Intelligence (higher than level 1: Arcana check, DC 10 + spell level)." }
+  ],
+  "srd:feature/thief-thiefs-reflexes": [
+    { "type": "text", "text": "In the first round of combat, take a second turn at your Initiative minus 10." }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "_about": "Cleric and Life Domain.",
+
+  "srd:feature/cleric-spellcasting": [
+    { "type": "spellcasting", "ability": "wis", "progression": "full", "list": "srd:class/cleric",
+      "cantrips": "col.cantrips", "prepared": "col.preparedSpells", "changePrepared": "longRest",
+      "focus": ["srd:item/holy-symbol"] }
+  ],
+  "srd:feature/cleric-divine-order": [
+    { "type": "choice", "id": "divineOrder", "name": "Divine Order", "options": [
+      { "id": "protector", "name": "Protector", "effects": [
+        { "type": "proficiency", "kind": "weapon", "ids": ["martial"] },
+        { "type": "proficiency", "kind": "armor", "ids": ["heavy"] } ] },
+      { "id": "thaumaturge", "name": "Thaumaturge", "effects": [
+        { "type": "grantSpell", "mode": "known", "choose": { "count": 1, "list": ["srd:class/cleric"], "level": 0 },
+          "ability": "class", "note": "An extra Cleric cantrip." },
+        { "type": "rollBonus", "on": ["skill:arcana", "skill:religion"], "amount": "max(1, wis)" } ] }
+    ] }
+  ],
+  "srd:feature/cleric-channel-divinity": [
+    { "type": "resource", "id": "channelDivinity", "name": "Channel Divinity", "max": "col.channelDivinity",
+      "recharge": [{ "on": "short", "amount": 1 }, { "on": "long", "amount": "all" }] },
+    { "type": "attack", "name": "Divine Spark", "kind": "save", "save": "con", "dc": "8 + wis + pb", "uses": "channelDivinity",
+      "damage": { "dice": { "byLevel": { "2": "1d8", "7": "2d8", "13": "3d8", "18": "4d8" } }, "bonus": "wis" },
+      "range": "30 feet",
+      "note": "Magic action. Instead of damage (Necrotic or Radiant, half on a success), restore that many Hit Points." },
+    { "type": "attack", "name": "Turn Undead", "kind": "save", "save": "wis", "dc": "8 + wis + pb", "uses": "channelDivinity",
+      "range": "30 feet", "note": "Magic action. Undead that fail are Frightened and Incapacitated for 1 minute." }
+  ],
+  "srd:feature/cleric-cleric-subclass": [{ "type": "subclass" }],
+  "srd:feature/cleric-ability-score-improvement": [
+    { "type": "feat", "choose": { "default": "srd:feat/ability-score-improvement" }, "atLevels": [4, 8, 12, 16] }
+  ],
+  "srd:feature/cleric-sear-undead": [
+    { "type": "text", "text": "Turn Undead also deals Radiant damage to each Undead that fails: max(1, WIS) d8s." }
+  ],
+  "srd:feature/cleric-blessed-strikes": [
+    { "type": "choice", "id": "blessedStrikes", "name": "Blessed Strikes", "options": [
+      { "id": "divine-strike", "name": "Divine Strike", "effects": [
+        { "type": "damageBonus", "amount": { "byLevel": { "7": "1d8", "14": "2d8" } }, "attacks": "weapon", "oncePerTurn": true,
+          "note": "Necrotic or Radiant (your choice)." } ] },
+      { "id": "potent-spellcasting", "name": "Potent Spellcasting", "effects": [
+        { "type": "damageBonus", "amount": "wis", "attacks": "cantrip", "note": "Cleric cantrips." } ] }
+    ] }
+  ],
+  "srd:feature/cleric-divine-intervention": [
+    { "type": "resource", "id": "divineIntervention", "name": "Divine Intervention", "max": 1,
+      "recharge": [{ "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Divine Intervention", "cost": "magicAction", "uses": "divineIntervention",
+      "text": "Cast any Cleric spell of level 5 or lower (no Reaction spells) without a slot or Material components." }
+  ],
+  "srd:feature/cleric-improved-blessed-strikes": [
+    { "type": "text", "when": { "choice": "blessedStrikes=divine-strike" }, "text": "Divine Strike deals 2d8 (applied by Blessed Strikes)." },
+    { "type": "text", "when": { "choice": "blessedStrikes=potent-spellcasting" },
+      "text": "When a Cleric cantrip damages a creature, you or a creature within 60 feet gains Temporary Hit Points equal to twice your WIS modifier." }
+  ],
+  "srd:feature/cleric-epic-boon": [{ "type": "feat", "choose": { "recommended": ["srd:feat/boon-of-fate"] } }],
+  "srd:feature/cleric-greater-divine-intervention": [
+    { "type": "text", "text": "Divine Intervention can cast Wish; if it does, it can't be used again for 2d4 Long Rests." }
+  ],
+
+  "srd:feature/life-domain-disciple-of-life": [
+    { "type": "text", "text": "Spells cast with a slot that restore Hit Points restore 2 + the slot's level more." }
+  ],
+  "srd:feature/life-domain-life-domain-spells": [
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/aid" },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/bless" },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/cure-wounds" },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/lesser-restoration" },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/mass-healing-word", "when": { "classLevel": 5 } },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/revivify", "when": { "classLevel": 5 } },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/aura-of-life", "when": { "classLevel": 7 } },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/death-ward", "when": { "classLevel": 7 } },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/greater-restoration", "when": { "classLevel": 9 } },
+    { "type": "grantSpell", "mode": "alwaysPrepared", "spell": "srd:spell/mass-cure-wounds", "when": { "classLevel": 9 } }
+  ],
+  "srd:feature/life-domain-preserve-life": [
+    { "type": "action", "name": "Preserve Life", "cost": "magicAction", "uses": "channelDivinity",
+      "text": "Divide 5 × your Cleric level Hit Points among Bloodied creatures within 30 feet (each to at most half its maximum)." }
+  ],
+  "srd:feature/life-domain-blessed-healer": [
+    { "type": "text", "text": "After a slot spell heals others, you regain 2 + the slot's level Hit Points." }
+  ],
+  "srd:feature/life-domain-supreme-healing": [
+    { "type": "text", "text": "Healing dice from your spells and Channel Divinity are maximised." }
+  ]
+}

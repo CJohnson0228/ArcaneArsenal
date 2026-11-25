@@ -2,14 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://arcanearsenal.app/schema/dnd-5.2/effects.schema.json",
   "title": "Fifth Edition effects",
-  "description": "What a feature, trait, feat benefit or option does to a character (docs/DESIGN.md \u00a75). The same vocabulary serves SRD content and homebrew. Values that vary are formulas (Shared/engine toolkit): numbers, + - * /, min, max, floor, ceil, and the variables str\u2026cha (modifiers), score.str\u2026, pb, level, level.<class>, col.<column> (the owning class's table at its level), plus dice such as 2d6. New effect types are added here, in the engine and in the fixtures together; anything not modelled yet is a `text` effect.",
+  "description": "What a feature, trait, feat benefit or option does to a character (docs/DESIGN.md \u00a75). The same vocabulary serves SRD content and homebrew. Values that vary are formulas (Shared/engine toolkit): numbers, + - * /, min, max, floor, ceil, and the variables str\u2026cha (modifiers), score.str\u2026, pb, level, level.<class>, col.<column> (the owning class's table at its level), plus dice such as 2d6. New effect types are added here, in the engine and in the fixtures together; anything not modelled yet is a `text` effect. A feature listed at several levels applies its effects once, at its first level; parts gained later use `when.classLevel`, and choices gained again use `atLevels`.",
   "type": "array",
   "items": {
     "$ref": "#/$defs/effect"
   },
   "$defs": {
     "formula": {
-      "description": "A formula string, or a plain number.",
+      "description": "A formula string, a plain number, or a table by level: the value for the highest listed level reached (class level of the owning class, or character level with of=character).",
       "anyOf": [
         {
           "type": "string",
@@ -17,6 +17,40 @@
         },
         {
           "type": "number"
+        },
+        {
+          "type": "object",
+          "required": [
+            "byLevel"
+          ],
+          "properties": {
+            "byLevel": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "pattern": "^([1-9]|1[0-9]|20)$"
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            },
+            "of": {
+              "enum": [
+                "class",
+                "character"
+              ],
+              "default": "class"
+            }
+          },
+          "additionalProperties": false
         }
       ]
     },
@@ -308,6 +342,18 @@
           "$ref": "#/$defs/subclass"
         },
         {
+          "$ref": "#/$defs/spellList"
+        },
+        {
+          "$ref": "#/$defs/critRange"
+        },
+        {
+          "$ref": "#/$defs/attunement"
+        },
+        {
+          "$ref": "#/$defs/spellDC"
+        },
+        {
           "$ref": "#/$defs/text"
         }
       ]
@@ -348,6 +394,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -375,6 +430,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -439,6 +503,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -469,6 +542,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -491,6 +573,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -539,6 +630,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -578,6 +678,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -616,6 +725,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -641,6 +759,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -669,6 +796,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -737,6 +873,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -802,6 +947,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -914,6 +1068,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -1000,6 +1163,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -1025,7 +1197,8 @@
             "unarmed",
             "spell",
             "cantrip",
-            "any"
+            "any",
+            "finesseOrRanged"
           ]
         },
         "damageType": {
@@ -1064,6 +1237,15 @@
           },
           "additionalProperties": false,
           "description": "Extra dice whose count is a formula (Frenzy: col.rageDamage d6s)."
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -1088,6 +1270,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -1124,6 +1315,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -1156,6 +1356,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -1196,6 +1405,15 @@
         "minimumTotal": {
           "$ref": "#/$defs/formula",
           "description": "If the total is below this, use this instead (Indomitable Might: score.str)."
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -1254,6 +1472,7 @@
         "change": {
           "enum": [
             "never",
+            "shortRest",
             "longRest",
             "levelUp"
           ]
@@ -1263,6 +1482,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -1307,6 +1535,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -1344,6 +1581,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -1393,6 +1639,22 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
+        },
+        "change": {
+          "enum": [
+            "never",
+            "levelUp",
+            "longRest"
+          ]
         }
       },
       "additionalProperties": false
@@ -1409,6 +1671,15 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
@@ -1443,6 +1714,172 @@
         },
         "note": {
           "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
+        }
+      },
+      "additionalProperties": false
+    },
+    "spellList": {
+      "description": "More spell lists the owning class's spells can be chosen from (Magical Secrets).",
+      "type": "object",
+      "required": [
+        "type",
+        "add"
+      ],
+      "properties": {
+        "type": {
+          "const": "spellList"
+        },
+        "add": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          }
+        },
+        "for": {
+          "enum": [
+            "prepared",
+            "replacements",
+            "all"
+          ],
+          "default": "all"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
+        }
+      },
+      "additionalProperties": false
+    },
+    "critRange": {
+      "description": "Critical Hits on a d20 of this or higher (Improved Critical: 19).",
+      "type": "object",
+      "required": [
+        "type",
+        "min"
+      ],
+      "properties": {
+        "type": {
+          "const": "critRange"
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 20
+        },
+        "attacks": {
+          "enum": [
+            "weapon",
+            "weaponOrUnarmed",
+            "spell",
+            "any"
+          ]
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
+        }
+      },
+      "additionalProperties": false
+    },
+    "attunement": {
+      "description": "How many magic items the character can be attuned to (normally 3).",
+      "type": "object",
+      "required": [
+        "type",
+        "slots"
+      ],
+      "properties": {
+        "type": {
+          "const": "attunement"
+        },
+        "slots": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
+        }
+      },
+      "additionalProperties": false
+    },
+    "spellDC": {
+      "description": "A bonus to the spell save DC of the owning class's spells (or all spells).",
+      "type": "object",
+      "required": [
+        "type",
+        "amount"
+      ],
+      "properties": {
+        "type": {
+          "const": "spellDC"
+        },
+        "amount": {
+          "$ref": "#/$defs/formula"
+        },
+        "scope": {
+          "enum": [
+            "class",
+            "all"
+          ],
+          "default": "class"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        },
+        "atLevels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "description": "Gained again at each of these levels in the owning class (ASI at 4, 8, 12, 16; Expertise at 2 and 9). Without it an effect is gained once, at the feature's level."
         }
       },
       "additionalProperties": false
