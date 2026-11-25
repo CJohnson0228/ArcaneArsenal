@@ -22,3 +22,8 @@ supabase/.temp/
 !.vscode/extensions.json
 .idea/
 .DS_Store
+
+# Purchased rulebooks: reference only, never commit (SRD_CC_v5.2.1.pdf is CC-BY and may be tracked)
+DungeonMastersGuide2024.pdf
+PlayersHandbook2024.pdf
+reference/
