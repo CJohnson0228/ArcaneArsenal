@@ -1,0 +1,26 @@
+{
+  "description": "Formula language conformance cases. Every engine build (native and WebAssembly) must give these results. 'expect' is exact ('7/2' is a fraction); 'down'/'up'/'nearest' are the rounded results; 'error' is a substring of the error message.",
+  "cases": [
+    { "formula": "10 + dex + con", "vars": { "dex": 3, "con": 3 }, "expect": "16" },
+    { "formula": "pb * 2", "vars": { "pb": 3 }, "expect": "6" },
+    { "formula": "level / 2", "vars": { "level": 5 }, "expect": "5/2", "down": 2, "up": 3, "nearest": 3 },
+    { "formula": "level / 3 * 3", "vars": { "level": 10 }, "expect": "10" },
+    { "formula": "ceil(level / 2)", "vars": { "level": 7 }, "expect": "4" },
+    { "formula": "floor(level / 2)", "vars": { "level": 7 }, "expect": "3" },
+    { "formula": "max(1, cha)", "vars": { "cha": -1 }, "expect": "1" },
+    { "formula": "min(5, level.wizard + 1)", "vars": { "level.wizard": 3 }, "expect": "4" },
+    { "formula": "(con + siz) / 2", "vars": { "con": 13, "siz": 12 }, "expect": "25/2", "up": 13 },
+    { "formula": "skill / 20", "vars": { "skill": 75 }, "expect": "15/4", "up": 4 },
+    { "formula": "-3 - -2", "vars": {}, "expect": "-1" },
+    { "formula": "-5 / 2", "vars": {}, "expect": "-5/2", "down": -3, "up": -2, "nearest": -2 },
+    { "formula": "abs(-4) + round(2.5)", "vars": {}, "expect": "7" },
+    { "formula": "0.5 * 7", "vars": {}, "expect": "7/2" },
+    { "formula": "col.rage_damage", "vars": { "col.rage_damage": 2 }, "expect": "2" },
+    { "formula": "dex +", "vars": { "dex": 1 }, "error": "expected" },
+    { "formula": "foo(1)", "vars": {}, "error": "unknown function" },
+    { "formula": "wis + 1", "vars": {}, "error": "unknown variable 'wis'" },
+    { "formula": "1 / (level - 5)", "vars": { "level": 5 }, "error": "division by zero" },
+    { "formula": "(1 + 2", "vars": {}, "error": "missing ')'" },
+    { "formula": "", "vars": {}, "error": "empty" }
+  ]
+}

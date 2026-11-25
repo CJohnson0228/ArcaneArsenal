@@ -1,0 +1,19 @@
+{
+  "description": "Dice notation conformance cases: normalised text, minimum, maximum and exact average (no average for keep-highest/lowest).",
+  "cases": [
+    { "notation": "2d6", "text": "2d6", "min": 2, "max": 12, "average": "7" },
+    { "notation": "d20", "text": "1d20", "min": 1, "max": 20, "average": "21/2" },
+    { "notation": "1d8+3", "text": "1d8 + 3", "min": 4, "max": 11, "average": "15/2" },
+    { "notation": "d%", "text": "1d100", "min": 1, "max": 100, "average": "101/2" },
+    { "notation": "4d6kh3", "text": "4d6kh3", "min": 3, "max": 18 },
+    { "notation": "2d20kl1", "text": "2d20kl1", "min": 1, "max": 20 },
+    { "notation": "-1d4", "text": "-1d4", "min": -4, "max": -1, "average": "-5/2" },
+    { "notation": "2d6 + 1d4 - 1", "text": "2d6 + 1d4 - 1", "min": 2, "max": 15, "average": "17/2" },
+    { "notation": "1d8 + str", "vars": { "str": 3 }, "text": "1d8 + str", "min": 4, "max": 11, "average": "15/2" },
+    { "notation": "1d8 + dex", "vars": { "dex": -1 }, "text": "1d8 + dex", "min": 0, "max": 7, "average": "7/2" },
+    { "notation": "2d", "error": "sides" },
+    { "notation": "0d6", "error": "count" },
+    { "notation": "3d6kh4", "error": "keep" },
+    { "notation": "1d1", "error": "sides" }
+  ]
+}
