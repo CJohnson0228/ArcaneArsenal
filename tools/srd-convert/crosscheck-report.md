@@ -8,7 +8,15 @@ review every difference against the PDF (the official text).
 - `srd:spell/control-weather` (Control Weather): reviewed, use **MD**. Same three tables; the PDF reader orders the Wind heading wrongly.
 - `srd:spell/rope-trick` (Rope Trick): reviewed, use **MD**. The PDF reader kept a line-break hyphen (extra-dimensional).
 - `srd:spell/scrying` (Scrying): reviewed, use **MD**. The Markdown prints the two save-modifier tables separately; the PDF reader merges them. Same text.
-- `srd:spell/telekinesis` (Telekinesis): reviewed, use **PDF**. The official SRD 5.2.1 PDF (p168) stops mid-sentence at 'manipulating a simple tool,'. The Markdown's continuation ('opening a door or a container, …') appears nowhere in the SRD, so it isn't CC-BY content and must not ship. Use the PDF text.
+- `srd:spell/telekinesis` (Telekinesis): reviewed, use **PDF**. The official SRD 5.2.1 PDF (p168) stops mid-sentence at 'manipulating a simple tool,' (a typesetting error). The Markdown's continuation is the 2024 Player's Handbook text (checked: PHB p330), which isn't CC-BY, so it must not ship. Use the PDF text; the comma becomes a period (annotations/text-fixes.json).
+
+## Backgrounds, species and feats: 103 entries, 5 differ, 0 not reviewed
+
+- `srd:background/sage` (Sage): reviewed, use **MD**. The PDF reader split 'Calligrapher’s' at a line break.
+- `srd:option/gnome-gnomish-lineage-rock-gnome` (Rock Gnome): reviewed, use **MD**. The PDF reader split 'extinguish' at a line break.
+- `srd:trait/elf-elven-lineage` (Elven Lineage): reviewed, use **MD**. Same text; the PDF reader puts the spellcasting-ability paragraph after the Elven Lineages table.
+- `srd:trait/tiefling-fiendish-legacy` (Fiendish Legacy): reviewed, use **MD**. The Fiendish Legacies table belongs to this trait (it follows it in the Markdown); the PDF reader attaches it to the next trait and drops the level 3/5 spells from its rows.
+- `srd:trait/tiefling-otherworldly-presence` (Otherworldly Presence): reviewed, use **MD**. See Fiendish Legacy: the table isn't part of this trait.
 
 ## Classes: 296 entries, 5 differ, 0 not reviewed
 

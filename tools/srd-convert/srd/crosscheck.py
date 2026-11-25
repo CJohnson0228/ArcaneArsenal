@@ -21,7 +21,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import classes, mdsource, spells
+from . import classes, mdsource, origins, spells
 from .source import Source
 
 HERE = Path(__file__).resolve().parents[1]
@@ -114,6 +114,21 @@ def class_entries(parsed: tuple[list[dict], list[dict]]) -> list[dict]:
     return out
 
 
+def origin_entries(backgrounds: list[dict], species: list[dict], feats: list[dict]) -> list[dict]:
+    out: list[dict] = list(backgrounds)
+    for s in species:
+        out.append({k: v for k, v in s.items() if k != "traits"})
+        for t in s["traits"]:
+            out.append({k: v for k, v in t.items() if k != "options"})
+            out.extend(t.get("options", []))
+    for f in feats:
+        out.append({k: v for k, v in f.items() if k != "benefits"})
+        out.extend(f["benefits"])
+    for e in out:
+        e.pop("tables", None)
+    return out
+
+
 def load_reviewed() -> dict[str, dict]:
     import json
 
@@ -150,6 +165,13 @@ def run() -> int:
     errors: list[str] = []
     for kind, parse_md, parse_pdf in [
         ("Spells", lambda: spells.parse(mdsource.read("spells"), errors), lambda: spells.parse(src.blocks(104, 175), errors)),
+        ("Backgrounds, species and feats",
+         lambda: origin_entries(origins.backgrounds(mdsource.read("character-origins"), errors),
+                                origins.species(mdsource.read("character-origins"), errors),
+                                origins.feats(mdsource.read("feats"), errors)),
+         lambda: origin_entries(origins.backgrounds(src.blocks(82, 88), errors),
+                                origins.species(src.blocks(82, 88), errors),
+                                origins.feats(src.blocks(86, 88), errors))),
         ("Classes", lambda: class_entries(classes.parse(mdsource.read("classes"), errors)),
          lambda: class_entries(classes.parse(src.blocks(28, 82), errors))),
     ]:

@@ -1,0 +1,12 @@
+{
+  "_about": "Edits we make to SRD 5.2.1 text. CC-BY-4.0 requires indicating changes; this list is the record and is summarised on the app's licences screen. Each fix replaces `from` with `to` in one field of one entry, and the build fails if `from` isn't found.",
+  "fixes": [
+    {
+      "id": "srd:spell/telekinesis",
+      "field": "text",
+      "from": "such as manipulating a simple tool,",
+      "to": "such as manipulating a simple tool.",
+      "why": "The SRD 5.2.1 PDF ends this sentence at a comma (typesetting error). The rest of the sentence isn't in the SRD."
+    }
+  ]
+}

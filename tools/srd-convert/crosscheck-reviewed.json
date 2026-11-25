@@ -13,7 +13,7 @@
   },
   "srd:spell/telekinesis": {
     "use": "pdf",
-    "note": "The official SRD 5.2.1 PDF (p168) stops mid-sentence at 'manipulating a simple tool,'. The Markdown's continuation ('opening a door or a container, …') appears nowhere in the SRD, so it isn't CC-BY content and must not ship. Use the PDF text."
+    "note": "The official SRD 5.2.1 PDF (p168) stops mid-sentence at 'manipulating a simple tool,' (a typesetting error). The Markdown's continuation is the 2024 Player's Handbook text (checked: PHB p330), which isn't CC-BY, so it must not ship. Use the PDF text; the comma becomes a period (annotations/text-fixes.json)."
   },
   "srd:class/bard": {
     "use": "pdf",
@@ -40,5 +40,25 @@
   "srd:optionGroup/metamagic": {
     "use": "md",
     "note": "The PDF reader split 'Metamagic' at a line break."
+  },
+  "srd:background/sage": {
+    "use": "md",
+    "note": "The PDF reader split 'Calligrapher’s' at a line break."
+  },
+  "srd:option/gnome-gnomish-lineage-rock-gnome": {
+    "use": "md",
+    "note": "The PDF reader split 'extinguish' at a line break."
+  },
+  "srd:trait/elf-elven-lineage": {
+    "use": "md",
+    "note": "Same text; the PDF reader puts the spellcasting-ability paragraph after the Elven Lineages table."
+  },
+  "srd:trait/tiefling-fiendish-legacy": {
+    "use": "md",
+    "note": "The Fiendish Legacies table belongs to this trait (it follows it in the Markdown); the PDF reader attaches it to the next trait and drops the level 3/5 spells from its rows."
+  },
+  "srd:trait/tiefling-otherworldly-presence": {
+    "use": "md",
+    "note": "See Fiendish Legacy: the table isn't part of this trait."
   }
 }
