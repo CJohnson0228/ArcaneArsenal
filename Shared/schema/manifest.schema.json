@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcanearsenal.app/schema/manifest.schema.json",
+  "title": "Arcane Arsenal bundle manifest",
+  "description": "manifest.json at the root of every .aa bundle (docs/DESIGN.md §7.5). The C++ core (Shared/engine/platform/src/manifest.cpp) is the authority; keep the two in step. Unknown top-level fields are allowed and preserved.",
+  "type": "object",
+  "required": ["format", "kind", "system", "id", "name", "revision", "author", "license", "files"],
+  "properties": {
+    "format": { "const": 1 },
+    "kind": { "enum": ["character", "pack", "game", "campaign", "adventure"] },
+    "system": { "$ref": "#/$defs/id", "examples": ["dnd-5.2", "brp-uge"] },
+    "id": { "$ref": "#/$defs/id" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "version": { "type": "string", "description": "Human label such as 5.2.1" },
+    "revision": { "type": "integer", "minimum": 1, "description": "Increases on every save" },
+    "author": {
+      "type": "object",
+      "required": ["id"],
+      "properties": { "id": { "type": "string", "minLength": 1 }, "name": { "type": "string" } }
+    },
+    "license": { "type": "string", "minLength": 1, "examples": ["CC-BY-4.0", "ORC", "proprietary"] },
+    "attribution": { "type": "string" },
+    "dependsOn": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": { "id": { "$ref": "#/$defs/id" }, "minRevision": { "type": "integer", "minimum": 1 } }
+      }
+    },
+    "files": {
+      "type": "object",
+      "required": ["content.json"],
+      "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9._:-]{1,128}$" }
+  }
+}

@@ -1,11 +1,43 @@
 #include "character.h"
+#include "library.h"
 #include "rules.h"
 
 #include <algorithm>
+#include <array>
+
+namespace {
+
+const std::array<const char *, 6> kAbilityKeys{"str", "dex", "con", "int", "wis", "cha"};
+
+} // namespace
 
 Character::Character(QObject *parent)
     : QObject(parent)
 {
+    reset();
+}
+
+bool Character::readOnly() const
+{
+    // Unsaved characters are always the user's own.
+    return !characterId().isEmpty() && !Library::instance()->isMine(m_record);
+}
+
+void Character::markDirty()
+{
+    if (!m_dirty) {
+        m_dirty = true;
+        emit dirtyChanged();
+    }
+}
+
+void Character::setName(const QString &name)
+{
+    if (name == m_name)
+        return;
+    m_name = name;
+    emit nameChanged();
+    markDirty();
 }
 
 void Character::setLevel(int level)
@@ -15,6 +47,44 @@ void Character::setLevel(int level)
         return;
     m_level = level;
     emit levelChanged();
+    markDirty();
+}
+
+void Character::setClassId(const QString &id)
+{
+    if (id == m_classId)
+        return;
+    m_classId = id;
+    emit classIdChanged();
+    markDirty();
+}
+
+void Character::setSpeciesId(const QString &id)
+{
+    if (id == m_speciesId)
+        return;
+    m_speciesId = id;
+    emit speciesIdChanged();
+    markDirty();
+}
+
+void Character::setBackgroundId(const QString &id)
+{
+    if (id == m_backgroundId)
+        return;
+    m_backgroundId = id;
+    emit backgroundIdChanged();
+    markDirty();
+}
+
+void Character::setScore(int index, int value)
+{
+    value = std::clamp(value, 1, 30);
+    if (m_scores[index] == value)
+        return;
+    m_scores[index] = value;
+    emit abilityScoresChanged();
+    markDirty();
 }
 
 int Character::proficiencyBonus() const
@@ -22,30 +92,29 @@ int Character::proficiencyBonus() const
     return arcane::rules::proficiencyBonus(m_level);
 }
 
-void Character::reset()
+void Character::reset(const QString &system)
 {
-    loadFromMap({});
+    loadFromRecord({{QStringLiteral("system"), system},
+                    {QStringLiteral("packs"), QVariantList{QStringLiteral("srd-5.2")}}});
 }
 
-void Character::loadFromMap(const QVariantMap &row)
+void Character::loadFromRecord(const QVariantMap &record)
 {
-    const QVariantMap scores = row.value(QStringLiteral("ability_scores")).toMap();
-    auto score = [&scores](const char *key) { return scores.value(QLatin1String(key), 10).toInt(); };
+    m_record = record;
+    const QVariantMap build = record.value(QStringLiteral("build")).toMap();
+    const QVariantMap scores = build.value(QStringLiteral("abilityScores")).toMap();
 
-    m_characterId = row.value(QStringLiteral("id")).toString();
-    m_name = row.value(QStringLiteral("name")).toString();
-    m_level = std::clamp(row.value(QStringLiteral("level"), 1).toInt(), 1, 20);
-    m_classId = row.value(QStringLiteral("class_id")).toString();
-    m_speciesId = row.value(QStringLiteral("species_id")).toString();
-    m_backgroundId = row.value(QStringLiteral("background_id")).toString();
-    m_strength = score("str");
-    m_dexterity = score("dex");
-    m_constitution = score("con");
-    m_intelligence = score("int");
-    m_wisdom = score("wis");
-    m_charisma = score("cha");
+    m_name = record.value(QStringLiteral("name")).toString();
+    m_level = std::clamp(build.value(QStringLiteral("level"), 1).toInt(), 1, 20);
+    m_classId = build.value(QStringLiteral("classId")).toString();
+    m_speciesId = build.value(QStringLiteral("speciesId")).toString();
+    m_backgroundId = build.value(QStringLiteral("backgroundId")).toString();
+    for (std::size_t i = 0; i < kAbilityKeys.size(); ++i)
+        m_scores[i] = std::clamp(scores.value(QLatin1String(kAbilityKeys[i]), 10).toInt(), 1, 30);
 
-    emit characterIdChanged();
+    m_dirty = false;
+    emit recordChanged();
+    emit dirtyChanged();
     emit nameChanged();
     emit levelChanged();
     emit classIdChanged();
@@ -54,28 +123,21 @@ void Character::loadFromMap(const QVariantMap &row)
     emit abilityScoresChanged();
 }
 
-QVariantMap Character::toMap() const
+QVariantMap Character::toRecord() const
 {
-    auto nullable = [](const QString &s) { return s.isEmpty() ? QVariant::fromValue(nullptr) : QVariant(s); };
-
-    QVariantMap row{
-        {QStringLiteral("name"), m_name},
-        {QStringLiteral("edition"), QStringLiteral("srd-5.2")},
-        {QStringLiteral("level"), m_level},
-        {QStringLiteral("class_id"), nullable(m_classId)},
-        {QStringLiteral("species_id"), nullable(m_speciesId)},
-        {QStringLiteral("background_id"), nullable(m_backgroundId)},
-        {QStringLiteral("ability_scores"),
-         QVariantMap{
-             {QStringLiteral("str"), m_strength},
-             {QStringLiteral("dex"), m_dexterity},
-             {QStringLiteral("con"), m_constitution},
-             {QStringLiteral("int"), m_intelligence},
-             {QStringLiteral("wis"), m_wisdom},
-             {QStringLiteral("cha"), m_charisma},
-         }},
-    };
-    if (!m_characterId.isEmpty())
-        row.insert(QStringLiteral("id"), m_characterId);
-    return row;
+    QVariantMap record = m_record;
+    QVariantMap build = m_record.value(QStringLiteral("build")).toMap();
+    QVariantMap scores;
+    for (std::size_t i = 0; i < kAbilityKeys.size(); ++i)
+        scores.insert(QLatin1String(kAbilityKeys[i]), m_scores[i]);
+    build.insert(QStringLiteral("level"), m_level);
+    build.insert(QStringLiteral("classId"), m_classId);
+    build.insert(QStringLiteral("speciesId"), m_speciesId);
+    build.insert(QStringLiteral("backgroundId"), m_backgroundId);
+    build.insert(QStringLiteral("abilityScores"), scores);
+    record.insert(QStringLiteral("name"), m_name);
+    record.insert(QStringLiteral("build"), build);
+    if (!record.contains(QStringLiteral("state")))
+        record.insert(QStringLiteral("state"), QVariantMap{});
+    return record;
 }

@@ -5,10 +5,12 @@ project(ArcaneArsenalMobile VERSION 0.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Gui Quick QuickControls2)
+# Everything ArcaneCore uses, found at this level so Qt can resolve its dependencies.
+find_package(Qt6 6.8 REQUIRED COMPONENTS Gui Network Qml Quick QuickControls2 Sql)
 qt_standard_project_setup(REQUIRES 6.8)
 
-add_subdirectory(../Shared/qt ${CMAKE_CURRENT_BINARY_DIR}/ArcaneCore)
+# The binary dir matches the QML module path (ArcaneArsenal/Core) so qmllint can find it.
+add_subdirectory(../Shared/qt ${CMAKE_CURRENT_BINARY_DIR}/ArcaneArsenal/Core)
 
 qt_add_executable(ArcaneArsenalMobile src/main.cpp)
 

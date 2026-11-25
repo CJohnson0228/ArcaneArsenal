@@ -1,56 +1,93 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.Material
+import QtQuick.Dialogs
 import QtQuick.Layouts
 import ArcaneArsenal.Core
 
 ApplicationWindow {
     id: window
 
-    property var characters: []
-
     width: 400
     height: 800
     visible: true
     title: qsTr("Arcane Arsenal")
+    color: Theme.background
 
     Material.theme: Material.Dark
-    Material.accent: Material.Amber
+    Material.accent: Theme.accent
+    Material.background: Theme.background
 
-    Character { id: draft }
-
-    Connections {
-        target: SupabaseClient
-        function onSessionChanged() {
-            if (SupabaseClient.signedIn) {
-                SupabaseClient.fetchCharacters()
-                stack.replace(null, listPage)
-            } else {
-                window.characters = []
-                draft.reset()
-                stack.replace(null, signInPage)
+    header: ToolBar {
+        Material.background: Theme.surface
+        RowLayout {
+            anchors.fill: parent
+            ToolButton {
+                visible: stack.depth > 1
+                text: "‹"
+                font.pixelSize: 24
+                onClicked: stack.pop()
             }
-        }
-        function onCharactersFetched(rows) { window.characters = rows }
-        function onCharacterSaved(row) {
-            draft.loadFromMap(row)
-            SupabaseClient.fetchCharacters()
-            stack.pop()
+            Label {
+                Layout.leftMargin: stack.depth > 1 ? 0 : 16
+                text: stack.currentItem?.pageTitle ?? qsTr("Arcane Arsenal")
+                font.pixelSize: 20
+                color: Theme.accentBright
+                elide: Text.ElideRight
+                Layout.fillWidth: true
+            }
+            ToolButton {
+                text: "⋮"
+                font.pixelSize: 22
+                onClicked: menu.open()
+                Menu {
+                    id: menu
+                    y: parent.height
+                    MenuItem { text: qsTr("Receive…"); onTriggered: openDialog.open() }
+                    MenuItem { text: qsTr("Settings"); onTriggered: stack.push(settingsPage) }
+                    MenuItem { text: qsTr("About & licences"); onTriggered: stack.push(licencesPage) }
+                }
+            }
         }
     }
 
     StackView {
         id: stack
         anchors.fill: parent
-        initialItem: signInPage
+        initialItem: GameLauncher {
+            readonly property string pageTitle: qsTr("Arcane Arsenal")
+            onGameChosen: gameId => stack.push(listPage, { gameId: gameId })
+        }
+    }
+
+    // Phones share through the system share sheet in M5; until then, files.
+    FileDialog {
+        id: openDialog
+        title: qsTr("Receive")
+        nameFilters: [qsTr("Arcane Arsenal files (*.aa)"), qsTr("All files (*)")]
+        onAccepted: stack.push(receivePage, { file: selectedFile })
     }
 
     Component {
-        id: signInPage
-        Page {
-            SignInForm {
-                anchors.centerIn: parent
-                width: parent.width - 48
+        id: settingsPage
+        SettingsPage { readonly property string pageTitle: qsTr("Settings") }
+    }
+
+    Component {
+        id: licencesPage
+        LicencesPage { readonly property string pageTitle: qsTr("About & licences") }
+    }
+
+    Component {
+        id: receivePage
+        ReceivePage {
+            readonly property string pageTitle: qsTr("Receive")
+            onCancelled: stack.pop()
+            onImported: (kind, itemId) => {
+                stack.pop()
+                if (kind === "character")
+                    stack.push(builderPage, { characterId: itemId })
             }
         }
     }
@@ -58,29 +95,23 @@ ApplicationWindow {
     Component {
         id: listPage
         Page {
-            header: ToolBar {
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: 16
-                    Label {
-                        text: qsTr("Characters")
-                        font.pixelSize: 20
-                        Layout.fillWidth: true
-                    }
-                    ToolButton {
-                        text: qsTr("Sign out")
-                        onClicked: SupabaseClient.signOut()
-                    }
-                }
+            id: list
+
+            required property string gameId
+            readonly property string pageTitle: Theme.game(gameId).name
+            property var characters: Library.characters(gameId)
+
+            background: Rectangle { color: Theme.background }
+
+            Connections {
+                target: Library
+                function onCharactersChanged() { list.characters = Library.characters(list.gameId) }
             }
 
             CharacterList {
                 anchors.fill: parent
-                characters: window.characters
-                onSelected: row => {
-                    draft.loadFromMap(row)
-                    stack.push(builderPage)
-                }
+                characters: list.characters
+                onSelected: record => stack.push(builderPage, { characterId: record.id })
             }
 
             RoundButton {
@@ -92,10 +123,7 @@ ApplicationWindow {
                 text: "+"
                 font.pixelSize: 28
                 highlighted: true
-                onClicked: {
-                    draft.reset()
-                    stack.push(builderPage)
-                }
+                onClicked: stack.push(builderPage, { gameId: list.gameId })
             }
         }
     }
@@ -103,21 +131,21 @@ ApplicationWindow {
     Component {
         id: builderPage
         Page {
-            header: ToolBar {
-                RowLayout {
-                    anchors.fill: parent
-                    ToolButton {
-                        text: "‹"
-                        font.pixelSize: 24
-                        onClicked: stack.pop()
-                    }
-                    Label {
-                        text: draft.name || qsTr("New character")
-                        font.pixelSize: 20
-                        elide: Text.ElideRight
-                        Layout.fillWidth: true
-                    }
-                }
+            id: builder
+
+            property string characterId
+            property string gameId: "dnd-5.2"
+            readonly property string pageTitle: draft.name || qsTr("New character")
+
+            background: Rectangle { color: Theme.background }
+
+            Character { id: draft }
+
+            Component.onCompleted: {
+                if (characterId)
+                    draft.loadFromRecord(Library.character(characterId))
+                else
+                    draft.reset(gameId)
             }
 
             ScrollView {
@@ -127,10 +155,56 @@ ApplicationWindow {
                 contentWidth: availableWidth
 
                 CharacterBuilderForm {
+                    id: form
                     width: scroll.availableWidth
                     character: draft
                     abilityColumns: 2
-                    onSaveRequested: SupabaseClient.saveCharacter(draft.toMap())
+
+                    onSaveRequested: {
+                        const saved = Library.saveCharacter(draft.toRecord())
+                        if (saved.id) {
+                            draft.loadFromRecord(saved)
+                            form.statusIsError = false
+                            form.status = qsTr("Saved.")
+                        } else {
+                            form.statusIsError = true
+                            form.status = Library.lastError
+                        }
+                    }
+                    onExportRequested: {
+                        saveDialog.selectedFile = saveDialog.currentFolder + "/" + Bundles.suggestedFileName(draft.characterId)
+                        saveDialog.open()
+                    }
+                    onDuplicateRequested: {
+                        const copy = Library.duplicateCharacter(draft.characterId)
+                        if (copy.id)
+                            draft.loadFromRecord(copy)
+                    }
+                    onDeleteRequested: confirmDelete.open()
+                }
+            }
+
+            FileDialog {
+                id: saveDialog
+                fileMode: FileDialog.SaveFile
+                nameFilters: [qsTr("Arcane Arsenal files (*.aa)")]
+                defaultSuffix: "aa"
+                onAccepted: {
+                    const result = Bundles.exportCharacter(draft.characterId, selectedFile)
+                    form.statusIsError = !result.ok
+                    form.status = result.ok ? qsTr("Saved to %1.").arg(result.path) : result.error
+                }
+            }
+
+            Dialog {
+                id: confirmDelete
+                anchors.centerIn: parent
+                modal: true
+                title: qsTr("Delete %1?").arg(draft.name)
+                standardButtons: Dialog.Cancel | Dialog.Ok
+                onAccepted: {
+                    Library.deleteCharacter(draft.characterId)
+                    stack.pop()
                 }
             }
         }

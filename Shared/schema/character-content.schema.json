@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcanearsenal.app/schema/character-content.schema.json",
+  "title": "Character bundle content",
+  "description": "content.json of a bundle whose manifest kind is 'character'. build and state are defined by the game app named in manifest.system.",
+  "type": "object",
+  "required": ["build", "state", "packs"],
+  "properties": {
+    "build": { "type": "object", "description": "The player's choices" },
+    "state": { "type": "object", "description": "Play state: HP lost, resources spent…" },
+    "packs": { "type": "array", "items": { "type": "string" }, "description": "Pack IDs the character uses" }
+  }
+}
