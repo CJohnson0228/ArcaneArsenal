@@ -15,20 +15,6 @@
     "use": "pdf",
     "note": "The official SRD 5.2.1 PDF (p168) stops mid-sentence at 'manipulating a simple tool,' (a typesetting error). The Markdown's continuation is the 2024 Player's Handbook text (checked: PHB p330), which isn't CC-BY, so it must not ship. Use the PDF text; the comma becomes a period (annotations/text-fixes.json)."
   },
-  "srd:class/bard": {
-    "use": "pdf",
-    "fields": [
-      "tools"
-    ],
-    "note": "The Markdown drops the quotes in (see “Equipment”)."
-  },
-  "srd:class/monk": {
-    "use": "pdf",
-    "fields": [
-      "tools"
-    ],
-    "note": "The Markdown drops the quotes in (see “Equipment”)."
-  },
   "srd:feature/druid-wild-shape": {
     "use": "pdf",
     "note": "The SRD hyphenates shape-shift (mid-line in Animal Shapes); the Markdown has 'shapeshifting'."

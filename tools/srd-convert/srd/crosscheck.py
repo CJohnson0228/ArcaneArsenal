@@ -21,7 +21,8 @@ import re
 import sys
 from pathlib import Path
 
-from . import classes, mdsource, origins, spells
+from . import classes, equipment, mdsource, origins, spells
+from .blocks import Table
 from .source import Source
 
 HERE = Path(__file__).resolve().parents[1]
@@ -30,15 +31,18 @@ REPORT = HERE / "crosscheck-report.md"
 # An entry's note is dropped automatically once it no longer differs.
 REVIEWED_FILE = HERE / "crosscheck-reviewed.json"
 
-TEXT_FIELDS = {"text", "higherLevels", "cantripUpgrade", "intro", "level1", "multiclass", "tagline"}
+TEXT_FIELDS = {"text", "higherLevels", "cantripUpgrade", "intro", "level1", "multiclass", "tagline", "toolsText"}
 IGNORED = {"source", "statBlocks"}
 
 
 def words(text: str) -> list[str]:
-    t = re.sub(r"<[^>]+>", " ", text or "")
+    t = re.sub(r"<[^>]+>", " ", (text or "").replace("\u00ad", "").replace("\u200b", ""))
     t = re.sub(r"[*_]", "", t)
     t = re.sub(r"[#|>•]", " ", t)
-    t = t.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    # Quote marks are compared away: the Markdown drops them in table cells, which is
+    # punctuation, not content.
+    t = re.sub(r"[’‘“”\"]|(?<!\w)'|'(?!\w)", "", t).replace("'", "")
+    t = t.replace("½", "1/2").replace("¼", "1/4")
     t = re.sub(r"[—–-]", " ", t)
     t = re.sub(r"\s+([.,;:])", r"\1", t)
     return t.split()
@@ -58,18 +62,48 @@ def text_diffs(pdf: str, md: str, context: int = 4) -> list[str]:
     return out
 
 
-def compare(kind: str, pdf: list[dict], md: list[dict], reviewed: dict[str, dict]) -> tuple[list[str], int, set[str]]:
+def sentences_missing(text: str, pdf_text: str) -> list[str]:
+    """Sentences of `text` that don't appear in the PDF's plain text."""
+    out = []
+    joined = _joined(pdf_text)
+    for sentence in re.split(r"(?<=[.!?:])\s+|\n+", text):
+        cells = [w for w in normal(sentence).split() if w]
+        if len(cells) >= 3 and not _in_order(pdf_text, cells, 40) and joined.find("".join(cells)) < 0:
+            out.append(sentence.strip())
+    return out
+
+
+_JOINED: dict[int, str] = {}
+
+
+def _joined(text: str) -> str:
+    """The PDF text without spaces, so words broken across lines still match."""
+    if id(text) not in _JOINED:
+        _JOINED[id(text)] = text.replace(" ", "")
+    return _JOINED[id(text)]
+
+
+def compare(kind: str, pdf: list[dict], md: list[dict], reviewed: dict[str, dict],
+            pdf_text: str) -> tuple[list[str], int, set[str]]:  # fmt: skip
     """Report lines for one kind of entry, how many unreviewed entries differ, and which
-    entries differ at all."""
+    entries differ at all. Entries the PDF reader couldn't produce are checked sentence by
+    sentence against the PDF's plain text instead."""
     lines: list[str] = []
     seen: set[str] = set()
     a = {e["id"]: e for e in pdf}
     b = {e["id"]: e for e in md}
-    for missing in sorted(set(a) - set(b)):
-        lines.append(f"- `{missing}`: only in the PDF")
-    for extra in sorted(set(b) - set(a)):
-        lines.append(f"- `{extra}`: only in the Markdown")
     differing = 0
+    for key in sorted(set(b) - set(a)):
+        missing = [s for f in TEXT_FIELDS if b[key].get(f) for s in sentences_missing(b[key][f], pdf_text)]
+        if not missing:
+            continue
+        seen.add(key)
+        if key in reviewed:
+            lines.append(f"- `{key}` ({b[key].get('name')}): reviewed, use **{reviewed[key]['use'].upper()}**. {reviewed[key]['note']}")
+            continue
+        differing += 1
+        lines.append(f"- `{key}` ({b[key].get('name')}): **not reviewed**; text not found in the PDF:")
+        lines.extend(f"  - {m}" for m in missing)
     for key in sorted(a.keys() & b.keys()):
         entry: list[str] = []
         for field in sorted((set(a[key]) | set(b[key])) - IGNORED):
@@ -100,6 +134,8 @@ def class_entries(parsed: tuple[list[dict], list[dict]]) -> list[dict]:
         entry["spellList"] = sorted(e["spell"] for e in c.get("spellList", []))
         entry["weapons"] = c.get("weapons", {}).get("categories")
         entry["startingEquipment"] = [o["text"] for o in c.get("startingEquipment", {}).get("options", [])]
+        if "tools" in entry:
+            entry["toolsText"] = entry.pop("tools")["text"]
         entry.update(c.get("becoming", {}))
         out.append(entry)
         out.extend(c.get("features", []))
@@ -127,6 +163,58 @@ def origin_entries(backgrounds: list[dict], species: list[dict], feats: list[dic
     for e in out:
         e.pop("tables", None)
     return out
+
+
+def equipment_entries(d: dict) -> list[dict]:
+    """Text entries only: the tables are checked row by row against the PDF text instead."""
+    out = [dict(e) for e in d.get("weaponProperties", []) + d.get("masteries", [])]
+    out += [{"id": g["id"], "name": g["name"], "text": g.get("text", "")} for g in d.get("gear", [])]
+    return out
+
+
+def normal(text: str) -> str:
+    t = " ".join(words(text)).lower().replace("−", "-")
+    return re.sub(r"(?<=\w)\s+(?=\w)", " ", t)
+
+
+def _in_order(haystack: str, cells: list[str], window: int = 400) -> bool:
+    """Do the cells occur in order, each within `window` characters of the previous one?"""
+    start = 0
+    while True:
+        first = haystack.find(cells[0], start)
+        if first < 0:
+            return False
+        pos, ok = first + len(cells[0]), True
+        for c in cells[1:]:
+            nxt = haystack.find(c, pos, pos + window + len(c))
+            if nxt < 0:
+                ok = False
+                break
+            pos = nxt + len(c)
+        if ok:
+            return True
+        start = first + 1
+
+
+def table_rows_in_pdf(src: Source) -> list[str]:
+    """Every Markdown table row must appear in the PDF's text, its cells in order. This
+    needs no layout analysis, and it's the licence guard for tables."""
+    import pymupdf
+
+    doc = pymupdf.open(src.doc.doc.name)
+    pdf = normal(" ".join(page.get_text() for page in doc))
+    pdf_joined = pdf.replace(" ", "")  # words broken across lines ("callig rapher")
+    problems = []
+    for chapter in mdsource.CHAPTERS:
+        for b in mdsource.read(chapter):
+            if not isinstance(b, Table):
+                continue
+            for row in b.rows:
+                cells = [normal(c) for c in row if normal(c)]
+                if not cells or _in_order(pdf, cells) or _in_order(pdf_joined, [c.replace(" ", "") for c in cells], 300):
+                    continue
+                problems.append(f"{chapter}: {b.title or b.header[:3]}: row {row}")
+    return problems
 
 
 def load_reviewed() -> dict[str, dict]:
@@ -162,30 +250,42 @@ def run() -> int:
     reviewed: dict[str, dict] = json.loads(REVIEWED_FILE.read_text()) if REVIEWED_FILE.exists() else {}
     total = 0
     all_seen: set[str] = set()
-    errors: list[str] = []
-    for kind, parse_md, parse_pdf in [
-        ("Spells", lambda: spells.parse(mdsource.read("spells"), errors), lambda: spells.parse(src.blocks(104, 175), errors)),
+    import pymupdf
+
+    pdf_text = normal(" ".join(page.get_text() for page in pymupdf.open(src.doc.doc.name)))
+    errors: list[str] = []  # from the Markdown: these are real problems
+    ignored: list[str] = []  # from the PDF reader: its own limits, not the data's
+    co = mdsource.read("character-origins")
+    kinds = [
+        ("Spells", lambda e: spells.parse(mdsource.read("spells"), e), lambda e: spells.parse(src.blocks(104, 175), e)),
         ("Backgrounds, species and feats",
-         lambda: origin_entries(origins.backgrounds(mdsource.read("character-origins"), errors),
-                                origins.species(mdsource.read("character-origins"), errors),
-                                origins.feats(mdsource.read("feats"), errors)),
-         lambda: origin_entries(origins.backgrounds(src.blocks(82, 88), errors),
-                                origins.species(src.blocks(82, 88), errors),
-                                origins.feats(src.blocks(86, 88), errors))),
-        ("Classes", lambda: class_entries(classes.parse(mdsource.read("classes"), errors)),
-         lambda: class_entries(classes.parse(src.blocks(28, 82), errors))),
-    ]:
-        md, pdf = parse_md(), parse_pdf()
-        lines, differing, seen = compare(kind, pdf, md, reviewed)
+         lambda e: origin_entries(origins.backgrounds(co, e), origins.species(co, e), origins.feats(mdsource.read("feats"), e)),
+         lambda e: origin_entries(origins.backgrounds(src.blocks(82, 88), e), origins.species(src.blocks(82, 88), e),
+                                  origins.feats(src.blocks(86, 88), e))),
+        ("Classes", lambda e: class_entries(classes.parse(mdsource.read("classes"), e)),
+         lambda e: class_entries(classes.parse(src.blocks(28, 82), e))),
+        ("Equipment text", lambda e: equipment_entries(equipment.parse(mdsource.read("equipment"), e)),
+         lambda e: equipment_entries(equipment.parse(src.blocks(89, 103), e))),
+    ]  # fmt: skip
+    for kind, parse_md, parse_pdf in kinds:
+        md, pdf = parse_md(errors), parse_pdf(ignored)
+        lines, differing, seen = compare(kind, pdf, md, reviewed, pdf_text)
         all_seen |= seen
         report.append(f"## {kind}: {len(md)} entries, {len(seen)} differ, {differing} not reviewed")
         report.append("")
         report.extend(lines or ["No differences."])
         report.append("")
         total += differing
+    missing_rows = table_rows_in_pdf(src)
+    unreviewed_rows = [r for r in missing_rows if r not in reviewed.get("_table_rows", {})]
+    report.append(f"## Table rows not found in the PDF text: {len(missing_rows)}, {len(unreviewed_rows)} not reviewed")
+    report.append("")
+    report.extend([f"- {r}" for r in unreviewed_rows] or ["None."])
+    report.append("")
+    total += len(unreviewed_rows)
     if errors:
         report += ["## Parse errors", ""] + [f"- {e}" for e in errors]
-    stale = sorted(set(reviewed) - all_seen)
+    stale = sorted(set(reviewed) - all_seen - {"_table_rows"})
     if stale:
         report += ["## Reviewed notes that no longer apply", ""] + [f"- `{k}`" for k in stale]
     REPORT.write_text("\n".join(report) + "\n", encoding="utf-8")

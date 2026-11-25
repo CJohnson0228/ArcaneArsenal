@@ -18,11 +18,17 @@ review every difference against the PDF (the official text).
 - `srd:trait/tiefling-fiendish-legacy` (Fiendish Legacy): reviewed, use **MD**. The Fiendish Legacies table belongs to this trait (it follows it in the Markdown); the PDF reader attaches it to the next trait and drops the level 3/5 spells from its rows.
 - `srd:trait/tiefling-otherworldly-presence` (Otherworldly Presence): reviewed, use **MD**. See Fiendish Legacy: the table isn't part of this trait.
 
-## Classes: 296 entries, 5 differ, 0 not reviewed
+## Classes: 296 entries, 3 differ, 0 not reviewed
 
-- `srd:class/bard` (Bard): reviewed, use **PDF**. The Markdown drops the quotes in (see “Equipment”).
-- `srd:class/monk` (Monk): reviewed, use **PDF**. The Markdown drops the quotes in (see “Equipment”).
 - `srd:feature/druid-wild-shape` (Wild Shape): reviewed, use **PDF**. The SRD hyphenates shape-shift (mid-line in Animal Shapes); the Markdown has 'shapeshifting'.
 - `srd:feature/wizard-wizard-subclass` (Wizard Subclass): reviewed, use **MD**. Same text; the PDF reader places the Expanding a Spellbook sidebar inside the feature.
 - `srd:optionGroup/metamagic` (Metamagic): reviewed, use **MD**. The PDF reader split 'Metamagic' at a line break.
+
+## Equipment text: 100 entries, 0 differ, 0 not reviewed
+
+No differences.
+
+## Table rows not found in the PDF text: 1, 1 not reviewed
+
+- monsters-A-Z: ['', '', 'MOD']: row ['**CHA**', '27', '+8 +8', '+8 +8']
 

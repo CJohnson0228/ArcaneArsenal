@@ -294,7 +294,28 @@ def parse(text: str) -> list[Block]:
         para.append(s)
         i += 1
     flush()
-    return blocks
+    return join_lone_run_ins(blocks)
+
+
+def join_lone_run_ins(blocks: list[Block]) -> list[Block]:
+    """`**Ammunition.**` alone on a line, with its text in the next paragraph: join them."""
+    out: list[Block] = []
+    for b in blocks:
+        prev = out[-1] if out else None
+        if (
+            isinstance(b, Paragraph)
+            and isinstance(prev, Paragraph)
+            and not prev.bullet
+            and len([r for r in prev.runs if r.text.strip()]) == 1
+            and (prev.runs[0].bold or prev.runs[0].italic)
+            and prev.text.endswith(".")
+        ):
+            merged = Paragraph(prev.runs + [Run(" ")] + b.runs, b.bullet, 0)
+            merged.line = getattr(prev, "line", 0)  # type: ignore[attr-defined]
+            out[-1] = merged
+            continue
+        out.append(b)
+    return out
 
 
 def _strip_inline(text: str) -> str:
