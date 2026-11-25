@@ -23,8 +23,20 @@ Shared/
   fixtures/       Conformance cases every build of the core must pass
   data/           Built-in rules data and pack list
 sources/          Openly licensed source documents (SRD 5.2.1, BRP ORC document)
-tools/            Checks and (later) converters
+tools/            Checks and the SRD converter (dev-only)
 ```
+
+### How the three apps share one rules engine
+
+The game rules are written once, in C++ (`Shared/engine`). The Qt desktop and mobile apps
+link that code directly. The web app is still a normal React + Vite app for its screens, but it
+doesn't reimplement the rules in TypeScript: Emscripten compiles the same C++ to a WebAssembly
+module, which React calls through a thin wrapper (`Web/src/core`). So every app computes the
+same results from the same code, and the shared fixtures in `Shared/fixtures` check that.
+
+There is no server and no account. Desktop and mobile store data in SQLite through Qt; the web
+app stores it in SQLite compiled to WebAssembly, saved in the browser's private file storage
+(OPFS).
 
 ## Prerequisites
 
