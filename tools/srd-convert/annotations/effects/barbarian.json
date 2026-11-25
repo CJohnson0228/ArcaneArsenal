@@ -1,0 +1,89 @@
+{
+  "_about": "Barbarian and Path of the Berserker. Text-only effects mark features whose rules the sheet shows but doesn't compute.",
+
+  "srd:feature/barbarian-rage": [
+    { "type": "resource", "id": "rage", "name": "Rage", "max": "col.rages",
+      "recharge": [{ "on": "short", "amount": 1 }, { "on": "long", "amount": "all" }] },
+    { "type": "toggle", "id": "raging", "name": "Raging", "action": "bonusAction", "spend": "rage",
+      "requires": { "armor": "notHeavy" }, "duration": "until the end of your next turn; extendable up to 10 minutes",
+      "effects": [
+        { "type": "resistance", "damage": ["bludgeoning", "piercing", "slashing"] },
+        { "type": "damageBonus", "amount": "col.rageDamage", "attacks": "strBased" },
+        { "type": "advantage", "on": ["check:str", "save:str"] },
+        { "type": "text", "text": "You can't maintain Concentration, and you can't cast spells." }
+      ] }
+  ],
+  "srd:feature/barbarian-unarmored-defense": [
+    { "type": "acFormula", "name": "Unarmored Defense", "formula": "10 + dex + con", "shield": true, "when": { "armor": "none" } }
+  ],
+  "srd:feature/barbarian-weapon-mastery": [
+    { "type": "weaponMastery", "count": "col.weaponMastery", "from": "simpleOrMartialMelee", "change": "longRest" }
+  ],
+  "srd:feature/barbarian-danger-sense": [
+    { "type": "advantage", "on": ["save:dex"], "when": { "notCondition": "incapacitated" } }
+  ],
+  "srd:feature/barbarian-reckless-attack": [
+    { "type": "toggle", "id": "reckless", "name": "Reckless Attack", "action": "free",
+      "duration": "until the start of your next turn",
+      "effects": [
+        { "type": "advantage", "on": ["attack:str"] },
+        { "type": "advantage", "on": ["attack:any"], "against": true }
+      ] }
+  ],
+  "srd:feature/barbarian-barbarian-subclass": [{ "type": "subclass" }],
+  "srd:feature/barbarian-primal-knowledge": [
+    { "type": "proficiency", "kind": "skill", "choose": { "count": 1, "from": "classSkills" } },
+    { "type": "text", "when": { "toggle": "raging" },
+      "text": "Acrobatics, Intimidation, Perception, Stealth and Survival checks can be made as Strength checks." }
+  ],
+  "srd:feature/barbarian-ability-score-improvement": [
+    { "type": "feat", "choose": { "default": "srd:feat/ability-score-improvement" } }
+  ],
+  "srd:feature/barbarian-extra-attack": [{ "type": "extraAttack", "attacks": 2 }],
+  "srd:feature/barbarian-fast-movement": [
+    { "type": "speed", "kind": "walk", "bonus": 10, "when": { "armor": "notHeavy" } }
+  ],
+  "srd:feature/barbarian-feral-instinct": [{ "type": "advantage", "on": ["initiative"] }],
+  "srd:feature/barbarian-instinctive-pounce": [{ "type": "text" }],
+  "srd:feature/barbarian-brutal-strike": [{ "type": "text" }],
+  "srd:feature/barbarian-relentless-rage": [
+    { "type": "text", "counter": { "name": "Relentless Rage uses since a rest (DC 10 + 5 each)" } }
+  ],
+  "srd:feature/barbarian-improved-brutal-strike": [{ "type": "text" }],
+  "srd:feature/barbarian-persistent-rage": [
+    { "type": "resource", "id": "persistentRage", "name": "Persistent Rage", "max": 1,
+      "recharge": [{ "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Regain all Rage uses", "cost": "free", "uses": "persistentRage",
+      "text": "When you roll Initiative." },
+    { "type": "text", "text": "Rage lasts 10 minutes without extending; it ends early only if you're Unconscious or don Heavy armor." }
+  ],
+  "srd:feature/barbarian-improved-brutal-strike-17": [{ "type": "text" }],
+  "srd:feature/barbarian-indomitable-might": [
+    { "type": "rollBonus", "on": ["check:str", "save:str"], "minimumTotal": "score.str" }
+  ],
+  "srd:feature/barbarian-epic-boon": [
+    { "type": "feat", "choose": { "recommended": ["srd:feat/boon-of-irresistible-offense"] } }
+  ],
+  "srd:feature/barbarian-primal-champion": [
+    { "type": "abilityScore", "increase": { "str": 4, "con": 4 }, "max": 25, "raiseMax": 25 }
+  ],
+
+  "srd:feature/path-of-the-berserker-frenzy": [
+    { "type": "damageBonus", "dice": { "count": "col.rageDamage", "sides": 6 }, "attacks": "strBased", "oncePerTurn": true,
+      "when": { "all": [{ "toggle": "raging" }, { "toggle": "reckless" }] } }
+  ],
+  "srd:feature/path-of-the-berserker-mindless-rage": [
+    { "type": "conditionImmunity", "conditions": ["charmed", "frightened"], "when": { "toggle": "raging" } }
+  ],
+  "srd:feature/path-of-the-berserker-retaliation": [
+    { "type": "action", "name": "Retaliation", "cost": "reaction",
+      "text": "When a creature within 5 feet damages you: one melee attack against it." }
+  ],
+  "srd:feature/path-of-the-berserker-intimidating-presence": [
+    { "type": "resource", "id": "intimidatingPresence", "name": "Intimidating Presence", "max": 1,
+      "recharge": [{ "on": "long", "amount": "all" }] },
+    { "type": "attack", "name": "Intimidating Presence", "kind": "save", "save": "wis", "dc": "8 + str + pb",
+      "uses": "intimidatingPresence", "range": "30-foot Emanation",
+      "note": "Frightened for 1 minute on a failed save. Spend a use of Rage to restore this use." }
+  ]
+}

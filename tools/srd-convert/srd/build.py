@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import classes, crosscheck, equipment, glossary, magic_items, mdsource, monsters, origins, spells
+from . import classes, crosscheck, effects, equipment, glossary, magic_items, mdsource, monsters, origins, spells
 from .blocks import Table
 from .common import ABILITIES, ref, slug
 from .pdftext import ROOT
@@ -299,6 +299,7 @@ def main(argv: list[str]) -> int:
     try:
         content = collect(errors, src)
         content, fixes = apply_fixes(content)
+        content = effects.apply(content, errors)
     except BuildError as e:
         print(f"build: {e}", file=sys.stderr)
         return 1
@@ -319,7 +320,8 @@ def main(argv: list[str]) -> int:
     for name, text in files.items():
         (OUT / name).write_text(text, encoding="utf-8")
     counts = {k: len(content[k]) for k in FILES if isinstance(content[k], list)}
-    print(f"wrote {OUT.relative_to(ROOT)}: {counts}", file=sys.stderr)
+    done, total = effects.coverage(content)
+    print(f"wrote {OUT.relative_to(ROOT)}: {counts}; effects annotated: {done}/{total}", file=sys.stderr)
     return 0
 
 

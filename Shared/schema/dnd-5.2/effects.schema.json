@@ -1,0 +1,1451 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcanearsenal.app/schema/dnd-5.2/effects.schema.json",
+  "title": "Fifth Edition effects",
+  "description": "What a feature, trait, feat benefit or option does to a character (docs/DESIGN.md \u00a75). The same vocabulary serves SRD content and homebrew. Values that vary are formulas (Shared/engine toolkit): numbers, + - * /, min, max, floor, ceil, and the variables str\u2026cha (modifiers), score.str\u2026, pb, level, level.<class>, col.<column> (the owning class's table at its level), plus dice such as 2d6. New effect types are added here, in the engine and in the fixtures together; anything not modelled yet is a `text` effect.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/effect"
+  },
+  "$defs": {
+    "formula": {
+      "description": "A formula string, or a plain number.",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "ability": {
+      "enum": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "ref": {
+      "type": "string",
+      "pattern": "^[a-z]+:[a-zA-Z]+/[a-z0-9-]+$"
+    },
+    "localId": {
+      "type": "string",
+      "pattern": "^[a-z][a-zA-Z0-9-]*$",
+      "description": "Unique within the character: resources, toggles and choices refer to each other by it."
+    },
+    "damageType": {
+      "enum": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "force",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "psychic",
+        "radiant",
+        "slashing",
+        "thunder"
+      ]
+    },
+    "condition": {
+      "enum": [
+        "blinded",
+        "charmed",
+        "deafened",
+        "exhaustion",
+        "frightened",
+        "grappled",
+        "incapacitated",
+        "invisible",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained",
+        "stunned",
+        "unconscious"
+      ]
+    },
+    "rest": {
+      "enum": [
+        "short",
+        "long",
+        "dawn",
+        "initiative",
+        "turn"
+      ]
+    },
+    "actionCost": {
+      "enum": [
+        "action",
+        "bonusAction",
+        "reaction",
+        "free",
+        "magicAction",
+        "utilize",
+        "none"
+      ]
+    },
+    "roll": {
+      "description": "What a roll modifier applies to: check:<ability>, save:<ability>, skill:<skill-slug>, attack:<str|dex|spell|melee|ranged|weapon|unarmed>, initiative, deathSave, concentration, d20 (every D20 Test).",
+      "type": "string",
+      "pattern": "^(check:(str|dex|con|int|wis|cha|any)|save:(str|dex|con|int|wis|cha|any)|skill:[a-z-]+|attack:(str|dex|spell|melee|ranged|weapon|unarmed|any)|initiative|deathSave|concentration|d20)$"
+    },
+    "when": {
+      "description": "Applies only while true. Combine with all/any/not.",
+      "type": "object",
+      "properties": {
+        "armor": {
+          "enum": [
+            "none",
+            "light",
+            "medium",
+            "heavy",
+            "notHeavy",
+            "any"
+          ]
+        },
+        "shield": {
+          "type": "boolean"
+        },
+        "toggle": {
+          "$ref": "#/$defs/localId"
+        },
+        "classLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "description": "Level in the owning class is at least this."
+        },
+        "characterLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "wielding": {
+          "enum": [
+            "noWeapon",
+            "melee",
+            "ranged",
+            "twoHanded",
+            "oneHanded",
+            "versatileTwoHanded",
+            "light",
+            "finesseOrRanged",
+            "simpleOrMartial",
+            "monkWeapon",
+            "none"
+          ]
+        },
+        "unarmored": {
+          "type": "boolean"
+        },
+        "condition": {
+          "$ref": "#/$defs/condition"
+        },
+        "notCondition": {
+          "$ref": "#/$defs/condition"
+        },
+        "bloodied": {
+          "type": "boolean"
+        },
+        "choice": {
+          "type": "string",
+          "description": "<choiceId>=<optionId>: a choice made elsewhere."
+        },
+        "all": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/when"
+          }
+        },
+        "any": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/when"
+          }
+        },
+        "not": {
+          "$ref": "#/$defs/when"
+        }
+      },
+      "additionalProperties": false
+    },
+    "choose": {
+      "type": "object",
+      "required": [
+        "count"
+      ],
+      "properties": {
+        "count": {
+          "$ref": "#/$defs/formula"
+        },
+        "from": {
+          "description": "IDs to choose from, or a named pool: any, proficientSkills, proficientSkillsOrTools, classSkills (the class's level-1 skill list).",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            {
+              "enum": [
+                "any",
+                "proficientSkills",
+                "proficientSkillsOrTools",
+                "classSkills",
+                "artisanTools",
+                "musicalInstruments",
+                "gamingSets"
+              ]
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "common": {
+      "description": "Fields every effect may carry.",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string",
+          "description": "Shown with the effect; not computed."
+        }
+      }
+    },
+    "effect": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "oneOf": [
+        {
+          "$ref": "#/$defs/proficiency"
+        },
+        {
+          "$ref": "#/$defs/expertise"
+        },
+        {
+          "$ref": "#/$defs/abilityScore"
+        },
+        {
+          "$ref": "#/$defs/acFormula"
+        },
+        {
+          "$ref": "#/$defs/acBonus"
+        },
+        {
+          "$ref": "#/$defs/speed"
+        },
+        {
+          "$ref": "#/$defs/sense"
+        },
+        {
+          "$ref": "#/$defs/defense"
+        },
+        {
+          "$ref": "#/$defs/conditionImmunity"
+        },
+        {
+          "$ref": "#/$defs/hpBonus"
+        },
+        {
+          "$ref": "#/$defs/resource"
+        },
+        {
+          "$ref": "#/$defs/spellcasting"
+        },
+        {
+          "$ref": "#/$defs/grantSpell"
+        },
+        {
+          "$ref": "#/$defs/attack"
+        },
+        {
+          "$ref": "#/$defs/damageBonus"
+        },
+        {
+          "$ref": "#/$defs/extraAttack"
+        },
+        {
+          "$ref": "#/$defs/weaponMastery"
+        },
+        {
+          "$ref": "#/$defs/rollModifier"
+        },
+        {
+          "$ref": "#/$defs/rollBonus"
+        },
+        {
+          "$ref": "#/$defs/choice"
+        },
+        {
+          "$ref": "#/$defs/toggle"
+        },
+        {
+          "$ref": "#/$defs/action"
+        },
+        {
+          "$ref": "#/$defs/feat"
+        },
+        {
+          "$ref": "#/$defs/subclass"
+        },
+        {
+          "$ref": "#/$defs/text"
+        }
+      ]
+    },
+    "proficiency": {
+      "description": "Proficiency in skills, saves, weapons, armor, tools or languages: fixed `ids`, or a `choose`.",
+      "type": "object",
+      "required": [
+        "type",
+        "kind"
+      ],
+      "properties": {
+        "type": {
+          "const": "proficiency"
+        },
+        "kind": {
+          "enum": [
+            "skill",
+            "save",
+            "weapon",
+            "armor",
+            "tool",
+            "language"
+          ]
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Refs, or categories for weapons/armor: simple, martial, light, medium, heavy, shield."
+        },
+        "choose": {
+          "$ref": "#/$defs/choose"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "expertise": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "expertise"
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          }
+        },
+        "choose": {
+          "$ref": "#/$defs/choose"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "abilityScore": {
+      "description": "Fixed increases, a chosen increase, a minimum (\"becomes 19\"), or a raised maximum.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "abilityScore"
+        },
+        "increase": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/ability"
+          },
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "choose": {
+          "type": "object",
+          "required": [
+            "from",
+            "amount"
+          ],
+          "properties": {
+            "from": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ability"
+              }
+            },
+            "amount": {
+              "type": "integer"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "split": {
+              "type": "boolean",
+              "description": "ASI style: +2 to one or +1 to two."
+            }
+          },
+          "additionalProperties": false
+        },
+        "max": {
+          "type": "integer",
+          "description": "Increases from this effect can't raise a score above this."
+        },
+        "raiseMax": {
+          "type": "integer",
+          "description": "The score's maximum becomes this (Epic Boons, Primal Champion)."
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "acFormula": {
+      "description": "An alternative base AC; the character uses the best one available (only one at a time).",
+      "type": "object",
+      "required": [
+        "type",
+        "formula"
+      ],
+      "properties": {
+        "type": {
+          "const": "acFormula"
+        },
+        "name": {
+          "type": "string"
+        },
+        "formula": {
+          "$ref": "#/$defs/formula"
+        },
+        "shield": {
+          "type": "boolean",
+          "description": "A Shield's bonus still applies."
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "acBonus": {
+      "type": "object",
+      "required": [
+        "type",
+        "amount"
+      ],
+      "properties": {
+        "type": {
+          "const": "acBonus"
+        },
+        "amount": {
+          "$ref": "#/$defs/formula"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "speed": {
+      "description": "Add to a speed, or set one (a Fly Speed equal to your Speed: set: \"walk\").",
+      "type": "object",
+      "required": [
+        "type",
+        "kind"
+      ],
+      "properties": {
+        "type": {
+          "const": "speed"
+        },
+        "kind": {
+          "enum": [
+            "walk",
+            "fly",
+            "swim",
+            "climb",
+            "burrow"
+          ]
+        },
+        "bonus": {
+          "$ref": "#/$defs/formula"
+        },
+        "set": {
+          "description": "A number/formula, or another speed's name.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "enum": [
+                "walk"
+              ]
+            }
+          ]
+        },
+        "hover": {
+          "type": "boolean"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sense": {
+      "type": "object",
+      "required": [
+        "type",
+        "kind",
+        "range"
+      ],
+      "properties": {
+        "type": {
+          "const": "sense"
+        },
+        "kind": {
+          "enum": [
+            "darkvision",
+            "blindsight",
+            "tremorsense",
+            "truesight"
+          ]
+        },
+        "range": {
+          "$ref": "#/$defs/formula"
+        },
+        "mode": {
+          "enum": [
+            "set",
+            "increase"
+          ],
+          "default": "set",
+          "description": "set: at least this range; increase: add to an existing one."
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "defense": {
+      "type": "object",
+      "required": [
+        "type",
+        "damage"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "resistance",
+            "immunity",
+            "vulnerability"
+          ]
+        },
+        "damage": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/damageType"
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^choice:[a-zA-Z0-9-]+$",
+              "description": "The damage type a choice determined (Draconic Ancestry)."
+            }
+          ]
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "conditionImmunity": {
+      "type": "object",
+      "required": [
+        "type",
+        "conditions"
+      ],
+      "properties": {
+        "type": {
+          "const": "conditionImmunity"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "hpBonus": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "hpBonus"
+        },
+        "amount": {
+          "$ref": "#/$defs/formula"
+        },
+        "perLevel": {
+          "type": "integer",
+          "description": "Per character level (Dwarven Toughness), or per level in the owning class with perClassLevel."
+        },
+        "perClassLevel": {
+          "type": "boolean"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "resource": {
+      "description": "Limited uses: a maximum and how it recharges. Spending is done by actions and toggles.",
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "name",
+        "max"
+      ],
+      "properties": {
+        "type": {
+          "const": "resource"
+        },
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "name": {
+          "type": "string"
+        },
+        "max": {
+          "$ref": "#/$defs/formula"
+        },
+        "die": {
+          "$ref": "#/$defs/formula",
+          "description": "For resources that are dice (Bardic Inspiration): the die size, e.g. col.bardicDie."
+        },
+        "recharge": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "on",
+              "amount"
+            ],
+            "properties": {
+              "on": {
+                "$ref": "#/$defs/rest"
+              },
+              "amount": {
+                "anyOf": [
+                  {
+                    "const": "all"
+                  },
+                  {
+                    "$ref": "#/$defs/formula"
+                  }
+                ]
+              },
+              "until": {
+                "$ref": "#/$defs/formula",
+                "description": "Regain only up to this many (Superior Inspiration)."
+              },
+              "when": {
+                "$ref": "#/$defs/when"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spellcasting": {
+      "type": "object",
+      "required": [
+        "type",
+        "ability",
+        "progression",
+        "list"
+      ],
+      "properties": {
+        "type": {
+          "const": "spellcasting"
+        },
+        "ability": {
+          "$ref": "#/$defs/ability"
+        },
+        "progression": {
+          "enum": [
+            "full",
+            "half",
+            "third",
+            "pact"
+          ],
+          "description": "How this class's levels count toward multiclass spell slots (pact: Pact Magic, separate)."
+        },
+        "list": {
+          "$ref": "#/$defs/ref"
+        },
+        "cantrips": {
+          "$ref": "#/$defs/formula"
+        },
+        "prepared": {
+          "$ref": "#/$defs/formula"
+        },
+        "changePrepared": {
+          "enum": [
+            "longRest",
+            "levelUp"
+          ],
+          "description": "When prepared spells can be swapped."
+        },
+        "ritual": {
+          "enum": [
+            "prepared",
+            "spellbook"
+          ],
+          "description": "Which spells can be cast as Rituals."
+        },
+        "focus": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          }
+        },
+        "spellbook": {
+          "type": "boolean"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "grantSpell": {
+      "description": "A spell the character always has: always prepared, known, at will, or cast without a slot N times.",
+      "type": "object",
+      "required": [
+        "type",
+        "mode"
+      ],
+      "properties": {
+        "type": {
+          "const": "grantSpell"
+        },
+        "spell": {
+          "$ref": "#/$defs/ref"
+        },
+        "choose": {
+          "type": "object",
+          "required": [
+            "count"
+          ],
+          "properties": {
+            "count": {
+              "$ref": "#/$defs/formula"
+            },
+            "list": {
+              "description": "Spell list(s) to choose from.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            "level": {
+              "description": "Spell level, or 'max' for any level the character can cast.",
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9
+                },
+                {
+                  "const": "max"
+                }
+              ]
+            },
+            "school": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ritual": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "mode": {
+          "enum": [
+            "alwaysPrepared",
+            "known",
+            "atWill",
+            "perLongRest",
+            "perShortRest",
+            "resource"
+          ]
+        },
+        "uses": {
+          "$ref": "#/$defs/formula"
+        },
+        "resource": {
+          "$ref": "#/$defs/localId",
+          "description": "mode=resource: the resource spent to cast it."
+        },
+        "ability": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ability"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ability"
+              },
+              "description": "Choose one."
+            },
+            {
+              "const": "class"
+            }
+          ]
+        },
+        "slotLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9,
+          "description": "Cast at this level when cast without a slot."
+        },
+        "noComponents": {
+          "type": "boolean",
+          "description": "Cast without Material components (or any components)."
+        },
+        "countsAgainstPrepared": {
+          "type": "boolean",
+          "default": false
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "attack": {
+      "description": "An attack shown on the sheet (Unarmed Strike variants, Breath Weapon, a feature's attack).",
+      "type": "object",
+      "required": [
+        "type",
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "const": "attack"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "melee",
+            "ranged",
+            "save"
+          ]
+        },
+        "ability": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ability"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ability"
+              }
+            }
+          ]
+        },
+        "bonus": {
+          "$ref": "#/$defs/formula",
+          "description": "Extra to-hit beyond ability + PB."
+        },
+        "dc": {
+          "$ref": "#/$defs/formula",
+          "description": "kind=save: the DC."
+        },
+        "save": {
+          "$ref": "#/$defs/ability"
+        },
+        "damage": {
+          "type": "object",
+          "properties": {
+            "dice": {
+              "$ref": "#/$defs/formula"
+            },
+            "bonus": {
+              "$ref": "#/$defs/formula"
+            },
+            "type": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/damageType"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^choice:[a-zA-Z0-9-]+$"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "range": {
+          "type": "string"
+        },
+        "uses": {
+          "$ref": "#/$defs/localId"
+        },
+        "replacesAttack": {
+          "type": "boolean"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "damageBonus": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "damageBonus"
+        },
+        "amount": {
+          "$ref": "#/$defs/formula"
+        },
+        "attacks": {
+          "enum": [
+            "strBased",
+            "weapon",
+            "melee",
+            "ranged",
+            "unarmed",
+            "spell",
+            "cantrip",
+            "any"
+          ]
+        },
+        "damageType": {
+          "$ref": "#/$defs/damageType"
+        },
+        "oncePerTurn": {
+          "type": "boolean"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        },
+        "dice": {
+          "type": "object",
+          "required": [
+            "count",
+            "sides"
+          ],
+          "properties": {
+            "count": {
+              "$ref": "#/$defs/formula"
+            },
+            "sides": {
+              "type": "integer",
+              "enum": [
+                4,
+                6,
+                8,
+                10,
+                12,
+                20
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "Extra dice whose count is a formula (Frenzy: col.rageDamage d6s)."
+        }
+      },
+      "additionalProperties": false
+    },
+    "extraAttack": {
+      "description": "Attacks per Attack action (doesn't stack across sources; the highest applies).",
+      "type": "object",
+      "required": [
+        "type",
+        "attacks"
+      ],
+      "properties": {
+        "type": {
+          "const": "extraAttack"
+        },
+        "attacks": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "weaponMastery": {
+      "type": "object",
+      "required": [
+        "type",
+        "count"
+      ],
+      "properties": {
+        "type": {
+          "const": "weaponMastery"
+        },
+        "count": {
+          "$ref": "#/$defs/formula"
+        },
+        "from": {
+          "enum": [
+            "simpleOrMartial",
+            "simpleOrMartialMelee",
+            "simpleMeleeOrMartialMeleeLight",
+            "any"
+          ]
+        },
+        "change": {
+          "enum": [
+            "longRest",
+            "levelUp"
+          ]
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rollModifier": {
+      "type": "object",
+      "required": [
+        "type",
+        "on"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "advantage",
+            "disadvantage"
+          ]
+        },
+        "on": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/roll"
+          }
+        },
+        "against": {
+          "type": "boolean",
+          "description": "Rolls made against the character (attack rolls against you have Advantage)."
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rollBonus": {
+      "type": "object",
+      "required": [
+        "type",
+        "on"
+      ],
+      "properties": {
+        "type": {
+          "const": "rollBonus"
+        },
+        "on": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/roll"
+          }
+        },
+        "amount": {
+          "$ref": "#/$defs/formula"
+        },
+        "onlyIfNotProficient": {
+          "type": "boolean",
+          "description": "Jack of All Trades, Remarkable Athlete."
+        },
+        "minimumRoll": {
+          "type": "integer",
+          "description": "Treat a d20 roll below this as this (Reliable Talent: 10)."
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        },
+        "minimumTotal": {
+          "$ref": "#/$defs/formula",
+          "description": "If the total is below this, use this instead (Indomitable Might: score.str)."
+        }
+      },
+      "additionalProperties": false
+    },
+    "choice": {
+      "description": "Choose N options; each option is a list of effects. Options are inline, or come from an option group, a feat category or another source.",
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "const": "choice"
+        },
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "name": {
+          "type": "string"
+        },
+        "count": {
+          "$ref": "#/$defs/formula",
+          "default": 1
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "effects": {
+                "$ref": "#"
+              },
+              "requires": {
+                "$ref": "#/$defs/when"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "from": {
+          "description": "An option group (srd:optionGroup/\u2026), feats of a category (feats:<category>), or a trait's options (options:<trait ref>).",
+          "type": "string"
+        },
+        "change": {
+          "enum": [
+            "never",
+            "longRest",
+            "levelUp"
+          ]
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "toggle": {
+      "description": "A state the player switches on (Raging, Wild Shape). Its effects apply only while on.",
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "name",
+        "effects"
+      ],
+      "properties": {
+        "type": {
+          "const": "toggle"
+        },
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "name": {
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/actionCost"
+        },
+        "spend": {
+          "$ref": "#/$defs/localId",
+          "description": "Resource spent when switched on."
+        },
+        "requires": {
+          "$ref": "#/$defs/when"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "effects": {
+          "$ref": "#"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "action": {
+      "description": "Something listed in the sheet's actions with its cost (and resource), described by text.",
+      "type": "object",
+      "required": [
+        "type",
+        "name",
+        "cost"
+      ],
+      "properties": {
+        "type": {
+          "const": "action"
+        },
+        "name": {
+          "type": "string"
+        },
+        "cost": {
+          "$ref": "#/$defs/actionCost"
+        },
+        "uses": {
+          "$ref": "#/$defs/localId"
+        },
+        "spend": {
+          "$ref": "#/$defs/formula",
+          "description": "How much of the resource (default 1)."
+        },
+        "text": {
+          "type": "string"
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "feat": {
+      "description": "Gain a feat: a specific one, or a choice from a category.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "feat"
+        },
+        "feat": {
+          "$ref": "#/$defs/ref"
+        },
+        "choose": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "origin",
+                  "general",
+                  "fighting-style",
+                  "epic-boon"
+                ]
+              }
+            },
+            "recommended": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            "default": {
+              "$ref": "#/$defs/ref",
+              "description": "The feat the feature names; the player may take any other feat they qualify for."
+            }
+          },
+          "additionalProperties": false
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "subclass": {
+      "description": "The level at which the class's subclass is chosen.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "subclass"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "text": {
+      "description": "Not computed: shown on the sheet from the feature's text (or `text`), optionally with a manual counter.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "text"
+        },
+        "text": {
+          "type": "string"
+        },
+        "counter": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "max": {
+              "$ref": "#/$defs/formula"
+            }
+          },
+          "additionalProperties": false
+        },
+        "when": {
+          "$ref": "#/$defs/when"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
