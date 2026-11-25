@@ -1,0 +1,18 @@
+{
+  "srd:spell/control-weather": {
+    "use": "md",
+    "note": "Same three tables; the PDF reader orders the Wind heading wrongly."
+  },
+  "srd:spell/rope-trick": {
+    "use": "md",
+    "note": "The PDF reader kept a line-break hyphen (extra-dimensional)."
+  },
+  "srd:spell/scrying": {
+    "use": "md",
+    "note": "The Markdown prints the two save-modifier tables separately; the PDF reader merges them. Same text."
+  },
+  "srd:spell/telekinesis": {
+    "use": "pdf",
+    "note": "The official SRD 5.2.1 PDF (p168) stops mid-sentence at 'manipulating a simple tool,'. The Markdown's continuation ('opening a door or a container, …') appears nowhere in the SRD, so it isn't CC-BY content and must not ship. Use the PDF text."
+  }
+}

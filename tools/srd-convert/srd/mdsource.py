@@ -194,10 +194,33 @@ def table(html: str, title: str | None, line: int) -> Table:
                         groups.append(c.text.strip("—- "))
         header.append(typography(label))
     rows = [[typography(c.text) if c is not None else "" for c in r] for r in body]
+    header, rows = unfold(header, rows)
     t = Table(typography(title) if title else None, header, rows, 0)
     t.line = line  # type: ignore[attr-defined]
     t.groups = groups  # type: ignore[attr-defined]
     return t
+
+
+def unfold(header: list[str], rows: list[list[str]]) -> tuple[list[str], list[list[str]]]:
+    """A table printed as side-by-side copies ("1d10 | Species | 1d10 | Species") becomes
+    one table: the left copy's rows, then the right copy's. Empty filler rows are dropped,
+    and so is a trailing column with no header and no values."""
+    while header and not header[-1] and all(not (r[-1] if r else "") for r in rows):
+        header = header[:-1]
+        rows = [r[:-1] for r in rows]
+    width = len(header)
+    for n in (3, 2):
+        step = width // n
+        if width % n or not any(header) or any(header[k] != header[k % step] for k in range(width)):
+            continue
+        out = []
+        for part in range(n):
+            for r in rows:
+                cells = r[part * step : (part + 1) * step]
+                if any(cells):
+                    out.append(cells)
+        return header[:step], out
+    return header, rows
 
 
 # --------------------------------------------------------------------------- blocks
@@ -279,6 +302,7 @@ def _strip_inline(text: str) -> str:
 
 
 BULLET = re.compile(r"^(?:•|-|\*)\s+")
+RUN_IN = re.compile(r"^(?:_[^_]+[.:]_|\*\*[^*]+[.:]\*\*|\*\*\*[^*]+[.:]\*\*\*|\*[^*]+[.:]\*)\s")
 
 
 def _paragraphs(lines: list[str], first_line: int) -> list[Paragraph]:
@@ -307,7 +331,8 @@ def _paragraphs(lines: list[str], first_line: int) -> list[Paragraph]:
             current = [ln]
             emit()
         else:
-            if bullet:
+            # A run-in heading always opens a paragraph, even with no blank line before it.
+            if bullet or RUN_IN.match(ln):
                 emit()
                 bullet = False
             current.append(ln)

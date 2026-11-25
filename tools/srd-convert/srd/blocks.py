@@ -99,10 +99,15 @@ class Paragraph:
     @property
     def lead(self) -> str | None:
         """The run-in heading ("Damage Resistance.") if the paragraph starts with one."""
-        for r in self.runs:
-            if not r.text.strip():
-                continue
-            return r.text.strip().rstrip(".:") if r.bold else None
+        runs = [r for r in self.runs if r.text.strip()]
+        if len(runs) < 2:
+            return None
+        first = runs[0]
+        text = first.text.strip()
+        # Bold (PDF) or italic (Markdown) run-ins; an italic tagline isn't one because it
+        # doesn't end with a period and has nothing after it.
+        if first.bold or (first.italic and text.endswith((".", ":"))):
+            return text.rstrip(".:")
         return None
 
     def after_lead(self) -> str:
@@ -110,7 +115,7 @@ class Paragraph:
         runs = list(self.runs)
         while runs and not runs[0].text.strip():
             runs.pop(0)
-        if runs and runs[0].bold:
+        if runs and self.lead is not None:
             runs.pop(0)
         return Paragraph(runs, self.bullet, self.page).markdown()
 
