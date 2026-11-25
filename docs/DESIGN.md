@@ -484,6 +484,13 @@ preview, ownership, versions) is already in place when it arrives.
   order inside phase 1 follows the milestones and both clients advance together.
 - Veyralis is built by the user in the BRP game designer at their own pace; it doesn't gate
   the other milestones.
+- **User-facing game names avoid publishers' trademarks** (decided while building M0): "Fifth
+  Edition · 5E compatible", as the SRD's legal notice allows, and "Universal Game Engine ·
+  Powered by BRP", the credit Chaosium asks ORC users to give. Internal IDs (`dnd-5.2`,
+  `brp-uge`) and these design docs are unaffected.
+- **The web build ships a strict Content-Security-Policy** (`connect-src 'self'`, no eval), so
+  the browser itself blocks any connection the network gate didn't approve. Fonts and other
+  assets are bundled; nothing is loaded from a CDN.
 
 No open questions block M0.
 
@@ -491,7 +498,7 @@ No open questions block M0.
 
 Each milestone ends with something usable.
 
-**M0 — Platform.** Remove the Supabase code; local SQLite storage with the shared schema in Qt
+**M0 — Platform.** ✅ Done 2026-11-25 (branch `m0-platform`). Remove the Supabase code; local SQLite storage with the shared schema in Qt
 and web; pack and character schemas; the sync-ready record fields, local author ID, `.aa`
 bundle format with file export/import and the Receive preview, and the network gate (offline by
 default) from §7.5; shared C++ toolkit (formula
