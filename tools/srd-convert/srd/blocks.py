@@ -336,16 +336,59 @@ def _cells(ln: Line) -> list[Cell]:
 
 
 def parse_table(lines: list[Line], title: str | None) -> Table:
+    """A table, which may continue into the next column or onto the next page (with or
+    without its header repeated)."""
+    segments: list[list[Line]] = [[]]
+    for ln in lines:
+        prev = segments[-1][-1] if segments[-1] else None
+        if prev is not None and (ln.page != prev.page or ln.y < prev.y - 5):
+            segments.append([])
+        segments[-1].append(ln)
+    table = _parse_segment(segments[0], title)
+    columns = _last_columns
+    for seg in segments[1:]:
+        part = _parse_segment(seg, title)
+        if not any(part.header) and columns and any(table.header):
+            # No header repeated: read it with the previous columns, moved to this column.
+            shift = min(ln.x for ln in seg) - _last_origin
+            shifted = [Cell(c.x0 + shift, c.x1 + shift, c.y, c.text, True) for c in columns]
+            body = [c for ln in seg for c in _cells(ln)]
+            part = Table(title, table.header, _rows(shifted, body), seg[0].page)
+        if part.header and part.header != table.header and any(part.header):
+            table.rows.extend([part.header] + part.rows)  # differing header: keep it visible
+        else:
+            table.rows.extend(part.rows)
+    return table
+
+
+_last_columns: list = []
+_last_origin = 0.0
+
+
+def _parse_segment(lines: list[Line], title: str | None) -> Table:
+    global _last_columns, _last_origin
     page = lines[0].page
     if _is_key_value(lines):
         return _key_value_table(lines, title)
     head_lines = [ln for ln in lines if all(s.size == 9.2 for s in ln.spans if s.text.strip())]
     body_lines = [ln for ln in lines if ln not in head_lines]
 
-    # Header: one column per group of overlapping header cells, across header lines.
+    # Header: one column per group of overlapping header cells, across header lines. A cell
+    # spanning several others ("—Spell Slots per Spell Level—") is a group label, not a column.
+    head_cells = [c for ln in head_lines for c in _cells(ln)]
+    def covers_separate_columns(c: Cell) -> bool:
+        inside = sorted(
+            (o for o in head_cells if o is not c and o.y != c.y and c.x0 - 1 <= o.x0 and o.x1 <= c.x1 + 1),
+            key=lambda o: o.x0,
+        )
+        return any(b.x0 > a.x1 for a, b in zip(inside, inside[1:]))
+
+    spanning = [c for c in head_cells if covers_separate_columns(c)]
     columns: list[Cell] = []
     for ln in head_lines:
         for c in _cells(ln):
+            if c in spanning:
+                continue
             for col in columns:
                 if c.x0 < col.x1 and col.x0 < c.x1:
                     col.text = f"{col.text} {c.text}" if c.y > col.y else f"{c.text} {col.text}"
@@ -357,25 +400,63 @@ def parse_table(lines: list[Line], title: str | None) -> Table:
     if not columns:
         columns = [Cell(0, 1e9, 0, "", True)]
 
-    # Body: group by baseline; a line whose first cell isn't in the first column continues
-    # the row above (a wrapped cell).
-    rows: list[list[Cell]] = []
-    for ln in body_lines:
-        cells = _cells(ln)
-        if not cells:
-            continue
-        if rows and _col(columns, cells[0]) > 0:
-            rows[-1].extend(cells)
-        else:
-            rows.append(cells)
+    header = [clean(c.text).strip() for c in columns]
+    body = [c for ln in body_lines for c in _cells(ln)]
+    if any(header):
+        _last_columns, _last_origin = columns, min(ln.x for ln in lines)
 
+    # Tables printed as two (or three) side-by-side copies share one header repeated:
+    # split the columns and cells into those copies and read each one separately.
+    width = len(header)
+    for n in (3, 2):
+        if width % n == 0 and width // n >= 1 and all(
+            header[k] == header[k % (width // n)] for k in range(width)
+        ) and any(header):
+            step = width // n
+            parts = []
+            for part in range(n):
+                cols = columns[part * step : (part + 1) * step]
+                lo = cols[0].x0 - (cols[0].x0 - columns[part * step - 1].x1) / 2 if part else -1e9
+                hi = (
+                    columns[(part + 1) * step].x0 - (columns[(part + 1) * step].x0 - cols[-1].x1) / 2
+                    if part < n - 1
+                    else 1e9
+                )
+                cells = [c for c in body if lo <= (c.x0 + c.x1) / 2 < hi]
+                parts.extend(_rows(cols, cells))
+            return Table(title, header[:step], parts, page)
+    return Table(title, header, _rows(columns, body), page)
+
+
+ROW_PITCH = 13.8  # wrapped lines inside a cell are ~12.5pt apart; table rows ~15pt
+
+
+def _rows(columns: list[Cell], cells: list[Cell]) -> list[list[str]]:
+    """Rows from cells: one row per baseline, except that a baseline closer than a row pitch
+    to the previous one, or with nothing in the first column, continues the row above."""
+    lines: list[list[Cell]] = []
+    for c in sorted(cells, key=lambda c: (c.y, c.x0)):
+        if lines and abs(c.y - lines[-1][0].y) < 1.5:
+            lines[-1].append(c)
+        else:
+            lines.append([c])
+    rows: list[list[Cell]] = []
+    last_y = None
+    for line in lines:
+        y = line[0].y
+        first_col = any(_col(columns, c) == 0 for c in line)
+        if rows and (not first_col or (last_y is not None and y - last_y < ROW_PITCH)):
+            rows[-1].extend(line)
+        else:
+            rows.append(list(line))
+        last_y = y
     out = []
     for row in rows:
         values: list[list[Cell]] = [[] for _ in columns]
         for c in row:
             values[_col(columns, c)].append(c)
         out.append([_join_cells(v) for v in values])
-    return Table(title, [clean(c.text).strip() for c in columns], out, page)
+    return out
 
 
 def _is_key_value(lines: list[Line]) -> bool:

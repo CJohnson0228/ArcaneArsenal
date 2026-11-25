@@ -157,12 +157,19 @@ def reading_order(lines: list[Line]) -> list[Line]:
     title, the line right above it, travels with it.
     """
     wide = [ln.x < GUTTER - 10 and ln.x1 > GUTTER + 20 for ln in lines]
-    for k, ln in enumerate(lines):
-        if wide[k] or ln.heading_level != 5:
-            continue
-        below = [m for m in range(len(lines)) if wide[m] and 0 < lines[m].y - ln.y < 30]
-        if below:
-            wide[k] = True
+    # Header rows and the title of a full-width table are narrow lines just above it: pull
+    # them into the band, nearest first, until the gap gets too big.
+    changed = True
+    while changed:
+        changed = False
+        tops = [ln.y for k, ln in enumerate(lines) if wide[k]]
+        for k, ln in enumerate(lines):
+            if wide[k] or not (ln.heading_level == 5 or (ln.sans and ln.size <= 9.5 and ln.heading_level is None)):
+                continue
+            if any(0 < t - ln.y <= 22 for t in tops) and ln.heading_level == 5 or any(
+                0 < t - ln.y <= 16 for t in tops
+            ) and all(s.size == 9.2 for s in ln.spans if s.text.strip()):
+                wide[k] = changed = True
     # Bands: maximal y-ranges of wide lines; everything else falls between them.
     wide_ys = sorted(ln.y for k, ln in enumerate(lines) if wide[k])
     bands: list[tuple[float, float]] = []
