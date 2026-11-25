@@ -1,0 +1,1566 @@
+{
+ "abilities": [
+  {
+   "id": "srd:ability/strength",
+   "key": "str",
+   "name": "Strength"
+  },
+  {
+   "id": "srd:ability/dexterity",
+   "key": "dex",
+   "name": "Dexterity"
+  },
+  {
+   "id": "srd:ability/constitution",
+   "key": "con",
+   "name": "Constitution"
+  },
+  {
+   "id": "srd:ability/intelligence",
+   "key": "int",
+   "name": "Intelligence"
+  },
+  {
+   "id": "srd:ability/wisdom",
+   "key": "wis",
+   "name": "Wisdom"
+  },
+  {
+   "id": "srd:ability/charisma",
+   "key": "cha",
+   "name": "Charisma"
+  }
+ ],
+ "skills": [
+  {
+   "id": "srd:skill/acrobatics",
+   "name": "Acrobatics",
+   "ability": "dex",
+   "text": "Stay on your feet in a tricky situation, or perform an acrobatic stunt."
+  },
+  {
+   "id": "srd:skill/animal-handling",
+   "name": "Animal Handling",
+   "ability": "wis",
+   "text": "Calm or train an animal, or get an animal to behave in a certain way."
+  },
+  {
+   "id": "srd:skill/arcana",
+   "name": "Arcana",
+   "ability": "int",
+   "text": "Recall lore about spells, magic items, and the planes of existence."
+  },
+  {
+   "id": "srd:skill/athletics",
+   "name": "Athletics",
+   "ability": "str",
+   "text": "Jump farther than normal, stay afloat in rough water, or break something."
+  },
+  {
+   "id": "srd:skill/deception",
+   "name": "Deception",
+   "ability": "cha",
+   "text": "Tell a convincing lie, or wear a disguise convincingly."
+  },
+  {
+   "id": "srd:skill/history",
+   "name": "History",
+   "ability": "int",
+   "text": "Recall lore about historical events, people, nations, and cultures."
+  },
+  {
+   "id": "srd:skill/insight",
+   "name": "Insight",
+   "ability": "wis",
+   "text": "Discern a person’s mood and intentions."
+  },
+  {
+   "id": "srd:skill/intimidation",
+   "name": "Intimidation",
+   "ability": "cha",
+   "text": "Awe or threaten someone into doing what you want."
+  },
+  {
+   "id": "srd:skill/investigation",
+   "name": "Investigation",
+   "ability": "int",
+   "text": "Find obscure information in books, or deduce how something works."
+  },
+  {
+   "id": "srd:skill/medicine",
+   "name": "Medicine",
+   "ability": "wis",
+   "text": "Diagnose an illness, or determine what killed the recently slain."
+  },
+  {
+   "id": "srd:skill/nature",
+   "name": "Nature",
+   "ability": "int",
+   "text": "Recall lore about terrain, plants, animals, and weather."
+  },
+  {
+   "id": "srd:skill/perception",
+   "name": "Perception",
+   "ability": "wis",
+   "text": "Using a combination of senses, notice something that’s easy to miss."
+  },
+  {
+   "id": "srd:skill/performance",
+   "name": "Performance",
+   "ability": "cha",
+   "text": "Act, tell a story, perform music, or dance."
+  },
+  {
+   "id": "srd:skill/persuasion",
+   "name": "Persuasion",
+   "ability": "cha",
+   "text": "Honestly and graciously convince someone of something."
+  },
+  {
+   "id": "srd:skill/religion",
+   "name": "Religion",
+   "ability": "int",
+   "text": "Recall lore about gods, religious rituals, and holy symbols."
+  },
+  {
+   "id": "srd:skill/sleight-of-hand",
+   "name": "Sleight of Hand",
+   "ability": "dex",
+   "text": "Pick a pocket, conceal a handheld object, or perform legerdemain."
+  },
+  {
+   "id": "srd:skill/stealth",
+   "name": "Stealth",
+   "ability": "dex",
+   "text": "Escape notice by moving quietly and hiding behind things."
+  },
+  {
+   "id": "srd:skill/survival",
+   "name": "Survival",
+   "ability": "wis",
+   "text": "Follow tracks, forage, find a trail, or avoid natural hazards."
+  }
+ ],
+ "advancement": [
+  {
+   "level": 1,
+   "xp": 0,
+   "proficiencyBonus": 2
+  },
+  {
+   "level": 2,
+   "xp": 300,
+   "proficiencyBonus": 2
+  },
+  {
+   "level": 3,
+   "xp": 900,
+   "proficiencyBonus": 2
+  },
+  {
+   "level": 4,
+   "xp": 2700,
+   "proficiencyBonus": 2
+  },
+  {
+   "level": 5,
+   "xp": 6500,
+   "proficiencyBonus": 3
+  },
+  {
+   "level": 6,
+   "xp": 14000,
+   "proficiencyBonus": 3
+  },
+  {
+   "level": 7,
+   "xp": 23000,
+   "proficiencyBonus": 3
+  },
+  {
+   "level": 8,
+   "xp": 34000,
+   "proficiencyBonus": 3
+  },
+  {
+   "level": 9,
+   "xp": 48000,
+   "proficiencyBonus": 4
+  },
+  {
+   "level": 10,
+   "xp": 64000,
+   "proficiencyBonus": 4
+  },
+  {
+   "level": 11,
+   "xp": 85000,
+   "proficiencyBonus": 4
+  },
+  {
+   "level": 12,
+   "xp": 100000,
+   "proficiencyBonus": 4
+  },
+  {
+   "level": 13,
+   "xp": 120000,
+   "proficiencyBonus": 5
+  },
+  {
+   "level": 14,
+   "xp": 140000,
+   "proficiencyBonus": 5
+  },
+  {
+   "level": 15,
+   "xp": 165000,
+   "proficiencyBonus": 5
+  },
+  {
+   "level": 16,
+   "xp": 195000,
+   "proficiencyBonus": 5
+  },
+  {
+   "level": 17,
+   "xp": 225000,
+   "proficiencyBonus": 6
+  },
+  {
+   "level": 18,
+   "xp": 265000,
+   "proficiencyBonus": 6
+  },
+  {
+   "level": 19,
+   "xp": 305000,
+   "proficiencyBonus": 6
+  },
+  {
+   "level": 20,
+   "xp": 355000,
+   "proficiencyBonus": 6
+  }
+ ],
+ "abilityScores": {
+  "standardArray": [
+   15,
+   14,
+   13,
+   12,
+   10,
+   8
+  ],
+  "standardArrayByClass": {
+   "srd:class/barbarian": {
+    "str": 15,
+    "dex": 13,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 8
+   },
+   "srd:class/bard": {
+    "str": 8,
+    "dex": 14,
+    "con": 12,
+    "int": 13,
+    "wis": 10,
+    "cha": 15
+   },
+   "srd:class/cleric": {
+    "str": 14,
+    "dex": 8,
+    "con": 13,
+    "int": 10,
+    "wis": 15,
+    "cha": 12
+   },
+   "srd:class/druid": {
+    "str": 8,
+    "dex": 12,
+    "con": 14,
+    "int": 13,
+    "wis": 15,
+    "cha": 10
+   },
+   "srd:class/fighter": {
+    "str": 15,
+    "dex": 14,
+    "con": 13,
+    "int": 8,
+    "wis": 10,
+    "cha": 12
+   },
+   "srd:class/monk": {
+    "str": 12,
+    "dex": 15,
+    "con": 13,
+    "int": 10,
+    "wis": 14,
+    "cha": 8
+   },
+   "srd:class/paladin": {
+    "str": 15,
+    "dex": 10,
+    "con": 13,
+    "int": 8,
+    "wis": 12,
+    "cha": 14
+   },
+   "srd:class/ranger": {
+    "str": 12,
+    "dex": 15,
+    "con": 13,
+    "int": 8,
+    "wis": 14,
+    "cha": 10
+   },
+   "srd:class/rogue": {
+    "str": 12,
+    "dex": 15,
+    "con": 13,
+    "int": 14,
+    "wis": 10,
+    "cha": 8
+   },
+   "srd:class/sorcerer": {
+    "str": 10,
+    "dex": 13,
+    "con": 14,
+    "int": 8,
+    "wis": 12,
+    "cha": 15
+   },
+   "srd:class/warlock": {
+    "str": 8,
+    "dex": 14,
+    "con": 13,
+    "int": 12,
+    "wis": 10,
+    "cha": 15
+   },
+   "srd:class/wizard": {
+    "str": 8,
+    "dex": 12,
+    "con": 13,
+    "int": 15,
+    "wis": 14,
+    "cha": 10
+   }
+  },
+  "pointBuy": {
+   "budget": 27,
+   "costs": {
+    "8": 0,
+    "9": 1,
+    "10": 2,
+    "11": 3,
+    "12": 4,
+    "13": 5,
+    "14": 7,
+    "15": 9
+   }
+  }
+ },
+ "multiclassSpellSlots": [
+  [
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   3,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   3,
+   3,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   3,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   3,
+   3,
+   3,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   3,
+   3,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   3,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   3,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   0,
+   0
+  ],
+  [
+   4,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   0,
+   0
+  ],
+  [
+   4,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   0
+  ],
+  [
+   4,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   0
+  ],
+  [
+   4,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   4,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   4,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1
+  ],
+  [
+   4,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   1,
+   1
+  ]
+ ],
+ "languages": [
+  {
+   "id": "srd:language/common",
+   "name": "Common",
+   "rarity": "standard"
+  },
+  {
+   "id": "srd:language/common-sign-language",
+   "name": "Common Sign Language",
+   "rarity": "standard",
+   "roll": "1"
+  },
+  {
+   "id": "srd:language/draconic",
+   "name": "Draconic",
+   "rarity": "standard",
+   "roll": "2"
+  },
+  {
+   "id": "srd:language/dwarvish",
+   "name": "Dwarvish",
+   "rarity": "standard",
+   "roll": "3–4"
+  },
+  {
+   "id": "srd:language/elvish",
+   "name": "Elvish",
+   "rarity": "standard",
+   "roll": "5–6"
+  },
+  {
+   "id": "srd:language/giant",
+   "name": "Giant",
+   "rarity": "standard",
+   "roll": "7"
+  },
+  {
+   "id": "srd:language/gnomish",
+   "name": "Gnomish",
+   "rarity": "standard",
+   "roll": "8"
+  },
+  {
+   "id": "srd:language/goblin",
+   "name": "Goblin",
+   "rarity": "standard",
+   "roll": "9"
+  },
+  {
+   "id": "srd:language/halfling",
+   "name": "Halfling",
+   "rarity": "standard",
+   "roll": "10–11"
+  },
+  {
+   "id": "srd:language/orc",
+   "name": "Orc",
+   "rarity": "standard",
+   "roll": "12"
+  },
+  {
+   "id": "srd:language/abyssal",
+   "name": "Abyssal",
+   "rarity": "rare"
+  },
+  {
+   "id": "srd:language/celestial",
+   "name": "Celestial",
+   "rarity": "rare"
+  },
+  {
+   "id": "srd:language/deep-speech",
+   "name": "Deep Speech",
+   "rarity": "rare"
+  },
+  {
+   "id": "srd:language/druidic",
+   "name": "Druidic",
+   "rarity": "rare"
+  },
+  {
+   "id": "srd:language/infernal",
+   "name": "Infernal",
+   "rarity": "rare"
+  },
+  {
+   "id": "srd:language/primordial",
+   "name": "Primordial",
+   "rarity": "rare"
+  },
+  {
+   "id": "srd:language/sylvan",
+   "name": "Sylvan",
+   "rarity": "rare"
+  },
+  {
+   "id": "srd:language/thieves-cant",
+   "name": "Thieves’ Cant",
+   "rarity": "rare"
+  },
+  {
+   "id": "srd:language/undercommon",
+   "name": "Undercommon",
+   "rarity": "rare"
+  }
+ ],
+ "trinkets": [
+  {
+   "roll": "01",
+   "text": "A mummified goblin hand"
+  },
+  {
+   "roll": "02",
+   "text": "A crystal that faintly glows in moonlight"
+  },
+  {
+   "roll": "03",
+   "text": "A gold coin minted in an unknown land"
+  },
+  {
+   "roll": "04",
+   "text": "A diary written in a language you don’t know"
+  },
+  {
+   "roll": "05",
+   "text": "A brass ring that never tarnishes"
+  },
+  {
+   "roll": "06",
+   "text": "An old chess piece made from glass"
+  },
+  {
+   "roll": "07",
+   "text": "A pair of knucklebone dice, each with a skull symbol on the side that would normally show six pips"
+  },
+  {
+   "roll": "08",
+   "text": "A small idol depicting a nightmarish creature that gives you unsettling dreams when you sleep near it"
+  },
+  {
+   "roll": "09",
+   "text": "A lock of someone’s hair"
+  },
+  {
+   "roll": "10",
+   "text": "The deed for a parcel of land in a realm unknown to you"
+  },
+  {
+   "roll": "11",
+   "text": "A 1-ounce block made from an unknown material"
+  },
+  {
+   "roll": "12",
+   "text": "A small cloth doll skewered with needles"
+  },
+  {
+   "roll": "13",
+   "text": "A tooth from an unknown beast"
+  },
+  {
+   "roll": "14",
+   "text": "An enormous scale, perhaps from a dragon"
+  },
+  {
+   "roll": "15",
+   "text": "A bright-green feather"
+  },
+  {
+   "roll": "16",
+   "text": "An old divination card bearing your likeness"
+  },
+  {
+   "roll": "17",
+   "text": "A glass orb filled with moving smoke"
+  },
+  {
+   "roll": "18",
+   "text": "A 1-pound egg with a bright-red shell"
+  },
+  {
+   "roll": "19",
+   "text": "A pipe that blows bubbles"
+  },
+  {
+   "roll": "20",
+   "text": "A glass jar containing a bit of flesh floating in pickling fluid"
+  },
+  {
+   "roll": "21",
+   "text": "A gnome-crafted music box that plays a song you dimly remember from your childhood"
+  },
+  {
+   "roll": "22",
+   "text": "A wooden statuette of a smug halfling"
+  },
+  {
+   "roll": "23",
+   "text": "A brass orb etched with strange runes"
+  },
+  {
+   "roll": "24",
+   "text": "A multicolored stone disk"
+  },
+  {
+   "roll": "25",
+   "text": "A silver icon of a raven"
+  },
+  {
+   "roll": "26",
+   "text": "A bag containing forty-seven teeth, one of which is rotten"
+  },
+  {
+   "roll": "27",
+   "text": "A shard of obsidian that always feels warm to the touch"
+  },
+  {
+   "roll": "28",
+   "text": "A dragon’s talon strung on a leather necklace"
+  },
+  {
+   "roll": "29",
+   "text": "A pair of old socks"
+  },
+  {
+   "roll": "30",
+   "text": "A blank book whose pages refuse to hold ink, chalk, graphite, or any other marking"
+  },
+  {
+   "roll": "31",
+   "text": "A silver badge that is a five-pointed star"
+  },
+  {
+   "roll": "32",
+   "text": "A knife that belonged to a relative"
+  },
+  {
+   "roll": "33",
+   "text": "A glass vial filled with nail clippings"
+  },
+  {
+   "roll": "34",
+   "text": "A rectangular metal device with two tiny metal cups on one end that throws sparks when wet"
+  },
+  {
+   "roll": "35",
+   "text": "A white, sequined glove sized for a human"
+  },
+  {
+   "roll": "36",
+   "text": "A vest with one hundred tiny pockets"
+  },
+  {
+   "roll": "37",
+   "text": "A weightless stone"
+  },
+  {
+   "roll": "38",
+   "text": "A sketch of a goblin"
+  },
+  {
+   "roll": "39",
+   "text": "An empty glass vial that smells of perfume"
+  },
+  {
+   "roll": "40",
+   "text": "A gemstone that looks like a lump of coal when examined by anyone but you"
+  },
+  {
+   "roll": "41",
+   "text": "A scrap of cloth from an old banner"
+  },
+  {
+   "roll": "42",
+   "text": "A rank insignia from a lost legionnaire"
+  },
+  {
+   "roll": "43",
+   "text": "A silver bell without a clapper"
+  },
+  {
+   "roll": "44",
+   "text": "A mechanical canary inside a lamp"
+  },
+  {
+   "roll": "45",
+   "text": "A miniature chest carved to look like it has numerous feet on the bottom"
+  },
+  {
+   "roll": "46",
+   "text": "A dead sprite inside a clear glass bottle"
+  },
+  {
+   "roll": "47",
+   "text": "A metal can that has no opening but sounds as if it is filled with liquid, sand, spiders, or broken glass (your choice)"
+  },
+  {
+   "roll": "48",
+   "text": "A glass orb filled with water, in which swims a clockwork goldfish"
+  },
+  {
+   "roll": "49",
+   "text": "A silver spoon with an M engraved on the handle"
+  },
+  {
+   "roll": "50",
+   "text": "A whistle made from gold-colored wood"
+  },
+  {
+   "roll": "51",
+   "text": "A dead scarab beetle the size of your hand"
+  },
+  {
+   "roll": "52",
+   "text": "Two toy soldiers, one missing a head"
+  },
+  {
+   "roll": "53",
+   "text": "A small box filled with different-sized buttons"
+  },
+  {
+   "roll": "54",
+   "text": "A candle that can’t be lit"
+  },
+  {
+   "roll": "55",
+   "text": "A miniature cage with no door"
+  },
+  {
+   "roll": "56",
+   "text": "An old key"
+  },
+  {
+   "roll": "57",
+   "text": "An indecipherable treasure map"
+  },
+  {
+   "roll": "58",
+   "text": "A hilt from a broken sword"
+  },
+  {
+   "roll": "59",
+   "text": "A rabbit’s foot"
+  },
+  {
+   "roll": "60",
+   "text": "A glass eye"
+  },
+  {
+   "roll": "61",
+   "text": "A cameo of a hideous person"
+  },
+  {
+   "roll": "62",
+   "text": "A silver skull the size of a coin"
+  },
+  {
+   "roll": "63",
+   "text": "An alabaster mask"
+  },
+  {
+   "roll": "64",
+   "text": "A cone of sticky black incense that stinks"
+  },
+  {
+   "roll": "65",
+   "text": "A nightcap that gives you pleasant dreams when you wear it"
+  },
+  {
+   "roll": "66",
+   "text": "A single caltrop made from bone"
+  },
+  {
+   "roll": "67",
+   "text": "A gold monocle frame without the lens"
+  },
+  {
+   "roll": "68",
+   "text": "A 1-inch cube, each side a different color"
+  },
+  {
+   "roll": "69",
+   "text": "A crystal doorknob"
+  },
+  {
+   "roll": "70",
+   "text": "A packet filled with pink dust"
+  },
+  {
+   "roll": "71",
+   "text": "A fragment of a beautiful song, written as musical notes on two pieces of parchment"
+  },
+  {
+   "roll": "72",
+   "text": "A silver teardrop earring containing a real teardrop"
+  },
+  {
+   "roll": "73",
+   "text": "An eggshell painted with scenes of misery in disturbing detail"
+  },
+  {
+   "roll": "74",
+   "text": "A fan that, when unfolded, shows a sleepy cat"
+  },
+  {
+   "roll": "75",
+   "text": "A set of bone pipes"
+  },
+  {
+   "roll": "76",
+   "text": "A four-leaf clover pressed inside a book discussing manners and etiquette"
+  },
+  {
+   "roll": "77",
+   "text": "A sheet of parchment upon which is drawn a mechanical contraption"
+  },
+  {
+   "roll": "78",
+   "text": "An ornate scabbard that fits no blade you have found"
+  },
+  {
+   "roll": "79",
+   "text": "An invitation to a party where a murder happened"
+  },
+  {
+   "roll": "80",
+   "text": "A bronze pentacle with an etching of a rat’s head in its center"
+  },
+  {
+   "roll": "81",
+   "text": "A purple handkerchief embroidered with the name of an archmage"
+  },
+  {
+   "roll": "82",
+   "text": "Half a floor plan for a temple, a castle, or another structure"
+  },
+  {
+   "roll": "83",
+   "text": "A bit of folded cloth that, when unfolded, turns into a stylish cap"
+  },
+  {
+   "roll": "84",
+   "text": "A receipt of deposit at a bank in a far-off city"
+  },
+  {
+   "roll": "85",
+   "text": "A diary with seven missing pages"
+  },
+  {
+   "roll": "86",
+   "text": "An empty silver snuffbox bearing the inscription “dreams” on its lid"
+  },
+  {
+   "roll": "87",
+   "text": "An iron holy symbol devoted to an unknown god"
+  },
+  {
+   "roll": "88",
+   "text": "A book about a legendary hero’s rise and fall, with the last chapter missing"
+  },
+  {
+   "roll": "89",
+   "text": "A vial of dragon blood"
+  },
+  {
+   "roll": "90",
+   "text": "An ancient arrow of elven design"
+  },
+  {
+   "roll": "91",
+   "text": "A needle that never bends"
+  },
+  {
+   "roll": "92",
+   "text": "An ornate brooch of dwarven design"
+  },
+  {
+   "roll": "93",
+   "text": "An empty wine bottle bearing a pretty label that says, “The Wizard of Wines Winery, Red Dragon Crush, 331422-W”"
+  },
+  {
+   "roll": "94",
+   "text": "A mosaic tile with a multicolored, glazed surface"
+  },
+  {
+   "roll": "95",
+   "text": "A petrified mouse"
+  },
+  {
+   "roll": "96",
+   "text": "A black pirate flag adorned with a dragon’s skull and crossbones"
+  },
+  {
+   "roll": "97",
+   "text": "A tiny mechanical crab or spider that moves about when it’s not being observed"
+  },
+  {
+   "roll": "98",
+   "text": "A glass jar containing lard with a label that reads, “Griffon Grease”"
+  },
+  {
+   "roll": "99",
+   "text": "A wooden box with a ceramic bottom that holds a living worm with a head on each end of its body"
+  },
+  {
+   "roll": "00",
+   "text": "A metal urn containing the ashes of a hero"
+  }
+ ],
+ "weaponProperties": [
+  {
+   "id": "srd:weaponProperty/ammunition",
+   "name": "Ammunition",
+   "text": "You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon’s range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+  },
+  {
+   "id": "srd:weaponProperty/finesse",
+   "name": "Finesse",
+   "text": "When making an attack with a Finesse weapon, use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls."
+  },
+  {
+   "id": "srd:weaponProperty/heavy",
+   "name": "Heavy",
+   "text": "You have Disadvantage on attack rolls with a Heavy weapon if it’s a Melee weapon and your Strength score isn’t at least 13 or if it’s a Ranged weapon and your Dexterity score isn’t at least 13."
+  },
+  {
+   "id": "srd:weaponProperty/light",
+   "name": "Light",
+   "text": "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don’t add your ability modifier to the extra attack’s damage unless that modifier is negative. For example, you can attack with a Shortsword in one hand and a Dagger in the other using the Attack action and a Bonus Action, but you don’t add your Strength or Dexterity modifier to the damage roll of the Bonus Action unless that modifier is negative."
+  },
+  {
+   "id": "srd:weaponProperty/loading",
+   "name": "Loading",
+   "text": "You can fire only one piece of ammunition from a Loading weapon when you use an action, a Bonus Action, or a Reaction to fire it, regardless of the number of attacks you can normally make."
+  },
+  {
+   "id": "srd:weaponProperty/range",
+   "name": "Range",
+   "text": "A Range weapon has a range in parentheses after the Ammunition or Thrown property. The range lists two numbers. The first is the weapon’s normal range in feet, and the second is the weapon’s long range. When attacking a target beyond normal range, you have Disadvantage on the attack roll. You can’t attack a target beyond the long range."
+  },
+  {
+   "id": "srd:weaponProperty/reach",
+   "name": "Reach",
+   "text": "A Reach weapon adds 5 feet to your reach when you attack with it, as well as when determining your reach for Opportunity Attacks with it."
+  },
+  {
+   "id": "srd:weaponProperty/thrown",
+   "name": "Thrown",
+   "text": "If a weapon has the Thrown property, you can throw the weapon to make a ranged attack, and you can draw that weapon as part of the attack. If the weapon is a Melee weapon, use the same ability modifier for the attack and damage rolls that you use for a melee attack with that weapon."
+  },
+  {
+   "id": "srd:weaponProperty/two-handed",
+   "name": "Two-Handed",
+   "text": "A Two-Handed weapon requires two hands when you attack with it."
+  },
+  {
+   "id": "srd:weaponProperty/versatile",
+   "name": "Versatile",
+   "text": "A Versatile weapon can be used with one or two hands. A damage value in parentheses appears with the property. The weapon deals that damage when used with two hands to make a melee attack."
+  }
+ ],
+ "masteries": [
+  {
+   "id": "srd:mastery/cleave",
+   "name": "Cleave",
+   "text": "If you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon’s damage, but don’t add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn."
+  },
+  {
+   "id": "srd:mastery/graze",
+   "name": "Graze",
+   "text": "If your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier."
+  },
+  {
+   "id": "srd:mastery/nick",
+   "name": "Nick",
+   "text": "When you make the extra attack of the Light property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn."
+  },
+  {
+   "id": "srd:mastery/push",
+   "name": "Push",
+   "text": "If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller."
+  },
+  {
+   "id": "srd:mastery/sap",
+   "name": "Sap",
+   "text": "If you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn."
+  },
+  {
+   "id": "srd:mastery/slow",
+   "name": "Slow",
+   "text": "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn’t exceed 10 feet."
+  },
+  {
+   "id": "srd:mastery/topple",
+   "name": "Topple",
+   "text": "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition."
+  },
+  {
+   "id": "srd:mastery/vex",
+   "name": "Vex",
+   "text": "If you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn."
+  }
+ ],
+ "mountsAndVehicles": {
+  "text": "A mount can help you move more quickly through the wilderness, but its primary purpose is to carry gear that would otherwise slow you down. The Mounts and Other Animals table shows each animal’s carrying capacity. See “Monsters” for the animals’ stat blocks.\n\n### Mounts and Cargo\n\nAn animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, add their carrying capacities together.\n\n### Barding\n\nBarding is armor designed for a mount. Any type of armor on the Armor table in “Equipment” can be purchased as barding. The cost is four times the normal cost, and it weighs twice as much.\n\n### Saddles\n\nA saddle comes with a bit, a bridle, reins, and any other equipment needed to use the saddle. A Military Saddle gives Advantage on any ability check you make to remain mounted. An Exotic Saddle is required for riding an aquatic or a flying mount.\n\n### Large Vehicles\n\nThe Airborne and Waterborne Vehicles table provides statistics for various types of large vehicles. The following notes apply.\n\n#### Speed\n\nA ship sailing against a strong wind moves at half speed. In a dead calm (no wind), waterborne ships can’t move under sail and must be rowed. Keelboats and Rowboats are used on lakes and rivers. If going downstream, add the speed of the current (typically 3 miles per hour) to the speed of the vehicle. These vehicles can’t be rowed against any significant current, but they can be pulled upstream by draft animals on the shores. A Rowboat can be carried and weighs 100 pounds.\n\n#### Crew\n\nA ship larger than a Keelboat or Rowboat needs a crew of skilled hirelings (see “Hirelings” later in “Equipment”) to function. The minimum number of skilled hirelings needed to crew a ship depends on the type of ship, as shown in the table.\n\n#### Passengers\n\nThe table lists the number of Small and Medium passengers the ship can accommodate using hammocks. A ship outfitted with private accommodations can carry one-fifth as many passengers. A passenger usually pays 5 SP per day for a hammock, but prices can vary from ship to ship. A small private cabin usually costs 2 GP per day.\n\n#### Damage Threshold\n\nIf a vehicle has a damage threshold (see “Rules Glossary”), it’s noted in the table.\n\n#### Ship Repair\n\nRepairs to a damaged ship can be made while the vessel is berthed. Repairing 1 Hit Point of damage requires 1 day and costs 20 GP for materials and labor. If the repairs are made in a location where supplies and skilled labor are abundant, such as a city shipyard, the repair time and cost are halved.",
+  "tables": [
+   {
+    "title": "Mounts and Other Animals",
+    "columns": [
+     "Item",
+     "Carrying Capacity",
+     "Cost"
+    ],
+    "rows": [
+     [
+      "Camel",
+      "450 lb.",
+      "50 GP"
+     ],
+     [
+      "Elephant",
+      "1,320 lb.",
+      "200 GP"
+     ],
+     [
+      "Horse, Draft",
+      "540 lb.",
+      "50 GP"
+     ],
+     [
+      "Horse, Riding",
+      "480 lb.",
+      "75 GP"
+     ],
+     [
+      "Mastiff",
+      "195 lb.",
+      "25 GP"
+     ],
+     [
+      "Mule",
+      "420 lb.",
+      "8 GP"
+     ],
+     [
+      "Pony",
+      "225 lb.",
+      "30 GP"
+     ],
+     [
+      "Warhorse",
+      "540 lb.",
+      "400 GP"
+     ]
+    ]
+   },
+   {
+    "title": "Tack, Harness, and Drawn Vehicles",
+    "columns": [
+     "Item",
+     "Weight",
+     "Cost"
+    ],
+    "rows": [
+     [
+      "Carriage",
+      "600 lb.",
+      "100 GP"
+     ],
+     [
+      "Cart",
+      "200 lb.",
+      "15 GP"
+     ],
+     [
+      "Chariot",
+      "100 lb.",
+      "250 GP"
+     ],
+     [
+      "Feed per day",
+      "10 lb.",
+      "5 CP"
+     ],
+     [
+      "Saddle",
+      "",
+      ""
+     ],
+     [
+      "Exotic",
+      "40 lb.",
+      "60 GP"
+     ],
+     [
+      "Military",
+      "30 lb.",
+      "20 GP"
+     ],
+     [
+      "Riding",
+      "25 lb.",
+      "10 GP"
+     ],
+     [
+      "Sled",
+      "300 lb.",
+      "20 GP"
+     ],
+     [
+      "Stabling per day",
+      "—",
+      "5 SP"
+     ],
+     [
+      "Wagon",
+      "400 lb.",
+      "35 GP"
+     ]
+    ]
+   },
+   {
+    "title": null,
+    "columns": [
+     "Ship",
+     "Speed",
+     "Crew",
+     "Passengers",
+     "Cargo (Tons)",
+     "AC",
+     "HP",
+     "Damage Threshold",
+     "Cost"
+    ],
+    "rows": [
+     [
+      "Airship",
+      "8 mph",
+      "10",
+      "20",
+      "1",
+      "13",
+      "300",
+      "—",
+      "40,000 GP"
+     ],
+     [
+      "Galley",
+      "4 mph",
+      "80",
+      "—",
+      "150",
+      "15",
+      "500",
+      "20",
+      "30,000 GP"
+     ],
+     [
+      "Keelboat",
+      "1 mph",
+      "1",
+      "6",
+      "1/2",
+      "15",
+      "100",
+      "10",
+      "3,000 GP"
+     ],
+     [
+      "Longship",
+      "3 mph",
+      "40",
+      "150",
+      "10",
+      "15",
+      "300",
+      "15",
+      "10,000 GP"
+     ],
+     [
+      "Rowboat",
+      "1½ mph",
+      "1",
+      "3",
+      "—",
+      "11",
+      "50",
+      "—",
+      "50 GP"
+     ],
+     [
+      "Sailing Ship",
+      "2 mph",
+      "20",
+      "20",
+      "100",
+      "15",
+      "300",
+      "15",
+      "10,000 GP"
+     ],
+     [
+      "Warship",
+      "2½ mph",
+      "60",
+      "60",
+      "200",
+      "15",
+      "500",
+      "20",
+      "25,000 GP"
+     ]
+    ]
+   }
+  ]
+ },
+ "services": [
+  {
+   "title": "Food, Drink, and Lodging",
+   "columns": [
+    "Inn Stay per Day",
+    "Cost",
+    "Meal",
+    "Cost"
+   ],
+   "rows": [
+    [
+     "Ale (mug)",
+     "4 CP",
+     "Comfortable",
+     "8 SP"
+    ],
+    [
+     "Bread (loaf)",
+     "2 CP",
+     "Wealthy",
+     "2 GP"
+    ],
+    [
+     "Cheese (wedge)",
+     "1 SP",
+     "Aristocratic",
+     "4 GP"
+    ],
+    [
+     "Squalid",
+     "7 CP",
+     "Squalid",
+     "1 CP"
+    ],
+    [
+     "Poor",
+     "1 SP",
+     "Poor",
+     "2 CP"
+    ],
+    [
+     "Modest",
+     "5 SP",
+     "Modest",
+     "1 SP"
+    ],
+    [
+     "Comfortable",
+     "2 SP",
+     "Wine (bottle)",
+     ""
+    ],
+    [
+     "Wealthy",
+     "3 SP",
+     "Common",
+     "2 SP"
+    ],
+    [
+     "Aristocratic",
+     "6 SP",
+     "Fine",
+     "10 GP"
+    ]
+   ]
+  },
+  {
+   "title": "Hirelings",
+   "columns": [
+    "Service",
+    "Cost"
+   ],
+   "rows": [
+    [
+     "Skilled hireling",
+     "2 GP per day"
+    ],
+    [
+     "Untrained hireling",
+     "2 SP per day"
+    ],
+    [
+     "Messenger",
+     "2 CP per mile"
+    ]
+   ]
+  },
+  {
+   "title": "Spellcasting Services",
+   "columns": [
+    "Spell Level",
+    "Availability",
+    "Cost"
+   ],
+   "rows": [
+    [
+     "Cantrip",
+     "Village, town, or city",
+     "30 GP"
+    ],
+    [
+     "1",
+     "Village, town, or city",
+     "50 GP"
+    ],
+    [
+     "2",
+     "Village, town, or city",
+     "200 GP"
+    ],
+    [
+     "3",
+     "Town or city only",
+     "300 GP"
+    ],
+    [
+     "4–5",
+     "Town or city only",
+     "2,000 GP"
+    ],
+    [
+     "6–8",
+     "City only",
+     "20,000 GP"
+    ],
+    [
+     "9",
+     "City only",
+     "100,000 GP"
+    ]
+   ]
+  },
+  {
+   "title": "Coin Values",
+   "columns": [
+    "Coin",
+    "Value in GP"
+   ],
+   "rows": [
+    [
+     "Copper Piece (CP)",
+     "1/100"
+    ],
+    [
+     "Silver Piece (SP)",
+     "1/10"
+    ],
+    [
+     "Electrum Piece (EP)",
+     "1/2"
+    ],
+    [
+     "Gold Piece (GP)",
+     "1"
+    ],
+    [
+     "Platinum Piece (PP)",
+     "10"
+    ]
+   ]
+  }
+ ]
+}

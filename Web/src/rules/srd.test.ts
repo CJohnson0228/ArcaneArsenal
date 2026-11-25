@@ -10,10 +10,13 @@ import {
 } from './srd'
 
 describe('SRD 5.2 data', () => {
-  it('loads the shared rules data', () => {
+  it('loads the built-in SRD pack', () => {
     expect(classes).toHaveLength(12)
     expect(species).toHaveLength(9)
     expect(backgrounds).toHaveLength(4)
+    const barbarian = classes.find((c) => c.id === 'srd:class/barbarian')
+    expect(barbarian?.hitDie).toBe(12)
+    expect(barbarian?.savingThrows).toEqual(['str', 'con'])
   })
 })
 

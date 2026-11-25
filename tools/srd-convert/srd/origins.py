@@ -121,7 +121,7 @@ def background(h: Heading, f: dict[str, str], rest: list[Block]) -> dict:
             raise ValueError(f"unknown skill {s!r}")
     tool = f["Tool Proficiency"]
     tm = re.match(r"^Choose one kind of (.+?)(?: \(see .*\))?$", tool)
-    tools = {"choose": 1, "from": ref("tool", tm[1]), "text": tool} if tm else {"tools": [ref("tool", tool)], "text": tool}
+    tools = {"choose": 1, "from": ref("item", tm[1]), "text": tool} if tm else {"tools": [ref("item", tool)], "text": tool}
     return {
         "id": ref("background", h.text),
         "name": h.text,

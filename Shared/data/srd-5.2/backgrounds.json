@@ -1,6 +1,0 @@
-[
-  { "id": "acolyte", "name": "Acolyte", "abilityScores": ["int", "wis", "cha"], "feat": "magic-initiate-cleric", "skillProficiencies": ["insight", "religion"], "toolProficiency": "calligraphers-supplies" },
-  { "id": "criminal", "name": "Criminal", "abilityScores": ["dex", "con", "int"], "feat": "alert", "skillProficiencies": ["sleight-of-hand", "stealth"], "toolProficiency": "thieves-tools" },
-  { "id": "sage", "name": "Sage", "abilityScores": ["con", "int", "wis"], "feat": "magic-initiate-wizard", "skillProficiencies": ["arcana", "history"], "toolProficiency": "calligraphers-supplies" },
-  { "id": "soldier", "name": "Soldier", "abilityScores": ["str", "dex", "con"], "feat": "savage-attacker", "skillProficiencies": ["athletics", "intimidation"], "toolProficiency": "gaming-set" }
-]

@@ -2,6 +2,7 @@
 #include "character.h"
 #include "library.h"
 #include "networkgate.h"
+#include "rules.h"
 
 #include <QNetworkReply>
 #include <QSignalSpy>
@@ -205,6 +206,17 @@ private slots:
                  QStringLiteral("allow"));
         gate->setOffline(true);
         gate->setPermission(QStringLiteral("catalog"), QStringLiteral("ask"));
+    }
+
+    void rulesLoadTheBuiltInSrdPack()
+    {
+        Rules rules;
+        const QVariantMap barbarian = rules.lookup(QStringLiteral("classes"), QStringLiteral("srd:class/barbarian"));
+        QCOMPARE(barbarian.value(QStringLiteral("hitDie")).toInt(), 12);
+        QCOMPARE(rules.lookup(QStringLiteral("species"), QStringLiteral("srd:species/goliath")).value(QStringLiteral("speed")).toInt(), 35);
+        QVERIFY(!rules.lookup(QStringLiteral("backgrounds"), QStringLiteral("srd:background/sage")).isEmpty());
+        // Fighter 5 with CON 14: 10 + 2, then 4 × (6 + 2).
+        QCOMPARE(rules.maxHitPoints(QStringLiteral("srd:class/fighter"), 5, 14), 44);
     }
 
     void managerWithoutAFeatureNeverReachesTheNetwork()

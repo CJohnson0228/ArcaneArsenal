@@ -280,7 +280,8 @@ def run() -> int:
     unreviewed_rows = [r for r in missing_rows if r not in reviewed.get("_table_rows", {})]
     report.append(f"## Table rows not found in the PDF text: {len(missing_rows)}, {len(unreviewed_rows)} not reviewed")
     report.append("")
-    report.extend([f"- {r}" for r in unreviewed_rows] or ["None."])
+    report.extend([f"- {r}" for r in unreviewed_rows] or ["None unreviewed."])
+    report.extend(f"- reviewed: {r}: {reviewed['_table_rows'][r]}" for r in missing_rows if r not in unreviewed_rows)
     report.append("")
     total += len(unreviewed_rows)
     if errors:

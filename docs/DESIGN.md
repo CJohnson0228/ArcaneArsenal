@@ -59,9 +59,9 @@ framework, dice, import/export) knows nothing about any game's rules (§3.1).
 | Veyralis | The user's own world. Under ORC, setting, names and lore can be designated Reserved Material and stay yours; new *mechanics* published under ORC would be open. This only matters if Veyralis is ever published. |
 | Later games | Each licence is read in full before work on that game starts (table above). |
 
-## 2. Where the code is today
+## 2. Where the code was before M0
 
-The October scaffold is small (~1,000 lines) and worth keeping:
+*(Kept for history; M0 replaced the Supabase parts and M1 the hand-typed data.)* The October scaffold is small (~1,000 lines) and worth keeping:
 
 - `Shared/qt` (ArcaneCore): `Character` QObject, `Rules` singleton with three formulas,
   a Supabase REST client, shared QML forms.
@@ -271,25 +271,37 @@ platform only ever calls those two.
 
 ### 7.1 SRD converter (`tools/srd-convert`)
 
-Same approach as Lone Wolf: generate data once, commit it, and fix the parser's mistakes in
-hand-written files rather than editing the output.
+Same approach as Lone Wolf: generate data once, commit it, and fix mistakes in hand-written
+files rather than editing the output. The converter is a dev-only Python (uv) project; only
+its output, `Shared/packs/srd-5.2/`, ships.
 
-- **Python + PyMuPDF** reading text *with position and font*. Plain `pdftotext` scrambles
-  tables (the Barbarian Features table comes out as loose numbers). Its `-layout` mode keeps
-  tables intact but runs the two text columns together. With positions and fonts, size and weight
-  mark the headings, x-coordinates separate the columns, and column positions reassemble tables.
-  PyMuPDF is AGPL; it's a dev-only tool and is never shipped.
-- **Parsers per section**: spells (very regular), classes and subclasses (core traits table,
-  features table, `Level N: Feature` headings), species, backgrounds, feats, equipment tables,
-  rules glossary/conditions, magic items, monster stat blocks.
-- **Annotations** (`tools/srd-convert/annotations/*.json`), keyed by ID: the hand-written
-  `effects` for each feature and fix-ups for anything mis-parsed. The converter can extract the
-  text and the tables, but turning "you regain one expended use when you finish a Short Rest"
-  into effects is interpretation, so it's done by hand and reviewed. This is the bulk of the
-  SRD work.
-- **Checks**: every entry validates against the schema; every ID reference resolves; spot-check
-  counts (12 classes, 12 subclasses, 9 species, 4 backgrounds) and a list of every page or
-  section the converter skipped.
+- **Two independent readings.** The primary input is a community Markdown edition of the
+  SRD (`sources/srd-5.2.1-markdown`, CC-BY-4.0, pinned to a commit): cleaned by hand, with
+  HTML tables that keep their structure. The official PDF is read independently (PyMuPDF with
+  fonts and positions; dev-only, AGPL, never shipped). The PDF reader alone wasn't accurate
+  enough (anchored frames out of order, line-broken words, wrapped table cells), but it is a
+  good check.
+- **Cross-check** (`srd.crosscheck`): every section parser runs on both. Structured fields
+  must match exactly; text is compared word by word; every Markdown table row must appear in
+  the PDF text with its cells in order; entries the PDF reader can't structure are checked
+  sentence by sentence against the PDF text. Each difference is reviewed against the PDF and
+  recorded in `crosscheck-reviewed.json` with the source to ship. This is also the **licence
+  guard**: it caught Player's Handbook wording in the Markdown's Telekinesis, which isn't SRD
+  text and doesn't ship (pending a clarification asked of D&D Beyond).
+- **Parsers per section**: spells, classes (core traits, the features table as per-level
+  columns, `Level N: Feature` features, spell lists, option groups) and subclasses, species,
+  backgrounds, feats, equipment; next the rules glossary and conditions, magic items and
+  monster stat blocks.
+- **Hand-written files** (`annotations/`): `text-fixes.json` records every edit to SRD text
+  (CC-BY-4.0 requires indicating changes; the list ships in `pack.json` as `changes`), and the
+  per-feature `effects` (§5). Turning "you regain one expended use when you finish a Short
+  Rest" into effects is interpretation, so it's done by hand and reviewed. This is the bulk of
+  the SRD work.
+- **Checks** (`srd.build`, `uv run pytest`): the build refuses to write while the cross-check
+  has unreviewed differences; every `srd:` reference must resolve; counts and spot values
+  read off the SRD are tested; the committed pack must match a fresh build. Places where the
+  SRD contradicts itself are recorded where they're resolved (for example, two spells whose
+  headers name classes whose spell-list tables omit them: lists are the union).
 
 ### 7.2 Storage and distribution: local-first, no server required
 

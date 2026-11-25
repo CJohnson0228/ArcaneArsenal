@@ -1,0 +1,405 @@
+[
+ {
+  "id": "srd:feat/alert",
+  "name": "Alert",
+  "category": "origin",
+  "text": "You gain the following benefits.",
+  "benefits": [
+   {
+    "id": "srd:benefit/alert-initiative-proficiency",
+    "name": "Initiative Proficiency",
+    "text": "When you roll Initiative, you can add your Proficiency Bonus to the roll."
+   },
+   {
+    "id": "srd:benefit/alert-initiative-swap",
+    "name": "Initiative Swap",
+    "text": "Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can’t make this swap if you or the ally has the Incapacitated condition."
+   }
+  ],
+  "source": {
+   "line": 21
+  }
+ },
+ {
+  "id": "srd:feat/magic-initiate",
+  "name": "Magic Initiate",
+  "category": "origin",
+  "text": "You gain the following benefits.",
+  "benefits": [
+   {
+    "id": "srd:benefit/magic-initiate-two-cantrips",
+    "name": "Two Cantrips",
+    "text": "You learn two cantrips of your choice from the Cleric, Druid, or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat’s spells (choose when you select this feat)."
+   },
+   {
+    "id": "srd:benefit/magic-initiate-level-1-spell",
+    "name": "Level 1 Spell",
+    "text": "Choose a level 1 spell from the same list you selected for this feat’s cantrips. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have."
+   },
+   {
+    "id": "srd:benefit/magic-initiate-spell-change",
+    "name": "Spell Change",
+    "text": "Whenever you gain a new level, you can replace one of the spells you chose for this feat with a different spell of the same level from the chosen spell list."
+   }
+  ],
+  "source": {
+   "line": 31
+  },
+  "repeatable": "You can take this feat more than once, but you must choose a different spell list each time."
+ },
+ {
+  "id": "srd:feat/savage-attacker",
+  "name": "Savage Attacker",
+  "category": "origin",
+  "benefits": [
+   {
+    "id": "srd:benefit/savage-attacker-benefit",
+    "name": "Savage Attacker",
+    "text": "You’ve trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can roll the weapon’s damage dice twice and use either roll against the target."
+   }
+  ],
+  "source": {
+   "line": 45
+  }
+ },
+ {
+  "id": "srd:feat/skilled",
+  "name": "Skilled",
+  "category": "origin",
+  "benefits": [
+   {
+    "id": "srd:benefit/skilled-benefit",
+    "name": "Skilled",
+    "text": "You gain proficiency in any combination of three skills or tools of your choice."
+   }
+  ],
+  "source": {
+   "line": 51
+  },
+  "repeatable": "You can take this feat more than once."
+ },
+ {
+  "id": "srd:feat/ability-score-improvement",
+  "name": "Ability Score Improvement",
+  "category": "general",
+  "benefits": [
+   {
+    "id": "srd:benefit/ability-score-improvement-benefit",
+    "name": "Ability Score Improvement",
+    "text": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20."
+   }
+  ],
+  "source": {
+   "line": 61
+  },
+  "prerequisite": {
+   "text": "Level 4+",
+   "level": 4
+  },
+  "repeatable": "You can take this feat more than once."
+ },
+ {
+  "id": "srd:feat/grappler",
+  "name": "Grappler",
+  "category": "general",
+  "text": "You gain the following benefits.",
+  "benefits": [
+   {
+    "id": "srd:benefit/grappler-ability-score-increase",
+    "name": "Ability Score Increase",
+    "text": "Increase your Strength or Dexterity score by 1, to a maximum of 20."
+   },
+   {
+    "id": "srd:benefit/grappler-punch-and-grab",
+    "name": "Punch and Grab",
+    "text": "When you hit a creature with an Unarmed Strike as part of the Attack action on your turn, you can use both the Damage and the Grapple option. You can use this benefit only once per turn."
+   },
+   {
+    "id": "srd:benefit/grappler-attack-advantage",
+    "name": "Attack Advantage",
+    "text": "You have Advantage on attack rolls against a creature Grappled by you."
+   },
+   {
+    "id": "srd:benefit/grappler-fast-wrestler",
+    "name": "Fast Wrestler",
+    "text": "You don’t have to spend extra movement to move a creature Grappled by you if the creature is your size or smaller."
+   }
+  ],
+  "source": {
+   "line": 69
+  },
+  "prerequisite": {
+   "text": "Level 4+, Strength or Dexterity 13+",
+   "level": 4,
+   "ability": {
+    "anyOf": [
+     "str",
+     "dex"
+    ],
+    "minimum": 13
+   }
+  }
+ },
+ {
+  "id": "srd:feat/archery",
+  "name": "Archery",
+  "category": "fighting-style",
+  "benefits": [
+   {
+    "id": "srd:benefit/archery-benefit",
+    "name": "Archery",
+    "text": "You gain a +2 bonus to attack rolls you make with Ranged weapons."
+   }
+  ],
+  "source": {
+   "line": 85
+  },
+  "prerequisite": {
+   "text": "Fighting Style Feature",
+   "feature": "fighting-style"
+  }
+ },
+ {
+  "id": "srd:feat/defense",
+  "name": "Defense",
+  "category": "fighting-style",
+  "benefits": [
+   {
+    "id": "srd:benefit/defense-benefit",
+    "name": "Defense",
+    "text": "While you’re wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class."
+   }
+  ],
+  "source": {
+   "line": 91
+  },
+  "prerequisite": {
+   "text": "Fighting Style Feature",
+   "feature": "fighting-style"
+  }
+ },
+ {
+  "id": "srd:feat/great-weapon-fighting",
+  "name": "Great Weapon Fighting",
+  "category": "fighting-style",
+  "benefits": [
+   {
+    "id": "srd:benefit/great-weapon-fighting-benefit",
+    "name": "Great Weapon Fighting",
+    "text": "When you roll damage for an attack you make with a Melee weapon that you are holding with two hands, you can treat any 1 or 2 on a damage die as a 3. The weapon must have the Two-Handed or Versatile property to gain this benefit."
+   }
+  ],
+  "source": {
+   "line": 97
+  },
+  "prerequisite": {
+   "text": "Fighting Style Feature",
+   "feature": "fighting-style"
+  }
+ },
+ {
+  "id": "srd:feat/two-weapon-fighting",
+  "name": "Two-Weapon Fighting",
+  "category": "fighting-style",
+  "benefits": [
+   {
+    "id": "srd:benefit/two-weapon-fighting-benefit",
+    "name": "Two-Weapon Fighting",
+    "text": "When you make an extra attack as a result of using a weapon that has the Light property, you can add your ability modifier to the damage of that attack if you aren’t already adding it to the damage."
+   }
+  ],
+  "source": {
+   "line": 103
+  },
+  "prerequisite": {
+   "text": "Fighting Style Feature",
+   "feature": "fighting-style"
+  }
+ },
+ {
+  "id": "srd:feat/boon-of-combat-prowess",
+  "name": "Boon of Combat Prowess",
+  "category": "epic-boon",
+  "text": "You gain the following benefits.",
+  "benefits": [
+   {
+    "id": "srd:benefit/boon-of-combat-prowess-ability-score-increase",
+    "name": "Ability Score Increase",
+    "text": "Increase one ability score of your choice by 1, to a maximum of 30."
+   },
+   {
+    "id": "srd:benefit/boon-of-combat-prowess-peerless-aim",
+    "name": "Peerless Aim",
+    "text": "When you miss with an attack roll, you can hit instead. Once you use this benefit, you can’t use it again until the start of your next turn."
+   }
+  ],
+  "source": {
+   "line": 111
+  },
+  "prerequisite": {
+   "text": "Level 19+",
+   "level": 19
+  }
+ },
+ {
+  "id": "srd:feat/boon-of-dimensional-travel",
+  "name": "Boon of Dimensional Travel",
+  "category": "epic-boon",
+  "text": "You gain the following benefits.",
+  "benefits": [
+   {
+    "id": "srd:benefit/boon-of-dimensional-travel-ability-score-increase",
+    "name": "Ability Score Increase",
+    "text": "Increase one ability score of your choice by 1, to a maximum of 30."
+   },
+   {
+    "id": "srd:benefit/boon-of-dimensional-travel-blink-steps",
+    "name": "Blink Steps",
+    "text": "Immediately after you take the Attack action or the Magic action, you can teleport up to 30 feet to an unoccupied space you can see."
+   }
+  ],
+  "source": {
+   "line": 121
+  },
+  "prerequisite": {
+   "text": "Level 19+",
+   "level": 19
+  }
+ },
+ {
+  "id": "srd:feat/boon-of-fate",
+  "name": "Boon of Fate",
+  "category": "epic-boon",
+  "text": "You gain the following benefits.",
+  "benefits": [
+   {
+    "id": "srd:benefit/boon-of-fate-ability-score-increase",
+    "name": "Ability Score Increase",
+    "text": "Increase one ability score of your choice by 1, to a maximum of 30."
+   },
+   {
+    "id": "srd:benefit/boon-of-fate-improve-fate",
+    "name": "Improve Fate",
+    "text": "When you or another creature within 60 feet of you succeeds on or fails a D20 Test, you can roll 2d4 and apply the total rolled as a bonus or penalty to the d20 roll. Once you use this benefit, you can’t use it again until you roll Initiative or finish a Short or Long Rest."
+   }
+  ],
+  "source": {
+   "line": 131
+  },
+  "prerequisite": {
+   "text": "Level 19+",
+   "level": 19
+  }
+ },
+ {
+  "id": "srd:feat/boon-of-irresistible-offense",
+  "name": "Boon of Irresistible Offense",
+  "category": "epic-boon",
+  "text": "You gain the following benefits.",
+  "benefits": [
+   {
+    "id": "srd:benefit/boon-of-irresistible-offense-ability-score-increase",
+    "name": "Ability Score Increase",
+    "text": "Increase your Strength or Dexterity score by 1, to a maximum of 30."
+   },
+   {
+    "id": "srd:benefit/boon-of-irresistible-offense-overcome-defenses",
+    "name": "Overcome Defenses",
+    "text": "The Bludgeoning, Piercing, and Slashing damage you deal always ignores Resistance."
+   },
+   {
+    "id": "srd:benefit/boon-of-irresistible-offense-overwhelming-strike",
+    "name": "Overwhelming Strike",
+    "text": "When you roll a 20 on the d20 for an attack roll, you can deal extra damage to the target equal to the ability score increased by this feat. The extra damage’s type is the same as the attack’s type."
+   }
+  ],
+  "source": {
+   "line": 141
+  },
+  "prerequisite": {
+   "text": "Level 19+",
+   "level": 19
+  }
+ },
+ {
+  "id": "srd:feat/boon-of-spell-recall",
+  "name": "Boon of Spell Recall",
+  "category": "epic-boon",
+  "text": "You gain the following benefits.",
+  "benefits": [
+   {
+    "id": "srd:benefit/boon-of-spell-recall-ability-score-increase",
+    "name": "Ability Score Increase",
+    "text": "Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 30."
+   },
+   {
+    "id": "srd:benefit/boon-of-spell-recall-free-casting",
+    "name": "Free Casting",
+    "text": "Whenever you cast a spell with a level 1–4 spell slot, roll 1d4. If the number you roll is the same as the slot’s level, the slot isn’t expended."
+   }
+  ],
+  "source": {
+   "line": 153
+  },
+  "prerequisite": {
+   "text": "Level 19+, Spellcasting Feature",
+   "level": 19,
+   "feature": "spellcasting"
+  }
+ },
+ {
+  "id": "srd:feat/boon-of-the-night-spirit",
+  "name": "Boon of the Night Spirit",
+  "category": "epic-boon",
+  "text": "You gain the following benefits.",
+  "benefits": [
+   {
+    "id": "srd:benefit/boon-of-the-night-spirit-ability-score-increase",
+    "name": "Ability Score Increase",
+    "text": "Increase one ability score of your choice by 1, to a maximum of 30."
+   },
+   {
+    "id": "srd:benefit/boon-of-the-night-spirit-merge-with-shadows",
+    "name": "Merge with Shadows",
+    "text": "While within Dim Light or Darkness, you can give yourself the Invisible condition as a Bonus Action. The condition ends on you immediately after you take an action, a Bonus Action, or a Reaction."
+   },
+   {
+    "id": "srd:benefit/boon-of-the-night-spirit-shadowy-form",
+    "name": "Shadowy Form",
+    "text": "While within Dim Light or Darkness, you have Resistance to all damage except Psychic and Radiant."
+   }
+  ],
+  "source": {
+   "line": 163
+  },
+  "prerequisite": {
+   "text": "Level 19+",
+   "level": 19
+  }
+ },
+ {
+  "id": "srd:feat/boon-of-truesight",
+  "name": "Boon of Truesight",
+  "category": "epic-boon",
+  "text": "You gain the following benefits.",
+  "benefits": [
+   {
+    "id": "srd:benefit/boon-of-truesight-ability-score-increase",
+    "name": "Ability Score Increase",
+    "text": "Increase one ability score of your choice by 1, to a maximum of 30."
+   },
+   {
+    "id": "srd:benefit/boon-of-truesight-truesight",
+    "name": "Truesight",
+    "text": "You have Truesight with a range of 60 feet."
+   }
+  ],
+  "source": {
+   "line": 175
+  },
+  "prerequisite": {
+   "text": "Level 19+",
+   "level": 19
+  }
+ }
+]

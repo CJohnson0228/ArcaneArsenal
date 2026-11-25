@@ -1,12 +1,21 @@
 {
-  "_about": "Edits we make to SRD 5.2.1 text. CC-BY-4.0 requires indicating changes; this list is the record and is summarised on the app's licences screen. Each fix replaces `from` with `to` in one field of one entry, and the build fails if `from` isn't found.",
+  "_about": "Edits we make to SRD 5.2.1 text. CC-BY-4.0 requires indicating changes; this list is the record and is summarised on the app's licences screen. Each fix replaces `from` with `to` in one field of one entry, and the build fails if `from` isn't found. A fix with a `clarification` is provisional: the entry ships with a `clarification` marker until the question is answered.",
   "fixes": [
     {
       "id": "srd:spell/telekinesis",
       "field": "text",
       "from": "such as manipulating a simple tool,",
       "to": "such as manipulating a simple tool.",
-      "why": "The SRD 5.2.1 PDF ends this sentence at a comma (typesetting error). The rest of the sentence isn't in the SRD."
+      "why": "The SRD 5.2.1 PDF ends this sentence at a comma (typesetting error). The rest of the sentence isn't in the SRD.",
+      "clarification": {
+        "status": "awaiting",
+        "with": "D&D Beyond",
+        "asked": "2026-11-25",
+        "question": "The SRD 5.2.1 PDF ends Telekinesis's sentence at 'manipulating a simple tool,'. Is the rest of the sentence (as in the 2024 Player's Handbook, p330) part of the SRD under CC-BY-4.0?",
+        "candidate": "The full sentence from sources/srd-5.2.1-markdown/spells.md (Telekinesis): '…such as manipulating a simple tool, opening a door or a container, stowing or retrieving an item from an open container, or pouring the contents from a vial.'",
+        "ifYes": "Delete this fix and set srd:spell/telekinesis to \"use\": \"md\" in crosscheck-reviewed.json; the Markdown's full text then ships.",
+        "ifNo": "Delete the clarification block; the SRD text with a period stays."
+      }
     }
   ]
 }

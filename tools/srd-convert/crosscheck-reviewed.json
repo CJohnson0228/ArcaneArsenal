@@ -13,7 +13,7 @@
   },
   "srd:spell/telekinesis": {
     "use": "pdf",
-    "note": "The official SRD 5.2.1 PDF (p168) stops mid-sentence at 'manipulating a simple tool,' (a typesetting error). The Markdown's continuation is the 2024 Player's Handbook text (checked: PHB p330), which isn't CC-BY, so it must not ship. Use the PDF text; the comma becomes a period (annotations/text-fixes.json)."
+    "note": "The official SRD 5.2.1 PDF (p168) stops mid-sentence at 'manipulating a simple tool,' (a typesetting error). The Markdown's continuation is the 2024 Player's Handbook text (checked: PHB p330), which isn't CC-BY, so it must not ship. Use the PDF text; the comma becomes a period (annotations/text-fixes.json). AWAITING CLARIFICATION from D&D Beyond (asked 2026-11-25) whether the full sentence is SRD text; see annotations/text-fixes.json."
   },
   "srd:feature/druid-wild-shape": {
     "use": "pdf",
@@ -46,5 +46,8 @@
   "srd:trait/tiefling-otherworldly-presence": {
     "use": "md",
     "note": "See Fiendish Legacy: the table isn't part of this trait."
+  },
+  "_table_rows": {
+    "monsters-A-Z: ['', '', 'MOD']: row ['**CHA**', '27', '+8 +8', '+8 +8']": "Ancient Red Dragon: the Markdown's ability table is garbled (cells shifted, CHA modifier doubled). Monsters aren't in the pack yet; the monster parser must take this stat block's abilities from the PDF."
   }
 }

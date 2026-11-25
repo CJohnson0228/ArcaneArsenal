@@ -165,7 +165,8 @@ def tools(part: list[Block], errors: list[str]) -> list[dict]:
                 if u.strip()
             ]
             if "Craft" in f:
-                entry["craft"] = [ref("item", c.strip("_ ")) for c in f["Craft"].split(",")]
+                # Resolved to item IDs once every item is known (see resolve_names).
+                entry["craft"] = [c.strip("_ ") for c in re.split(r",\s*(?![^()]*\))", f["Craft"]) if c.strip()]
             if "Variants" in f:
                 entry["variants"] = [
                     {"name": v[0].strip(), "id": ref("item", v[0].strip()), "cost": cost(v[1]),
@@ -239,6 +240,38 @@ def run_in_definitions(kind: str, part: list[Block]) -> list[dict]:
     return out
 
 
+def aliases(items: list[dict]) -> dict[str, str]:
+    """Name → item ID, including natural word order for inverted names ("Bottle, Glass"
+    is also "Glass Bottle") and plural/singular forms."""
+    out: dict[str, str] = {}
+    for e in items:
+        for v in [e, *e.get("variants", [])]:
+            name = v["name"]
+            names = {name, name.rstrip("s")}
+            if ", " in name:
+                head, tail = name.split(", ", 1)
+                names |= {f"{tail} {head}", f"{tail} {head}".rstrip("s")}
+            for n in names:
+                out.setdefault(n.lower(), v["id"])
+    out["case"] = ref("item", "Case, Crossbow Bolt")  # the Ammunition table's storage for Bolts
+    return out
+
+
+def resolve_names(out: dict) -> None:
+    """Craft lists and ammunition storage name items in prose; turn them into IDs. A
+    phrase that isn't one item ("Any Melee weapon (except Club…)") stays as text."""
+    items = out.get("weapons", []) + out.get("armor", []) + out.get("tools", []) + out.get("gear", [])
+    names = aliases(items)
+    for t in out.get("tools", []):
+        if "craft" in t:
+            t["craft"] = [{"item": names[c.lower()]} if c.lower() in names else {"text": c} for c in t["craft"]]
+    for g in out.get("gear", []):
+        for v in g.get("variants", []):
+            if "storage" in v:
+                key = v["storage"].removeprefix("srd:item/").replace("-", " ")
+                v["storage"] = names.get(key, v["storage"])
+
+
 # Weapons whose ammunition isn't the plural of the name in their Properties column.
 AMMUNITION = {
     ("Sling", "srd:item/bullet"): "srd:item/bullets-sling",
@@ -271,6 +304,7 @@ def parse(blocks: list[Block], errors: list[str]) -> dict:
         for t in ("Food, Drink, and Lodging", "Hirelings", "Spellcasting Services", "Coin Values")
         if t in tables
     ]
+    resolve_names(out)
     # References must resolve: masteries, properties, ammunition and storage.
     ids = {e["id"] for k in ("weapons", "armor", "tools", "gear") for e in out.get(k, [])}
     ids |= {v["id"] for e in out.get("gear", []) for v in e.get("variants", [])}

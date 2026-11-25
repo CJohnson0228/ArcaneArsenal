@@ -41,7 +41,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
-      '@srd': `${shared}/data/srd-5.2`,
+      '@srd': `${shared}/packs/srd-5.2`,
       '@shared': shared,
     },
   },

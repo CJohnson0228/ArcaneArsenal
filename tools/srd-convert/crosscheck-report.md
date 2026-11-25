@@ -8,7 +8,7 @@ review every difference against the PDF (the official text).
 - `srd:spell/control-weather` (Control Weather): reviewed, use **MD**. Same three tables; the PDF reader orders the Wind heading wrongly.
 - `srd:spell/rope-trick` (Rope Trick): reviewed, use **MD**. The PDF reader kept a line-break hyphen (extra-dimensional).
 - `srd:spell/scrying` (Scrying): reviewed, use **MD**. The Markdown prints the two save-modifier tables separately; the PDF reader merges them. Same text.
-- `srd:spell/telekinesis` (Telekinesis): reviewed, use **PDF**. The official SRD 5.2.1 PDF (p168) stops mid-sentence at 'manipulating a simple tool,' (a typesetting error). The Markdown's continuation is the 2024 Player's Handbook text (checked: PHB p330), which isn't CC-BY, so it must not ship. Use the PDF text; the comma becomes a period (annotations/text-fixes.json).
+- `srd:spell/telekinesis` (Telekinesis): reviewed, use **PDF**. The official SRD 5.2.1 PDF (p168) stops mid-sentence at 'manipulating a simple tool,' (a typesetting error). The Markdown's continuation is the 2024 Player's Handbook text (checked: PHB p330), which isn't CC-BY, so it must not ship. Use the PDF text; the comma becomes a period (annotations/text-fixes.json). AWAITING CLARIFICATION from D&D Beyond (asked 2026-11-25) whether the full sentence is SRD text; see annotations/text-fixes.json.
 
 ## Backgrounds, species and feats: 103 entries, 5 differ, 0 not reviewed
 
@@ -28,7 +28,8 @@ review every difference against the PDF (the official text).
 
 No differences.
 
-## Table rows not found in the PDF text: 1, 1 not reviewed
+## Table rows not found in the PDF text: 1, 0 not reviewed
 
-- monsters-A-Z: ['', '', 'MOD']: row ['**CHA**', '27', '+8 +8', '+8 +8']
+None unreviewed.
+- reviewed: monsters-A-Z: ['', '', 'MOD']: row ['**CHA**', '27', '+8 +8', '+8 +8']: Ancient Red Dragon: the Markdown's ability table is garbled (cells shifted, CHA modifier doubled). Monsters aren't in the pack yet; the monster parser must take this stat block's abilities from the PDF.
 

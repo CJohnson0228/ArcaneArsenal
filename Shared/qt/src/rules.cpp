@@ -37,7 +37,7 @@ namespace {
 
 QVariantList loadList(const QString &name)
 {
-    QFile file(QStringLiteral(":/arcane/data/%1.json").arg(name));
+    QFile file(QStringLiteral(":/arcane/packs/srd-5.2/%1.json").arg(name));
     if (!file.open(QIODevice::ReadOnly)) {
         qCWarning(lcRules) << "Missing rules data" << file.fileName();
         return {};

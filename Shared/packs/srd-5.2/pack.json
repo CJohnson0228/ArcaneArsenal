@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "srd-5.2",
+  "system": "dnd-5.2",
+  "kind": "pack",
+  "name": "System Reference Document 5.2.1",
+  "version": "5.2.1",
+  "revision": 1,
+  "license": "CC-BY-4.0",
+  "attribution": "This work includes material from the System Reference Document 5.2.1 (\"SRD 5.2.1\") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "readOnly": true,
+  "dependsOn": [],
+  "files": [
+    "spells.json",
+    "classes.json",
+    "subclasses.json",
+    "species.json",
+    "backgrounds.json",
+    "feats.json",
+    "items.json",
+    "rules.json"
+  ],
+  "source": {
+    "markdown": "downfallx/dnd-5e-srd-markdown@1b4b99dcb786cdd1a2fb26f8acec1551191f1ca4",
+    "pdf": "SRD_CC_v5.2.1.pdf",
+    "generator": "tools/srd-convert"
+  },
+  "changes": [
+    {
+      "entry": "srd:spell/telekinesis",
+      "field": "text",
+      "why": "The SRD 5.2.1 PDF ends this sentence at a comma (typesetting error). The rest of the sentence isn't in the SRD.",
+      "clarification": "awaiting"
+    }
+  ]
+}

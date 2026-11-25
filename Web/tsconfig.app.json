@@ -27,7 +27,7 @@
 
     "paths": {
       "@/*": ["./src/*"],
-      "@srd/*": ["../Shared/data/srd-5.2/*"],
+      "@srd/*": ["../Shared/packs/srd-5.2/*"],
       "@shared/*": ["../Shared/*"]
     }
   },
