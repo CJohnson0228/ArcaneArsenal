@@ -10,3 +10,11 @@ review every difference against the PDF (the official text).
 - `srd:spell/scrying` (Scrying): reviewed, use **MD**. The Markdown prints the two save-modifier tables separately; the PDF reader merges them. Same text.
 - `srd:spell/telekinesis` (Telekinesis): reviewed, use **PDF**. The official SRD 5.2.1 PDF (p168) stops mid-sentence at 'manipulating a simple tool,'. The Markdown's continuation ('opening a door or a container, …') appears nowhere in the SRD, so it isn't CC-BY content and must not ship. Use the PDF text.
 
+## Classes: 296 entries, 5 differ, 0 not reviewed
+
+- `srd:class/bard` (Bard): reviewed, use **PDF**. The Markdown drops the quotes in (see “Equipment”).
+- `srd:class/monk` (Monk): reviewed, use **PDF**. The Markdown drops the quotes in (see “Equipment”).
+- `srd:feature/druid-wild-shape` (Wild Shape): reviewed, use **PDF**. The SRD hyphenates shape-shift (mid-line in Animal Shapes); the Markdown has 'shapeshifting'.
+- `srd:feature/wizard-wizard-subclass` (Wizard Subclass): reviewed, use **MD**. Same text; the PDF reader places the Expanding a Spellbook sidebar inside the feature.
+- `srd:optionGroup/metamagic` (Metamagic): reviewed, use **MD**. The PDF reader split 'Metamagic' at a line break.
+

@@ -14,5 +14,31 @@
   "srd:spell/telekinesis": {
     "use": "pdf",
     "note": "The official SRD 5.2.1 PDF (p168) stops mid-sentence at 'manipulating a simple tool,'. The Markdown's continuation ('opening a door or a container, …') appears nowhere in the SRD, so it isn't CC-BY content and must not ship. Use the PDF text."
+  },
+  "srd:class/bard": {
+    "use": "pdf",
+    "fields": [
+      "tools"
+    ],
+    "note": "The Markdown drops the quotes in (see “Equipment”)."
+  },
+  "srd:class/monk": {
+    "use": "pdf",
+    "fields": [
+      "tools"
+    ],
+    "note": "The Markdown drops the quotes in (see “Equipment”)."
+  },
+  "srd:feature/druid-wild-shape": {
+    "use": "pdf",
+    "note": "The SRD hyphenates shape-shift (mid-line in Animal Shapes); the Markdown has 'shapeshifting'."
+  },
+  "srd:feature/wizard-wizard-subclass": {
+    "use": "md",
+    "note": "Same text; the PDF reader places the Expanding a Spellbook sidebar inside the feature."
+  },
+  "srd:optionGroup/metamagic": {
+    "use": "md",
+    "note": "The PDF reader split 'Metamagic' at a line break."
   }
 }

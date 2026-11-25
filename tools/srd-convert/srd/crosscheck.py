@@ -21,7 +21,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import mdsource, spells
+from . import classes, mdsource, spells
 from .source import Source
 
 HERE = Path(__file__).resolve().parents[1]
@@ -30,7 +30,7 @@ REPORT = HERE / "crosscheck-report.md"
 # An entry's note is dropped automatically once it no longer differs.
 REVIEWED_FILE = HERE / "crosscheck-reviewed.json"
 
-TEXT_FIELDS = {"text", "higherLevels", "cantripUpgrade"}
+TEXT_FIELDS = {"text", "higherLevels", "cantripUpgrade", "intro", "level1", "multiclass", "tagline"}
 IGNORED = {"source", "statBlocks"}
 
 
@@ -91,6 +91,29 @@ def compare(kind: str, pdf: list[dict], md: list[dict], reviewed: dict[str, dict
     return lines, differing, seen
 
 
+def class_entries(parsed: tuple[list[dict], list[dict]]) -> list[dict]:
+    """Classes, subclasses, features and options as flat entries to compare."""
+    cls, subs = parsed
+    out: list[dict] = []
+    for c in cls:
+        entry = {k: v for k, v in c.items() if k not in ("features", "optionGroups", "becoming", "spellList", "startingEquipment", "weapons")}
+        entry["spellList"] = sorted(e["spell"] for e in c.get("spellList", []))
+        entry["weapons"] = c.get("weapons", {}).get("categories")
+        entry["startingEquipment"] = [o["text"] for o in c.get("startingEquipment", {}).get("options", [])]
+        entry.update(c.get("becoming", {}))
+        out.append(entry)
+        out.extend(c.get("features", []))
+        for g in c.get("optionGroups", []):
+            out.append({"id": g["id"], "name": g["name"], "intro": g["intro"]})
+            out.extend(g["options"])
+    for sc in subs:
+        out.append({k: v for k, v in sc.items() if k != "features"})
+        out.extend(sc["features"])
+    for e in out:
+        e.pop("tables", None)  # tables are compared through the text
+    return out
+
+
 def load_reviewed() -> dict[str, dict]:
     import json
 
@@ -104,7 +127,8 @@ def merge(md: list[dict], pdf: list[dict], reviewed: dict[str, dict]) -> list[di
     for e in md:
         r = reviewed.get(e["id"])
         if r and r["use"] == "pdf" and e["id"] in by_id:
-            e = {**e, **{k: v for k, v in by_id[e["id"]].items() if k in TEXT_FIELDS}}
+            fields = set(r.get("fields", TEXT_FIELDS))
+            e = {**e, **{k: v for k, v in by_id[e["id"]].items() if k in fields}}
         out.append(e)
     return out
 
@@ -126,6 +150,8 @@ def run() -> int:
     errors: list[str] = []
     for kind, parse_md, parse_pdf in [
         ("Spells", lambda: spells.parse(mdsource.read("spells"), errors), lambda: spells.parse(src.blocks(104, 175), errors)),
+        ("Classes", lambda: class_entries(classes.parse(mdsource.read("classes"), errors)),
+         lambda: class_entries(classes.parse(src.blocks(28, 82), errors))),
     ]:
         md, pdf = parse_md(), parse_pdf()
         lines, differing, seen = compare(kind, pdf, md, reviewed)
