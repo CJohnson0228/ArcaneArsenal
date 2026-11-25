@@ -21,8 +21,9 @@ import re
 import sys
 from pathlib import Path
 
-from . import classes, equipment, mdsource, origins, spells
+from . import classes, equipment, glossary, magic_items, mdsource, monsters, origins, spells
 from .blocks import Table
+from .common import slug as slug_
 from .source import Source
 
 HERE = Path(__file__).resolve().parents[1]
@@ -66,9 +67,13 @@ def sentences_missing(text: str, pdf_text: str) -> list[str]:
     """Sentences of `text` that don't appear in the PDF's plain text."""
     out = []
     joined = _joined(pdf_text)
-    for sentence in re.split(r"(?<=[.!?:])\s+|\n+", text):
+    # Table rows are checked by table_rows_in_pdf; a page footer or sidebar can sit inside a
+    # sentence, hence the gap allowed between words (every word must still be there, in order).
+    prose = "\n".join(ln for ln in text.replace("\\*", "*").splitlines() if not ln.lstrip().startswith("|"))
+    prose = re.sub(r"[*_]", "", prose)  # so "**Cleave.** If…" splits after "Cleave."
+    for sentence in re.split(r"(?<=[.!?:])\s+|\n+", prose):
         cells = [w for w in normal(sentence).split() if w]
-        if len(cells) >= 3 and not _in_order(pdf_text, cells, 40) and joined.find("".join(cells)) < 0:
+        if len(cells) >= 3 and not _in_order(pdf_text, cells, 120) and not _in_pieces(joined, "".join(cells)):
             out.append(sentence.strip())
     return out
 
@@ -196,6 +201,28 @@ def _in_order(haystack: str, cells: list[str], window: int = 400) -> bool:
         start = first + 1
 
 
+def _in_pieces(joined: str, sentence: str, pieces: int = 3, minimum: int = 20) -> bool:
+    """Is the sentence (spaces removed) made of at most `pieces` long runs, each found in
+    the PDF text? Covers a sentence broken by a page or column break, where the rest of it
+    continues somewhere else in the text; an inserted clause still fails."""
+    pos = 0
+    for _ in range(pieces):
+        if pos == len(sentence):
+            return True
+        lo, hi = 0, len(sentence) - pos  # longest prefix of the rest found in the PDF
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if sentence[pos : pos + mid] in joined:
+                lo = mid
+            else:
+                hi = mid - 1
+        rest = len(sentence) - pos - lo
+        if lo < minimum and rest > 0:
+            return False
+        pos += lo
+    return pos == len(sentence)
+
+
 def table_rows_in_pdf(src: Source) -> list[str]:
     """Every Markdown table row must appear in the PDF's text, its cells in order. This
     needs no layout analysis, and it's the licence guard for tables."""
@@ -215,6 +242,42 @@ def table_rows_in_pdf(src: Source) -> list[str]:
                     continue
                 problems.append(f"{chapter}: {b.title or b.header[:3]}: row {row}")
     return problems
+
+
+def text_only_entries(build_fn) -> list[dict]:
+    """Sections the PDF reader doesn't parse: every entry is checked sentence by sentence."""
+    return build_fn()
+
+
+def monster_entries(ms: list[dict]) -> list[dict]:
+    out = []
+    for m in ms:
+        head = [f"AC {m['ac']['value']}", f"HP {m['hp']['average']}", m["senses"]["text"], m["languages"]["text"]]
+        out.append({"id": m["id"], "name": m["name"], "text": "\n".join(head)})
+        for part in ("traits", "actions", "bonusActions", "reactions", "legendaryActions"):
+            for e in m.get(part, []):
+                out.append({"id": f"{m['id']}#{part}-{slug_(e['name'])}", "name": f"{m['name']}: {e['name']}", "text": e["text"]})
+        if m.get("legendaryActionsIntro"):
+            out.append({"id": f"{m['id']}#legendary-intro", "name": m["name"], "text": m["legendaryActionsIntro"]})
+    return out
+
+
+def glossary_entries(e: tuple) -> list[dict]:
+    entries, conditions, _ = e
+    return entries + [{"id": c["id"], "name": c["name"], "text": c["text"]} for c in conditions]
+
+
+def reference_entries(chapters: list[dict]) -> list[dict]:
+    out = []
+
+    def visit(nodes):
+        for n in nodes:
+            out.append({"id": n["id"], "name": n["title"], "text": n.get("text", "")})
+            visit(n.get("sections", []))
+
+    for c in chapters:
+        visit(c["sections"])
+    return out
 
 
 def load_reviewed() -> dict[str, dict]:
@@ -266,6 +329,19 @@ def run() -> int:
          lambda e: class_entries(classes.parse(src.blocks(28, 82), e))),
         ("Equipment text", lambda e: equipment_entries(equipment.parse(mdsource.read("equipment"), e)),
          lambda e: equipment_entries(equipment.parse(src.blocks(89, 103), e))),
+    ]  # fmt: skip
+    import pymupdf as _p
+
+    raw = "\n".join(pg.get_text() for pg in _p.open(src.doc.doc.name))
+    mi = mdsource.read("magic-items")
+    kinds += [
+        ("Rules glossary and conditions", lambda e: glossary_entries(glossary.glossary(mdsource.read("rules-glossary"), e)),
+         lambda e: []),
+        ("Magic items", lambda e: magic_items.parse(mi, e), lambda e: []),
+        ("Monsters", lambda e: monster_entries(monsters.parse([(c, mdsource.read(c)) for c in ("monsters-A-Z", "animals")], e, raw)),
+         lambda e: []),
+        ("Rules reference", lambda e: reference_entries(glossary.reference(mdsource.read, magic_items.rules_sections(mi))),
+         lambda e: []),
     ]  # fmt: skip
     for kind, parse_md, parse_pdf in kinds:
         md, pdf = parse_md(errors), parse_pdf(ignored)

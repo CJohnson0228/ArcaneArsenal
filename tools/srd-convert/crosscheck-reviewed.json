@@ -49,5 +49,13 @@
   },
   "_table_rows": {
     "monsters-A-Z: ['', '', 'MOD']: row ['**CHA**', '27', '+8 +8', '+8 +8']": "Ancient Red Dragon: the Markdown's ability table is garbled (cells shifted, CHA modifier doubled). Monsters aren't in the pack yet; the monster parser must take this stat block's abilities from the PDF."
+  },
+  "srd:section/gameplay-toolbox-midnight-tears-1-500-gp": {
+    "use": "md",
+    "note": "In the PDF (p198); the sentence breaks across a column after 'Any effect that', a piece too short for the automatic check."
+  },
+  "srd:section/playing-the-game-advantage-disadvantage": {
+    "use": "md",
+    "note": "In the PDF (p8); 'The' ends the previous column, the rest starts the next."
   }
 }

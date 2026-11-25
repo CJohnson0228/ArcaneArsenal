@@ -1,0 +1,368 @@
+[
+ {
+  "id": "srd:condition/blinded",
+  "name": "Blinded",
+  "text": "While you have the Blinded condition, you experience the following effects.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/blinded-cant-see",
+    "name": "Can’t See",
+    "text": "You can’t see and automatically fail any ability check that requires sight."
+   },
+   {
+    "id": "srd:conditionEffect/blinded-attacks-affected",
+    "name": "Attacks Affected",
+    "text": "Attack rolls against you have Advantage, and your attack rolls have Disadvantage."
+   }
+  ],
+  "rule": "srd:rule/blinded"
+ },
+ {
+  "id": "srd:condition/charmed",
+  "name": "Charmed",
+  "text": "While you have the Charmed condition, you experience the following effects.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/charmed-cant-harm-the-charmer",
+    "name": "Can’t Harm the Charmer",
+    "text": "You can’t attack the charmer or target the charmer with damaging abilities or magical effects."
+   },
+   {
+    "id": "srd:conditionEffect/charmed-social-advantage",
+    "name": "Social Advantage",
+    "text": "The charmer has Advantage on any ability check to interact with you socially."
+   }
+  ],
+  "rule": "srd:rule/charmed"
+ },
+ {
+  "id": "srd:condition/deafened",
+  "name": "Deafened",
+  "text": "While you have the Deafened condition, you experience the following effect.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/deafened-cant-hear",
+    "name": "Can’t Hear",
+    "text": "You can’t hear and automatically fail any ability check that requires hearing."
+   }
+  ],
+  "rule": "srd:rule/deafened"
+ },
+ {
+  "id": "srd:condition/exhaustion",
+  "name": "Exhaustion",
+  "text": "While you have the Exhaustion condition, you experience the following effects.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/exhaustion-exhaustion-levels",
+    "name": "Exhaustion Levels",
+    "text": "This condition is cumulative. Each time you receive it, you gain 1 Exhaustion level. You die if your Exhaustion level is 6."
+   },
+   {
+    "id": "srd:conditionEffect/exhaustion-d20-tests-affected",
+    "name": "D20 Tests Affected",
+    "text": "When you make a D20 Test, the roll is reduced by 2 times your Exhaustion level."
+   },
+   {
+    "id": "srd:conditionEffect/exhaustion-speed-reduced",
+    "name": "Speed Reduced",
+    "text": "Your Speed is reduced by a number of feet equal to 5 times your Exhaustion level."
+   },
+   {
+    "id": "srd:conditionEffect/exhaustion-removing-exhaustion-levels",
+    "name": "Removing Exhaustion Levels",
+    "text": "Finishing a Long Rest removes 1 of your Exhaustion levels. When your Exhaustion level reaches 0, the condition ends."
+   }
+  ],
+  "rule": "srd:rule/exhaustion",
+  "levels": {
+   "max": 6,
+   "d20PenaltyPerLevel": 2,
+   "speedPenaltyPerLevel": 5,
+   "longRestRemoves": 1
+  }
+ },
+ {
+  "id": "srd:condition/frightened",
+  "name": "Frightened",
+  "text": "While you have the Frightened condition, you experience the following effects.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/frightened-ability-checks-and-attacks-affected",
+    "name": "Ability Checks and Attacks Affected",
+    "text": "You have Disadvantage on ability checks and attack rolls while the source of fear is within line of sight."
+   },
+   {
+    "id": "srd:conditionEffect/frightened-cant-approach",
+    "name": "Can’t Approach",
+    "text": "You can’t willingly move closer to the source of fear."
+   }
+  ],
+  "rule": "srd:rule/frightened"
+ },
+ {
+  "id": "srd:condition/grappled",
+  "name": "Grappled",
+  "text": "While you have the Grappled condition, you experience the following effects.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/grappled-speed-0",
+    "name": "Speed 0",
+    "text": "Your Speed is 0 and can’t increase."
+   },
+   {
+    "id": "srd:conditionEffect/grappled-attacks-affected",
+    "name": "Attacks Affected",
+    "text": "You have Disadvantage on attack rolls against any target other than the grappler."
+   },
+   {
+    "id": "srd:conditionEffect/grappled-movable",
+    "name": "Movable",
+    "text": "The grappler can drag or carry you when it moves, but every foot of movement costs it 1 extra foot unless you are Tiny or two or more sizes smaller than it."
+   }
+  ],
+  "rule": "srd:rule/grappled"
+ },
+ {
+  "id": "srd:condition/incapacitated",
+  "name": "Incapacitated",
+  "text": "While you have the Incapacitated condition, you experience the following effects.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/incapacitated-inactive",
+    "name": "Inactive",
+    "text": "You can’t take any action, Bonus Action, or Reaction."
+   },
+   {
+    "id": "srd:conditionEffect/incapacitated-no-concentration",
+    "name": "No Concentration",
+    "text": "Your Concentration is broken."
+   },
+   {
+    "id": "srd:conditionEffect/incapacitated-speechless",
+    "name": "Speechless",
+    "text": "You can’t speak."
+   },
+   {
+    "id": "srd:conditionEffect/incapacitated-surprised",
+    "name": "Surprised",
+    "text": "If you’re Incapacitated when you roll Initiative, you have Disadvantage on the roll."
+   }
+  ],
+  "rule": "srd:rule/incapacitated"
+ },
+ {
+  "id": "srd:condition/invisible",
+  "name": "Invisible",
+  "text": "While you have the Invisible condition, you experience the following effects.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/invisible-surprise",
+    "name": "Surprise",
+    "text": "If you’re Invisible when you roll Initiative, you have Advantage on the roll."
+   },
+   {
+    "id": "srd:conditionEffect/invisible-concealed",
+    "name": "Concealed",
+    "text": "You aren’t affected by any effect that requires its target to be seen unless the effect’s creator can somehow see you. Any equipment you are wearing or carrying is also concealed."
+   },
+   {
+    "id": "srd:conditionEffect/invisible-attacks-affected",
+    "name": "Attacks Affected",
+    "text": "Attack rolls against you have Disadvantage, and your attack rolls have Advantage. If a creature can somehow see you, you don’t gain this benefit against that creature."
+   }
+  ],
+  "rule": "srd:rule/invisible"
+ },
+ {
+  "id": "srd:condition/paralyzed",
+  "name": "Paralyzed",
+  "text": "While you have the Paralyzed condition, you experience the following effects.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/paralyzed-incapacitated",
+    "name": "Incapacitated",
+    "text": "You have the Incapacitated condition."
+   },
+   {
+    "id": "srd:conditionEffect/paralyzed-speed-0",
+    "name": "Speed 0",
+    "text": "Your Speed is 0 and can’t increase."
+   },
+   {
+    "id": "srd:conditionEffect/paralyzed-saving-throws-affected",
+    "name": "Saving Throws Affected",
+    "text": "You automatically fail Strength and Dexterity saving throws."
+   },
+   {
+    "id": "srd:conditionEffect/paralyzed-attacks-affected",
+    "name": "Attacks Affected",
+    "text": "Attack rolls against you have Advantage."
+   },
+   {
+    "id": "srd:conditionEffect/paralyzed-automatic-critical-hits",
+    "name": "Automatic Critical Hits",
+    "text": "Any attack roll that hits you is a Critical Hit if the attacker is within 5 feet of you."
+   }
+  ],
+  "rule": "srd:rule/paralyzed"
+ },
+ {
+  "id": "srd:condition/petrified",
+  "name": "Petrified",
+  "text": "While you have the Petrified condition, you experience the following effects.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/petrified-turned-to-inanimate-substance",
+    "name": "Turned to Inanimate Substance",
+    "text": "You are transformed, along with any nonmagical objects you are wearing and carrying, into a solid inanimate substance (usually stone). Your weight increases by a factor of ten, and you cease aging."
+   },
+   {
+    "id": "srd:conditionEffect/petrified-incapacitated",
+    "name": "Incapacitated",
+    "text": "You have the Incapacitated condition."
+   },
+   {
+    "id": "srd:conditionEffect/petrified-speed-0",
+    "name": "Speed 0",
+    "text": "Your Speed is 0 and can’t increase."
+   },
+   {
+    "id": "srd:conditionEffect/petrified-attacks-affected",
+    "name": "Attacks Affected",
+    "text": "Attack rolls against you have Advantage."
+   },
+   {
+    "id": "srd:conditionEffect/petrified-saving-throws-affected",
+    "name": "Saving Throws Affected",
+    "text": "You automatically fail Strength and Dexterity saving throws."
+   },
+   {
+    "id": "srd:conditionEffect/petrified-resist-damage",
+    "name": "Resist Damage",
+    "text": "You have Resistance to all damage."
+   },
+   {
+    "id": "srd:conditionEffect/petrified-poison-immunity",
+    "name": "Poison Immunity",
+    "text": "You have Immunity to the Poisoned condition."
+   }
+  ],
+  "rule": "srd:rule/petrified"
+ },
+ {
+  "id": "srd:condition/poisoned",
+  "name": "Poisoned",
+  "text": "While you have the Poisoned condition, you experience the following effect.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/poisoned-ability-checks-and-attacks-affected",
+    "name": "Ability Checks and Attacks Affected",
+    "text": "You have Disadvantage on attack rolls and ability checks."
+   }
+  ],
+  "rule": "srd:rule/poisoned"
+ },
+ {
+  "id": "srd:condition/prone",
+  "name": "Prone",
+  "text": "While you have the Prone condition, you experience the following effects.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/prone-restricted-movement",
+    "name": "Restricted Movement",
+    "text": "Your only movement options are to crawl or to spend an amount of movement equal to half your Speed (round down) to right yourself and thereby end the condition. If your Speed is 0, you can’t right yourself."
+   },
+   {
+    "id": "srd:conditionEffect/prone-attacks-affected",
+    "name": "Attacks Affected",
+    "text": "You have Disadvantage on attack rolls. An attack roll against you has Advantage if the attacker is within 5 feet of you. Otherwise, that attack roll has Disadvantage."
+   }
+  ],
+  "rule": "srd:rule/prone"
+ },
+ {
+  "id": "srd:condition/restrained",
+  "name": "Restrained",
+  "text": "While you have the Restrained condition, you experience the following effects.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/restrained-speed-0",
+    "name": "Speed 0",
+    "text": "Your Speed is 0 and can’t increase."
+   },
+   {
+    "id": "srd:conditionEffect/restrained-attacks-affected",
+    "name": "Attacks Affected",
+    "text": "Attack rolls against you have Advantage, and your attack rolls have Disadvantage."
+   },
+   {
+    "id": "srd:conditionEffect/restrained-saving-throws-affected",
+    "name": "Saving Throws Affected",
+    "text": "You have Disadvantage on Dexterity saving throws."
+   }
+  ],
+  "rule": "srd:rule/restrained"
+ },
+ {
+  "id": "srd:condition/stunned",
+  "name": "Stunned",
+  "text": "While you have the Stunned condition, you experience the following effects.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/stunned-incapacitated",
+    "name": "Incapacitated",
+    "text": "You have the Incapacitated condition."
+   },
+   {
+    "id": "srd:conditionEffect/stunned-saving-throws-affected",
+    "name": "Saving Throws Affected",
+    "text": "You automatically fail Strength and Dexterity saving throws."
+   },
+   {
+    "id": "srd:conditionEffect/stunned-attacks-affected",
+    "name": "Attacks Affected",
+    "text": "Attack rolls against you have Advantage."
+   }
+  ],
+  "rule": "srd:rule/stunned"
+ },
+ {
+  "id": "srd:condition/unconscious",
+  "name": "Unconscious",
+  "text": "While you have the Unconscious condition, you experience the following effects.",
+  "effects": [
+   {
+    "id": "srd:conditionEffect/unconscious-inert",
+    "name": "Inert",
+    "text": "You have the Incapacitated and Prone conditions, and you drop whatever you’re holding. When this condition ends, you remain Prone."
+   },
+   {
+    "id": "srd:conditionEffect/unconscious-speed-0",
+    "name": "Speed 0",
+    "text": "Your Speed is 0 and can’t increase."
+   },
+   {
+    "id": "srd:conditionEffect/unconscious-attacks-affected",
+    "name": "Attacks Affected",
+    "text": "Attack rolls against you have Advantage."
+   },
+   {
+    "id": "srd:conditionEffect/unconscious-saving-throws-affected",
+    "name": "Saving Throws Affected",
+    "text": "You automatically fail Strength and Dexterity saving throws."
+   },
+   {
+    "id": "srd:conditionEffect/unconscious-automatic-critical-hits",
+    "name": "Automatic Critical Hits",
+    "text": "Any attack roll that hits you is a Critical Hit if the attacker is within 5 feet of you."
+   },
+   {
+    "id": "srd:conditionEffect/unconscious-unaware",
+    "name": "Unaware",
+    "text": "You’re unaware of your surroundings."
+   }
+  ],
+  "rule": "srd:rule/unconscious"
+ }
+]

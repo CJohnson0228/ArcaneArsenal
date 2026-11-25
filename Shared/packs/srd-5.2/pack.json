@@ -18,7 +18,12 @@
     "backgrounds.json",
     "feats.json",
     "items.json",
-    "rules.json"
+    "magicItems.json",
+    "monsters.json",
+    "conditions.json",
+    "glossary.json",
+    "rules.json",
+    "reference.json"
   ],
   "source": {
     "markdown": "downfallx/dnd-5e-srd-markdown@1b4b99dcb786cdd1a2fb26f8acec1551191f1ca4",

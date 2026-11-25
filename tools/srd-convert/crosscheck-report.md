@@ -28,6 +28,23 @@ review every difference against the PDF (the official text).
 
 No differences.
 
+## Rules glossary and conditions: 170 entries, 0 differ, 0 not reviewed
+
+No differences.
+
+## Magic items: 258 entries, 0 differ, 0 not reviewed
+
+No differences.
+
+## Monsters: 1793 entries, 0 differ, 0 not reviewed
+
+No differences.
+
+## Rules reference: 370 entries, 2 differ, 0 not reviewed
+
+- `srd:section/gameplay-toolbox-midnight-tears-1-500-gp` (Midnight Tears (1,500 GP)): reviewed, use **MD**. In the PDF (p198); the sentence breaks across a column after 'Any effect that', a piece too short for the automatic check.
+- `srd:section/playing-the-game-advantage-disadvantage` (Advantage/Disadvantage): reviewed, use **MD**. In the PDF (p8); 'The' ends the previous column, the rest starts the next.
+
 ## Table rows not found in the PDF text: 1, 0 not reviewed
 
 None unreviewed.

@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import classes, crosscheck, equipment, mdsource, origins, spells
+from . import classes, crosscheck, equipment, glossary, magic_items, mdsource, monsters, origins, spells
 from .blocks import Table
 from .common import ABILITIES, ref, slug
 from .pdftext import ROOT
@@ -124,7 +124,14 @@ def check_rules(r: dict) -> None:
 
 
 def collect(errors: list[str], src: Source | None = None) -> dict:
+    import pymupdf
+
+    from .pdftext import SRD_PDF
+
+    pdf_text = "\n".join(p.get_text() for p in pymupdf.open(SRD_PDF))
     co = mdsource.read("character-origins")
+    entries, conditions, conventions = glossary.glossary(mdsource.read("rules-glossary"), errors)
+    mi_blocks = mdsource.read("magic-items")
     sp = spells.parse(mdsource.read("spells"), errors)
     cls, subs = classes.parse(mdsource.read("classes"), errors)
     classes.complete_spell_lists(cls, sp)
@@ -138,6 +145,11 @@ def collect(errors: list[str], src: Source | None = None) -> dict:
         "backgrounds": origins.backgrounds(co, errors),
         "feats": origins.feats(mdsource.read("feats"), errors),
         "items": eq["weapons"] + eq["armor"] + eq["tools"] + eq["gear"],
+        "magicItems": magic_items.parse(mi_blocks, errors),
+        "monsters": monsters.parse([(c, mdsource.read(c)) for c in ("monsters-A-Z", "animals")], errors, pdf_text),
+        "conditions": conditions,
+        "glossary": {"conventions": conventions["text"], "entries": entries},
+        "reference": glossary.reference(mdsource.read, magic_items.rules_sections(mi_blocks)),
         "rules": {
             **rules(),
             "weaponProperties": eq["weaponProperties"],
@@ -267,7 +279,8 @@ def manifest(fixes: list[dict]) -> dict:
     }
 
 
-FILES = ["spells", "classes", "subclasses", "species", "backgrounds", "feats", "items", "rules"]
+FILES = ["spells", "classes", "subclasses", "species", "backgrounds", "feats", "items", "magicItems", "monsters",
+         "conditions", "glossary", "rules", "reference"]  # fmt: skip
 
 
 def render(content: dict, fixes: list[dict]) -> dict[str, str]:

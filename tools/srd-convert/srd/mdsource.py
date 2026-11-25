@@ -14,6 +14,7 @@ Conventions in those files:
 
 from __future__ import annotations
 
+import html
 import re
 from dataclasses import dataclass
 from html.parser import HTMLParser
@@ -235,7 +236,16 @@ def read(chapter: str) -> list[Block]:
 
 
 def parse(text: str) -> list[Block]:
-    lines = text.splitlines()
+    # Stat block lines end in <br>: a line break, outside tables (where the HTML parser
+    # handles it).
+    lines = []
+    for ln in text.splitlines():
+        if ln.rstrip().endswith("<br>") and not ln.lstrip().startswith("<"):
+            ln = ln.rstrip()[: -len("<br>")]
+        if ln.startswith("&emsp;"):  # an indented paragraph continuing an entry
+            lines.append("")
+            ln = ln[len("&emsp;") :]
+        lines.append(html.unescape(ln) if "&" in ln and not ln.lstrip().startswith("<") else ln)
     blocks: list[Block] = []
     i = 0
     para: list[str] = []
@@ -309,6 +319,7 @@ def join_lone_run_ins(blocks: list[Block]) -> list[Block]:
             and len([r for r in prev.runs if r.text.strip()]) == 1
             and (prev.runs[0].bold or prev.runs[0].italic)
             and prev.text.endswith(".")
+            and len(prev.text) <= 60  # a run-in name, not a whole italic paragraph
         ):
             merged = Paragraph(prev.runs + [Run(" ")] + b.runs, b.bullet, 0)
             merged.line = getattr(prev, "line", 0)  # type: ignore[attr-defined]

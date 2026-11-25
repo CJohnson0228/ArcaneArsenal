@@ -128,3 +128,37 @@ def test_changes_are_listed_in_the_manifest():
     pack = load("pack")
     assert pack["license"] == "CC-BY-4.0" and "SRD 5.2.1" in pack["attribution"]
     assert {c["entry"] for c in pack["changes"]} >= {"srd:spell/telekinesis"}
+
+
+def test_rules_text_sections():
+    conditions = by_id("conditions")
+    assert len(conditions) == 15
+    assert conditions["srd:condition/exhaustion"]["levels"]["d20PenaltyPerLevel"] == 2
+    assert [e["name"] for e in conditions["srd:condition/grappled"]["effects"]] == ["Speed 0", "Attacks Affected", "Movable"]
+    glossary = load("glossary")
+    assert len(glossary["entries"]) == 155
+    reference = load("reference")
+    assert [c["title"] for c in reference][:2] == ["Playing the Game", "Character Creation"]
+
+
+def test_magic_items():
+    items = by_id("magicItems")
+    assert len(items) == 258
+    staff = items["srd:magicItem/staff-of-fire"]
+    assert staff["rarity"] == "very-rare" and staff["attunement"]["by"] == "a Druid, Sorcerer, Warlock, or Wizard"
+    assert staff["charges"] == {"max": 10, "recharge": {"amount": "1d6+4", "when": "dawn"}}
+    weapon = items["srd:magicItem/weapon-1-2-or-3"]
+    assert [v["variant"] for v in weapon["rarity"]] == ["+1", "+2", "+3"]
+
+
+def test_monsters():
+    monsters = by_id("monsters")
+    assert len(monsters) == 330
+    aboleth = monsters["srd:monster/aboleth"]
+    assert aboleth["ac"] == {"value": 17} and aboleth["hp"] == {"average": 150, "formula": "20d10+40"}
+    assert aboleth["challenge"]["xpInLair"] == 7200 and aboleth["legendaryUses"] == {"count": 3, "inLair": 4}
+    tentacle = next(a for a in aboleth["actions"] if a["name"] == "Tentacle")
+    assert tentacle["attack"] == {"kind": "melee", "bonus": 9, "reach": 15, "hit": {"average": 12, "dice": "2d6+5", "type": "bludgeoning"}}
+    # The Markdown's table for this one is garbled; abilities come from the PDF.
+    red = monsters["srd:monster/ancient-red-dragon"]
+    assert red["abilitiesFrom"] == "pdf" and red["abilities"]["cha"] == {"score": 27, "mod": 8, "save": 8}
