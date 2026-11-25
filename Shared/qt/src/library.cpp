@@ -129,14 +129,6 @@ QStringList splitSql(const QString &sql)
     return out;
 }
 
-const QString kBuiltinAuthor = QStringLiteral("arcane-arsenal:builtin");
-
-const QString kSrdAttribution = QStringLiteral(
-    "This work includes material from the System Reference Document 5.2.1 (\"SRD 5.2.1\") by "
-    "Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is "
-    "licensed under the Creative Commons Attribution 4.0 International License, available at "
-    "https://creativecommons.org/licenses/by/4.0/legalcode.");
-
 } // namespace
 
 Library::Library(const QString &path, QObject *parent)
@@ -285,48 +277,40 @@ void Library::setAuthorName(const QString &name)
 
 void Library::registerBuiltinPacks()
 {
-    // Built-in packs ship inside the app; their content stays in resources, so the row holds
-    // only the manifest (for licences, dependencies and imports).
-    struct Builtin
-    {
-        QString id, system, name, version, license, attribution;
-        int revision;
-    };
-    const QList<Builtin> builtins{
-        {QStringLiteral("srd-5.2"), QStringLiteral("dnd-5.2"),
-         QStringLiteral("System Reference Document 5.2.1"), QStringLiteral("5.2.1"),
-         QStringLiteral("CC-BY-4.0"), kSrdAttribution, 1},
-    };
-    QSqlDatabase db = QSqlDatabase::database(m_connection);
-    for (const Builtin &b : builtins) {
-        const QVariantMap existing = pack(b.id, true);
-        if (!existing.isEmpty() && existing.value(QStringLiteral("revision")).toInt() >= b.revision)
+    // Built-in packs ship inside the app (Shared/data/builtin-packs.json, shared with the web
+    // app). Their content stays in resources; the row holds the manifest, for licences,
+    // dependencies and imports.
+    QFile file(QStringLiteral(":/arcane/data/builtin-packs.json"));
+    if (!file.open(QIODevice::ReadOnly)) {
+        fail(QStringLiteral("builtin-packs.json is missing from the app"));
+        return;
+    }
+    const QVariantMap doc = QJsonDocument::fromJson(file.readAll()).toVariant().toMap();
+    const QVariantMap author = doc.value(QStringLiteral("author")).toMap();
+
+    for (const QVariant &entry : doc.value(QStringLiteral("packs")).toList()) {
+        const QVariantMap b = entry.toMap();
+        const QString id = b.value(QStringLiteral("id")).toString();
+        const qint64 revision = b.value(QStringLiteral("revision")).toLongLong();
+        const QVariantMap existing = pack(id, true);
+        if (!existing.isEmpty() && existing.value(QStringLiteral("revision")).toLongLong() >= revision)
             continue;
+
+        QVariantMap manifest = b;
+        manifest.insert(QStringLiteral("format"), 1);
+        manifest.insert(QStringLiteral("author"), author);
         const QString now = nowUtc();
-        const QVariantMap manifest{
-            {QStringLiteral("format"), 1},
-            {QStringLiteral("kind"), QStringLiteral("pack")},
-            {QStringLiteral("system"), b.system},
-            {QStringLiteral("id"), b.id},
-            {QStringLiteral("name"), b.name},
-            {QStringLiteral("version"), b.version},
-            {QStringLiteral("revision"), b.revision},
-            {QStringLiteral("author"), QVariantMap{{QStringLiteral("id"), kBuiltinAuthor},
-                                                   {QStringLiteral("name"), QStringLiteral("Arcane Arsenal")}}},
-            {QStringLiteral("license"), b.license},
-            {QStringLiteral("attribution"), b.attribution},
-        };
         putPack({
-            {QStringLiteral("id"), b.id},
-            {QStringLiteral("system"), b.system},
-            {QStringLiteral("kind"), QStringLiteral("pack")},
-            {QStringLiteral("name"), b.name},
-            {QStringLiteral("version"), b.version},
-            {QStringLiteral("owner_id"), kBuiltinAuthor},
-            {QStringLiteral("owner_name"), QStringLiteral("Arcane Arsenal")},
-            {QStringLiteral("revision"), b.revision},
-            {QStringLiteral("license"), b.license},
-            {QStringLiteral("attribution"), b.attribution},
+            {QStringLiteral("id"), id},
+            {QStringLiteral("system"), b.value(QStringLiteral("system"))},
+            {QStringLiteral("kind"), b.value(QStringLiteral("kind"), QStringLiteral("pack"))},
+            {QStringLiteral("name"), b.value(QStringLiteral("name"))},
+            {QStringLiteral("version"), b.value(QStringLiteral("version"))},
+            {QStringLiteral("owner_id"), author.value(QStringLiteral("id"))},
+            {QStringLiteral("owner_name"), author.value(QStringLiteral("name"))},
+            {QStringLiteral("revision"), revision},
+            {QStringLiteral("license"), b.value(QStringLiteral("license"))},
+            {QStringLiteral("attribution"), b.value(QStringLiteral("attribution"))},
             {QStringLiteral("manifest"), manifest},
             {QStringLiteral("content"), QVariantMap{}},
             {QStringLiteral("builtin"), true},

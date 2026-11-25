@@ -1,75 +1,94 @@
 # Arcane Arsenal
 
-A multi-platform D&D character builder (SRD 5.2 / 2024 rules) backed by Supabase.
+A suite of tabletop RPG apps for openly licensed games: create, edit and play characters (and
+later adventures and campaigns), with homebrew built into each game's rules. Phase 1:
+
+- **Fifth Edition** (SRD 5.2.1, 5E compatible), with homebrew
+- **Universal Game Engine** (Powered by BRP, ORC licence): design your own TTRPG
+
+It is **local-first**: everything works offline, data stays on the device, and people share by
+exchanging `.aa` files. Nothing connects to the internet unless the user allows it. See
+[docs/DESIGN.md](docs/DESIGN.md) for the design and milestones.
 
 ```
-Desktop/   Qt 6 / QML desktop app (C++20, CMake)
-Mobile/    Qt 6 / QML app for Android & iOS (also runs on desktop for quick testing)
-Web/       React 19 + TypeScript + Vite, Tailwind v4, React Router 7, Jotai, Vitest
+Desktop/          Qt 6 / QML desktop app (C++20, CMake)
+Mobile/           Qt 6 / QML app for Android (also runs on desktop for testing)
+Web/              React 19 + TypeScript + Vite, Tailwind 4: installable, offline web app
 Shared/
-  data/srd-5.2/   Rules data as JSON (classes, species, backgrounds). Used by every client
-  qt/             ArcaneCore: C++ model, rules, Supabase REST client and shared QML
-                  (QML module `ArcaneArsenal.Core`), used by Desktop + Mobile
-supabase/
-  migrations/     Postgres schema: profiles, characters, RLS (owner-only)
+  engine/         Plain C++20 core, no Qt: formulas, dice, .aa bundles, import rules.
+                  Linked natively by the Qt apps, compiled to WebAssembly for the web app
+  qt/             ArcaneCore: Qt storage (SQLite), network gate, bundles, shared QML
+  storage/        SQLite schema (migrations) used by every client
+  schema/         JSON Schemas for the bundle format
+  fixtures/       Conformance cases every build of the core must pass
+  data/           Built-in rules data and pack list
+sources/          Openly licensed source documents (SRD 5.2.1, BRP ORC document)
+tools/            Checks and (later) converters
 ```
-
-Rules formulas exist twice: `Shared/qt/src/rules.cpp` and `Web/src/rules/srd.ts`.
-Keep them in sync. `Web/src/rules/srd.test.ts` covers the expected values.
 
 ## Prerequisites
 
-- Qt 6.8+ with Quick, QuickControls2 and Network (6.12 detected), plus **CMake ≥ 3.22** and Ninja
-- **Node 20.19+ / 22.12+** and npm (or pnpm)
-- **Supabase CLI** and Docker for the local stack (or a hosted Supabase project)
+- **Qt 6.8+** with Quick, QuickControls2, Network and Sql, plus **CMake ≥ 3.22** and Ninja
+- **Node 20.19+ / 22.12+** and npm
+- **Emscripten** for the web app's WebAssembly core (Arch: `pacman -S emscripten`)
+- Internet access the first time CMake configures, to fetch pinned dependencies
+  (nlohmann/json, miniz, PicoSHA2, doctest)
 
-## Supabase
-
-```sh
-supabase init          # run in the repo root; creates supabase/config.toml and keeps migrations/
-supabase start         # local stack; prints the API URL and anon/publishable key
-supabase db reset      # applies supabase/migrations
-```
-
-For a hosted project: `supabase link --project-ref <ref>` then `supabase db push`.
-
-## Web
+## Shared C++ core
 
 ```sh
-cd Web
-cp .env.example .env.local   # fill in VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
-npm install
-npm run dev                  # http://localhost:5173
-npm run test                 # vitest
-npm run lint && npm run format:check
-npm run gen:types            # regenerate src/lib/database.types.ts from the local DB
+cd Shared/engine
+cmake --preset debug && cmake --build --preset debug   # ASan/UBSan debug build
+ctest --preset debug                                    # unit tests + shared fixtures
+cmake --preset wasm && cmake --build --preset wasm      # WebAssembly (the web app does this for you)
 ```
 
 ## Desktop
 
 ```sh
 cd Desktop
-cmake --preset debug -DARCANE_SUPABASE_ANON_KEY=<key>
-cmake --build --preset debug
+cmake --preset debug && cmake --build --preset debug
 ./build/debug/arcane-arsenal
+ctest --test-dir build/debug                            # Qt tests + network gate check
 ```
 
-The URL and key are compiled in from CMake cache vars (`ARCANE_SUPABASE_URL`, default
-`http://127.0.0.1:54321`, and `ARCANE_SUPABASE_ANON_KEY`). At runtime the environment
-variables with the same names override them. To avoid passing `-D` every time, put the key in
-a git-ignored `CMakeUserPresets.json`.
+`ARCANE_DATA_DIR=<dir>` puts the library somewhere else (handy for testing). With
+`QT_QPA_PLATFORM=offscreen ARCANE_DEV_SHOTS=<dir>`, the app saves a PNG of each main screen
+and quits.
 
 ## Mobile
 
-Same as Desktop for a desktop test run (`cd Mobile && cmake --preset debug ...`). To build for
-devices, use a Qt for Android / iOS kit (Qt Creator is easiest). On a device, `127.0.0.1`
-points at the phone itself, so set `ARCANE_SUPABASE_URL` to your machine's LAN IP or a hosted
-project. The Android emulator reaches the host at `10.0.2.2`.
+Same as Desktop for a desktop test run (`cd Mobile && cmake --preset debug ...`). Android builds
+use a Qt for Android kit (Qt Creator is easiest).
 
-## Known gaps / next steps
+## Web
 
-- Qt client: no token refresh or session persistence yet (see TODOs in `supabaseclient.h`)
-- Rules data is a starting subset: no class features, species traits, spells, feats or equipment yet
-- Background ability score increases and the point-buy/standard array aren't implemented
+```sh
+cd Web
+npm install
+npm run dev          # builds the WebAssembly core first; http://localhost:5173
+npm run test:run     # vitest (core fixtures via WebAssembly, storage, bundles)
+npm run lint && npm run format:check
+npm run build        # production build, with a strict Content-Security-Policy
+```
 
-SRD 5.2 attribution: see `Shared/data/srd-5.2/README.md`.
+The web app stores its library in the browser (SQLite in the Origin Private File System). One
+tab at a time owns it; a second tab waits until the first closes.
+
+## Rules for contributors
+
+- **No network access outside the gates.** Qt: only `Shared/qt/src/networkgate.*`. Web: only
+  `Web/src/net/`. `tools/check-network-gate.sh` (run by CTest) and ESLint enforce this.
+- **Never edit a shipped migration** in `Shared/storage/migrations`; add the next number.
+- **Only openly licensed content ships.** The PHB/DMG are rules references only and are
+  git-ignored. See docs/DESIGN.md §1.
+
+## Attribution
+
+This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards
+of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under
+the Creative Commons Attribution 4.0 International License, available at
+https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Basic Roleplaying: Universal Game Engine material is © Chaosium Inc. and used under the ORC
+License (www.chaosium.com/orclicense). Powered by BRP.

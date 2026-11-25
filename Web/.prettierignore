@@ -1,3 +1,3 @@
 dist
 node_modules
-src/lib/database.types.ts
+src/wasm/generated

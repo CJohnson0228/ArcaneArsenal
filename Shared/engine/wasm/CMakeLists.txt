@@ -23,4 +23,6 @@ target_link_options(arcane_core_wasm PRIVATE
     -sALLOW_MEMORY_GROWTH=1
     -sFILESYSTEM=0
     -sINCOMING_MODULE_JS_API=locateFile,wasmBinary
+    # No eval/new Function: the web app's Content-Security-Policy forbids them.
+    -sDYNAMIC_EXECUTION=0
 )

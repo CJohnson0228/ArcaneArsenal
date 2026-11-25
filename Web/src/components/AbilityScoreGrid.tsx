@@ -2,8 +2,8 @@ import { useAtomValue, useSetAtom } from 'jotai'
 import { ABILITIES, abilityModifier, formatModifier } from '@/rules/srd'
 import { draftAtom, setAbilityScoreAtom } from '@/state/character'
 
-export function AbilityScoreGrid() {
-  const { ability_scores: scores } = useAtomValue(draftAtom)
+export function AbilityScoreGrid({ readOnly = false }: { readOnly?: boolean }) {
+  const { abilityScores: scores } = useAtomValue(draftAtom)
   const setScore = useSetAtom(setAbilityScoreAtom)
 
   return (
@@ -24,8 +24,9 @@ export function AbilityScoreGrid() {
             min={1}
             max={30}
             value={scores[key]}
+            disabled={readOnly}
             onChange={(e) => setScore({ key, value: Number(e.target.value) })}
-            className="w-16 rounded border border-stone-700 bg-stone-950 px-2 py-1 text-center"
+            className="w-16 rounded border border-stone-700 bg-stone-950 px-2 py-1 text-center disabled:opacity-60"
           />
         </label>
       ))}

@@ -13,9 +13,8 @@ node_modules/
 .env.*
 !.env.example
 
-# Supabase CLI
-supabase/.branches/
-supabase/.temp/
+# Generated WebAssembly core (npm run wasm)
+Web/src/wasm/generated/
 
 # Editors / OS
 .vscode/*

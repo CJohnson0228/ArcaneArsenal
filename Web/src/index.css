@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+/* Bundled with the app (SIL Open Font License); no font CDN, so it works offline. */
+@import '@fontsource/cinzel/500.css';
+@import '@fontsource/cinzel/700.css';
 
 @theme {
   --font-display: 'Cinzel', ui-serif, Georgia, serif;

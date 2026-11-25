@@ -1,85 +1,151 @@
-import { useAtom, useAtomValue } from 'jotai'
+import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
-import { getCharacter, rowToDraft, saveCharacter } from '@/api/characters'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
+import { useServices } from '@/app/services'
 import { AbilityScoreGrid } from '@/components/AbilityScoreGrid'
 import { RulesSelect } from '@/components/RulesSelect'
+import { exportCharacter } from '@/platform/bundles'
+import { downloadFile } from '@/platform/download'
 import { backgrounds, classes, species } from '@/rules/srd'
 import {
   draftAtom,
+  draftToInput,
   emptyDraft,
   maxHitPointsAtom,
   proficiencyBonusAtom,
+  recordToDraft,
   selectedClassAtom,
+  updateDraftAtom,
 } from '@/state/character'
 
+type Status = { kind: 'error' | 'info'; text: string } | null
+
 export function BuilderPage() {
-  const { id } = useParams()
+  const { id, gameId } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
+  const { library, core } = useServices()
   const [draft, setDraft] = useAtom(draftAtom)
+  const update = useSetAtom(updateDraftAtom)
   const profBonus = useAtomValue(proficiencyBonusAtom)
   const hitPoints = useAtomValue(maxHitPointsAtom)
   const selectedClass = useAtomValue(selectedClassAtom)
-  const [status, setStatus] = useState<{ kind: 'error' | 'info'; text: string } | null>(null)
-  const [saving, setSaving] = useState(false)
+  const [status, setStatus] = useState<Status>(null)
+  const [confirmDelete, setConfirmDelete] = useState(false)
 
   useEffect(() => {
+    // A message carried over from the previous page (e.g. "Saved." after creating).
+    setStatus((location.state as { status?: Status } | null)?.status ?? null)
+    setConfirmDelete(false)
     if (!id) {
-      setDraft(emptyDraft())
+      setDraft(emptyDraft(gameId))
       return
     }
-    if (draft.id === id) return
-    getCharacter(id)
-      .then((row) => setDraft(rowToDraft(row)))
-      .catch((e: Error) => setStatus({ kind: 'error', text: e.message }))
-    // Only reload when the route changes, not on every edit.
+    library.character(id).then(
+      (record) =>
+        record
+          ? setDraft(recordToDraft(record))
+          : setStatus({ kind: 'error', text: 'Character not found.' }),
+      (e: Error) => setStatus({ kind: 'error', text: e.message }),
+    )
+    // location.state is read once per character, not on every navigation.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id])
+  }, [id, gameId, library, setDraft])
 
-  async function save() {
-    setSaving(true)
+  const saved = !!draft.record
+  const readOnly = saved && !library.isMine(draft.record!)
+  const run = async (action: () => Promise<void>) => {
     setStatus(null)
     try {
-      const row = await saveCharacter(draft)
-      setDraft(rowToDraft(row))
-      setStatus({ kind: 'info', text: 'Saved.' })
-      if (!id) navigate(`/characters/${row.id}`, { replace: true })
+      await action()
     } catch (e) {
       setStatus({ kind: 'error', text: (e as Error).message })
-    } finally {
-      setSaving(false)
     }
   }
 
+  const save = () =>
+    run(async () => {
+      const record = await library.saveCharacter(draftToInput(draft))
+      setDraft(recordToDraft(record))
+      const saved: Status = { kind: 'info', text: 'Saved.' }
+      if (id) setStatus(saved)
+      else navigate(`/characters/${record.id}`, { replace: true, state: { status: saved } })
+    })
+
+  const share = () =>
+    run(async () => {
+      const { bytes, fileName } = await exportCharacter(library, core, draft.record!.id)
+      downloadFile(bytes, fileName)
+      setStatus({
+        kind: 'info',
+        text: `Downloaded ${fileName}. Send this file to share the character.`,
+      })
+    })
+
+  const duplicate = () =>
+    run(async () => {
+      const copy = await library.duplicateCharacter(draft.record!.id)
+      navigate(`/characters/${copy.id}`, {
+        state: { status: { kind: 'info', text: 'Copied. This one is yours to edit.' } },
+      })
+    })
+
+  const remove = () =>
+    run(async () => {
+      await library.deleteCharacter(draft.record!.id)
+      navigate(`/games/${draft.system}`)
+    })
+
   return (
     <section className="flex flex-col gap-6">
+      <Link to={`/games/${draft.system}`} className="text-sm text-stone-400 hover:text-amber-400">
+        ‹ Characters
+      </Link>
+
+      {readOnly && (
+        <div className="flex flex-wrap items-center gap-4 rounded-lg border border-amber-500/60 bg-stone-900 p-4">
+          <p className="flex-1">
+            Made by {draft.record!.owner_name || 'someone else'}. This copy is read-only; it updates
+            when you import a newer version.
+          </p>
+          <button
+            type="button"
+            onClick={duplicate}
+            className="rounded border border-stone-600 px-3 py-1 hover:bg-stone-800"
+          >
+            Make my own copy
+          </button>
+        </div>
+      )}
+
       <input
         value={draft.name}
-        onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+        readOnly={readOnly}
+        onChange={(e) => update({ name: e.target.value })}
         placeholder="Character name"
         className="border-b border-stone-700 bg-transparent pb-2 font-display text-3xl outline-none focus:border-amber-500"
       />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <fieldset disabled={readOnly} className="grid gap-4 sm:grid-cols-3">
         <RulesSelect
           label="Class"
           options={classes}
-          value={draft.class_id}
-          onChange={(class_id) => setDraft({ ...draft, class_id })}
+          value={draft.classId}
+          onChange={(classId) => update({ classId })}
         />
         <RulesSelect
           label="Species"
           options={species}
-          value={draft.species_id}
-          onChange={(species_id) => setDraft({ ...draft, species_id })}
+          value={draft.speciesId}
+          onChange={(speciesId) => update({ speciesId })}
         />
         <RulesSelect
           label="Background"
           options={backgrounds}
-          value={draft.background_id}
-          onChange={(background_id) => setDraft({ ...draft, background_id })}
+          value={draft.backgroundId}
+          onChange={(backgroundId) => update({ backgroundId })}
         />
-      </div>
+      </fieldset>
 
       <div className="flex flex-wrap items-center gap-6 text-sm">
         <label className="flex items-center gap-2">
@@ -89,8 +155,9 @@ export function BuilderPage() {
             min={1}
             max={20}
             value={draft.level}
+            disabled={readOnly}
             onChange={(e) =>
-              setDraft({ ...draft, level: Math.min(20, Math.max(1, Number(e.target.value))) })
+              update({ level: Math.min(20, Math.max(1, Number(e.target.value) || 1)) })
             }
             className="w-16 rounded border border-stone-700 bg-stone-900 px-2 py-1 text-center"
           />
@@ -108,23 +175,72 @@ export function BuilderPage() {
 
       <div className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">Ability Scores</h2>
-        <AbilityScoreGrid />
+        <AbilityScoreGrid readOnly={readOnly} />
       </div>
 
-      <div className="flex items-center justify-end gap-4">
-        {status && (
-          <span className={status.kind === 'error' ? 'text-red-400' : 'text-stone-400'}>
-            {status.text}
+      {status && (
+        <p className={status.kind === 'error' ? 'text-red-400' : 'text-stone-400'}>{status.text}</p>
+      )}
+
+      <div className="flex flex-wrap items-center justify-end gap-3">
+        {saved && !confirmDelete && (
+          <button
+            type="button"
+            onClick={() => setConfirmDelete(true)}
+            className="px-3 py-2 text-stone-400 hover:text-red-400"
+          >
+            Delete
+          </button>
+        )}
+        {confirmDelete && (
+          <span className="flex items-center gap-2">
+            Delete {draft.name}?
+            <button
+              type="button"
+              onClick={remove}
+              className="rounded bg-red-600 px-3 py-1 text-white hover:bg-red-500"
+            >
+              Delete
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmDelete(false)}
+              className="px-3 py-1 text-stone-400"
+            >
+              Cancel
+            </button>
           </span>
         )}
-        <button
-          type="button"
-          disabled={saving || draft.name.trim().length === 0}
-          onClick={save}
-          className="rounded bg-amber-500 px-4 py-2 font-semibold text-stone-950 hover:bg-amber-400 disabled:opacity-50"
-        >
-          {draft.id ? 'Save changes' : 'Create character'}
-        </button>
+        {saved && !readOnly && (
+          <button
+            type="button"
+            onClick={duplicate}
+            className="px-3 py-2 text-stone-300 hover:text-amber-400"
+          >
+            Duplicate
+          </button>
+        )}
+        {saved && (
+          <button
+            type="button"
+            onClick={share}
+            disabled={draft.dirty}
+            title={draft.dirty ? 'Save your changes first' : undefined}
+            className="rounded border border-stone-600 px-4 py-2 hover:bg-stone-800 disabled:opacity-50"
+          >
+            Share…
+          </button>
+        )}
+        {!readOnly && (
+          <button
+            type="button"
+            disabled={draft.name.trim().length === 0 || (saved && !draft.dirty)}
+            onClick={save}
+            className="rounded bg-amber-500 px-4 py-2 font-semibold text-stone-950 hover:bg-amber-400 disabled:opacity-50"
+          >
+            {saved ? 'Save changes' : 'Create character'}
+          </button>
+        )}
       </div>
     </section>
   )

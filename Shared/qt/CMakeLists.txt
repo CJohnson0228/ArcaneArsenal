@@ -41,6 +41,12 @@ qt_add_qml_module(ArcaneCore
 )
 
 
+qt_add_resources(ArcaneCore "builtin_packs"
+    PREFIX "/arcane/data"
+    BASE "../data"
+    FILES ../data/builtin-packs.json
+)
+
 qt_add_resources(ArcaneCore "srd_data"
     PREFIX "/arcane/data"
     BASE "../data/srd-5.2"
