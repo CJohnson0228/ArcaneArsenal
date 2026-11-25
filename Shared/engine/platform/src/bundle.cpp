@@ -87,7 +87,7 @@ std::string writeBundle(Manifest manifest, const std::map<std::string, std::stri
 
     auto add = [&w](const std::string &path, const std::string &bytes) {
         if (!mz_zip_writer_add_mem(&w.zip, path.c_str(), bytes.data(), bytes.size(),
-                                   MZ_DEFAULT_COMPRESSION))
+                                   MZ_DEFAULT_LEVEL))
             throw BundleError("couldn't add '" + path + "' to the zip");
     };
     add(kManifestPath, manifestText); // first, so tools can read it without unpacking everything

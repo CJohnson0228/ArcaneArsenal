@@ -19,6 +19,7 @@ FetchContent_Declare(picosha2
     SOURCE_SUBDIR arcane-sources-only)
 
 set(JSON_BuildTests OFF CACHE INTERNAL "")
+set(JSON_SystemInclude ON CACHE INTERNAL "")
 FetchContent_MakeAvailable(nlohmann_json miniz picosha2)
 
 # miniz is compiled from its sources directly, so its options (no stdio, no time) are under
