@@ -1,0 +1,971 @@
+{
+  "_about": "Species traits. Species features scale with character level (when.characterLevel, byLevel of=character).",
+  "srd:trait/dragonborn-draconic-ancestry": [
+    {
+      "type": "choice",
+      "id": "draconicAncestry",
+      "name": "Draconic Ancestry",
+      "options": [
+        {
+          "id": "black",
+          "name": "Black",
+          "value": "acid"
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "value": "lightning"
+        },
+        {
+          "id": "brass",
+          "name": "Brass",
+          "value": "fire"
+        },
+        {
+          "id": "bronze",
+          "name": "Bronze",
+          "value": "lightning"
+        },
+        {
+          "id": "copper",
+          "name": "Copper",
+          "value": "acid"
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "value": "fire"
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "value": "poison"
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "value": "fire"
+        },
+        {
+          "id": "silver",
+          "name": "Silver",
+          "value": "cold"
+        },
+        {
+          "id": "white",
+          "name": "White",
+          "value": "cold"
+        }
+      ]
+    }
+  ],
+  "srd:trait/dragonborn-breath-weapon": [
+    {
+      "type": "resource",
+      "id": "breathWeapon",
+      "name": "Breath Weapon",
+      "max": "pb",
+      "recharge": [
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "type": "attack",
+      "name": "Breath Weapon",
+      "kind": "save",
+      "save": "dex",
+      "dc": "8 + con + pb",
+      "uses": "breathWeapon",
+      "replacesAttack": true,
+      "damage": {
+        "dice": {
+          "byLevel": {
+            "1": "1d10",
+            "5": "2d10",
+            "11": "3d10",
+            "17": "4d10"
+          },
+          "of": "character"
+        },
+        "type": "choice:draconicAncestry"
+      },
+      "range": "15-foot Cone or 30-foot Line (5 feet wide)",
+      "note": "Half damage on a success."
+    }
+  ],
+  "srd:trait/dragonborn-damage-resistance": [
+    {
+      "type": "resistance",
+      "damage": "choice:draconicAncestry"
+    }
+  ],
+  "srd:trait/dragonborn-darkvision": [
+    {
+      "type": "sense",
+      "kind": "darkvision",
+      "range": 60
+    }
+  ],
+  "srd:trait/dragonborn-draconic-flight": [
+    {
+      "type": "resource",
+      "id": "draconicFlight",
+      "name": "Draconic Flight",
+      "max": 1,
+      "recharge": [
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ],
+      "when": {
+        "characterLevel": 5
+      }
+    },
+    {
+      "type": "toggle",
+      "id": "draconicFlightActive",
+      "name": "Draconic Flight",
+      "action": "bonusAction",
+      "spend": "draconicFlight",
+      "duration": "10 minutes",
+      "when": {
+        "characterLevel": 5
+      },
+      "effects": [
+        {
+          "type": "speed",
+          "kind": "fly",
+          "set": "walk"
+        }
+      ]
+    }
+  ],
+  "srd:trait/dwarf-darkvision": [
+    {
+      "type": "sense",
+      "kind": "darkvision",
+      "range": 120
+    }
+  ],
+  "srd:trait/dwarf-dwarven-resilience": [
+    {
+      "type": "resistance",
+      "damage": [
+        "poison"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Advantage on saving throws to avoid or end the Poisoned condition."
+    }
+  ],
+  "srd:trait/dwarf-dwarven-toughness": [
+    {
+      "type": "hpBonus",
+      "amount": "level"
+    }
+  ],
+  "srd:trait/dwarf-stonecunning": [
+    {
+      "type": "resource",
+      "id": "stonecunning",
+      "name": "Stonecunning",
+      "max": "pb",
+      "recharge": [
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "stonecunningActive",
+      "name": "Stonecunning",
+      "action": "bonusAction",
+      "spend": "stonecunning",
+      "duration": "10 minutes",
+      "effects": [
+        {
+          "type": "sense",
+          "kind": "tremorsense",
+          "range": 60,
+          "note": "While on or touching stone."
+        }
+      ]
+    }
+  ],
+  "srd:trait/elf-darkvision": [
+    {
+      "type": "sense",
+      "kind": "darkvision",
+      "range": 60
+    }
+  ],
+  "srd:trait/elf-elven-lineage": [
+    {
+      "type": "choice",
+      "id": "elvenLineage",
+      "name": "Elven Lineage",
+      "options": [
+        {
+          "id": "drow",
+          "name": "Drow",
+          "effects": [
+            {
+              "type": "sense",
+              "kind": "darkvision",
+              "range": 120
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/dancing-lights",
+              "mode": "known",
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ]
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/faerie-fire",
+              "mode": "alwaysPrepared",
+              "when": {
+                "characterLevel": 3
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/faerie-fire",
+              "mode": "perLongRest",
+              "uses": 1,
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ],
+              "when": {
+                "characterLevel": 3
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/darkness",
+              "mode": "alwaysPrepared",
+              "when": {
+                "characterLevel": 5
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/darkness",
+              "mode": "perLongRest",
+              "uses": 1,
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ],
+              "when": {
+                "characterLevel": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "high-elf",
+          "name": "High Elf",
+          "effects": [
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/prestidigitation",
+              "mode": "known",
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ]
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/detect-magic",
+              "mode": "alwaysPrepared",
+              "when": {
+                "characterLevel": 3
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/detect-magic",
+              "mode": "perLongRest",
+              "uses": 1,
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ],
+              "when": {
+                "characterLevel": 3
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/misty-step",
+              "mode": "alwaysPrepared",
+              "when": {
+                "characterLevel": 5
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/misty-step",
+              "mode": "perLongRest",
+              "uses": 1,
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ],
+              "when": {
+                "characterLevel": 5
+              }
+            },
+            {
+              "type": "text",
+              "text": "After a Long Rest you can replace Prestidigitation with another Wizard cantrip."
+            }
+          ]
+        },
+        {
+          "id": "wood-elf",
+          "name": "Wood Elf",
+          "effects": [
+            {
+              "type": "speed",
+              "kind": "walk",
+              "set": 35
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/druidcraft",
+              "mode": "known",
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ]
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/longstrider",
+              "mode": "alwaysPrepared",
+              "when": {
+                "characterLevel": 3
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/longstrider",
+              "mode": "perLongRest",
+              "uses": 1,
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ],
+              "when": {
+                "characterLevel": 3
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/pass-without-trace",
+              "mode": "alwaysPrepared",
+              "when": {
+                "characterLevel": 5
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/pass-without-trace",
+              "mode": "perLongRest",
+              "uses": 1,
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ],
+              "when": {
+                "characterLevel": 5
+              }
+            }
+          ]
+        }
+      ],
+      "note": "Choose Intelligence, Wisdom or Charisma as the spellcasting ability for these spells."
+    }
+  ],
+  "srd:trait/elf-fey-ancestry": [
+    {
+      "type": "text",
+      "text": "Advantage on saving throws to avoid or end the Charmed condition."
+    }
+  ],
+  "srd:trait/elf-keen-senses": [
+    {
+      "type": "proficiency",
+      "kind": "skill",
+      "choose": {
+        "count": 1,
+        "from": [
+          "srd:skill/insight",
+          "srd:skill/perception",
+          "srd:skill/survival"
+        ]
+      }
+    }
+  ],
+  "srd:trait/elf-trance": [
+    {
+      "type": "text",
+      "text": "You don't need sleep, magic can't put you to sleep, and a Long Rest takes 4 hours of trance."
+    }
+  ],
+  "srd:trait/gnome-darkvision": [
+    {
+      "type": "sense",
+      "kind": "darkvision",
+      "range": 60
+    }
+  ],
+  "srd:trait/gnome-gnomish-cunning": [
+    {
+      "type": "advantage",
+      "on": [
+        "save:int",
+        "save:wis",
+        "save:cha"
+      ]
+    }
+  ],
+  "srd:trait/gnome-gnomish-lineage": [
+    {
+      "type": "choice",
+      "id": "gnomishLineage",
+      "name": "Gnomish Lineage",
+      "from": "options:srd:trait/gnome-gnomish-lineage",
+      "note": "Choose Intelligence, Wisdom or Charisma as the spellcasting ability for these spells."
+    }
+  ],
+  "srd:option/gnome-gnomish-lineage-forest-gnome": [
+    {
+      "type": "grantSpell",
+      "spell": "srd:spell/minor-illusion",
+      "mode": "known",
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    {
+      "type": "grantSpell",
+      "spell": "srd:spell/speak-with-animals",
+      "mode": "alwaysPrepared"
+    },
+    {
+      "type": "grantSpell",
+      "spell": "srd:spell/speak-with-animals",
+      "mode": "perLongRest",
+      "uses": "pb",
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    }
+  ],
+  "srd:option/gnome-gnomish-lineage-rock-gnome": [
+    {
+      "type": "grantSpell",
+      "spell": "srd:spell/mending",
+      "mode": "known",
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    {
+      "type": "grantSpell",
+      "spell": "srd:spell/prestidigitation",
+      "mode": "known",
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Spend 10 minutes casting Prestidigitation to make a Tiny clockwork device (up to three at once)."
+    }
+  ],
+  "srd:trait/goliath-giant-ancestry": [
+    {
+      "type": "resource",
+      "id": "giantAncestry",
+      "name": "Giant Ancestry",
+      "max": "pb",
+      "recharge": [
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "giantAncestryBoon",
+      "name": "Giant Ancestry",
+      "from": "options:srd:trait/goliath-giant-ancestry"
+    }
+  ],
+  "srd:option/goliath-giant-ancestry-clouds-jaunt-cloud-giant": [
+    {
+      "type": "action",
+      "name": "Cloud’s Jaunt",
+      "cost": "bonusAction",
+      "uses": "giantAncestry",
+      "text": "Teleport up to 30 feet to an unoccupied space you can see."
+    }
+  ],
+  "srd:option/goliath-giant-ancestry-fires-burn-fire-giant": [
+    {
+      "type": "action",
+      "name": "Fire’s Burn",
+      "cost": "free",
+      "uses": "giantAncestry",
+      "text": "On a hit that deals damage: +1d10 Fire damage."
+    }
+  ],
+  "srd:option/goliath-giant-ancestry-frosts-chill-frost-giant": [
+    {
+      "type": "action",
+      "name": "Frost’s Chill",
+      "cost": "free",
+      "uses": "giantAncestry",
+      "text": "On a hit that deals damage: +1d6 Cold damage and the target's Speed drops by 10 feet until the start of your next turn."
+    }
+  ],
+  "srd:option/goliath-giant-ancestry-hills-tumble-hill-giant": [
+    {
+      "type": "action",
+      "name": "Hill’s Tumble",
+      "cost": "free",
+      "uses": "giantAncestry",
+      "text": "On a hit that deals damage to a Large or smaller creature: it has the Prone condition."
+    }
+  ],
+  "srd:option/goliath-giant-ancestry-stones-endurance-stone-giant": [
+    {
+      "type": "action",
+      "name": "Stone’s Endurance",
+      "cost": "reaction",
+      "uses": "giantAncestry",
+      "text": "When you take damage: reduce it by 1d12 + CON."
+    }
+  ],
+  "srd:option/goliath-giant-ancestry-storms-thunder-storm-giant": [
+    {
+      "type": "action",
+      "name": "Storm’s Thunder",
+      "cost": "reaction",
+      "uses": "giantAncestry",
+      "text": "When a creature within 60 feet damages you: 1d8 Thunder damage to it."
+    }
+  ],
+  "srd:trait/goliath-large-form": [
+    {
+      "type": "resource",
+      "id": "largeForm",
+      "name": "Large Form",
+      "max": 1,
+      "recharge": [
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ],
+      "when": {
+        "characterLevel": 5
+      }
+    },
+    {
+      "type": "toggle",
+      "id": "largeFormActive",
+      "name": "Large Form",
+      "action": "bonusAction",
+      "spend": "largeForm",
+      "duration": "10 minutes",
+      "when": {
+        "characterLevel": 5
+      },
+      "effects": [
+        {
+          "type": "advantage",
+          "on": [
+            "check:str"
+          ]
+        },
+        {
+          "type": "speed",
+          "kind": "walk",
+          "bonus": 10
+        },
+        {
+          "type": "text",
+          "text": "Your size is Large."
+        }
+      ]
+    }
+  ],
+  "srd:trait/goliath-powerful-build": [
+    {
+      "type": "text",
+      "text": "Advantage on checks to end the Grappled condition; count as one size larger for carrying capacity."
+    }
+  ],
+  "srd:trait/halfling-brave": [
+    {
+      "type": "text",
+      "text": "Advantage on saving throws to avoid or end the Frightened condition."
+    }
+  ],
+  "srd:trait/halfling-halfling-nimbleness": [
+    {
+      "type": "text"
+    }
+  ],
+  "srd:trait/halfling-luck": [
+    {
+      "type": "text",
+      "text": "Reroll a 1 on the d20 of a D20 Test; use the new roll."
+    }
+  ],
+  "srd:trait/halfling-naturally-stealthy": [
+    {
+      "type": "text"
+    }
+  ],
+  "srd:trait/human-resourceful": [
+    {
+      "type": "text",
+      "text": "Gain Heroic Inspiration whenever you finish a Long Rest."
+    }
+  ],
+  "srd:trait/human-skillful": [
+    {
+      "type": "proficiency",
+      "kind": "skill",
+      "choose": {
+        "count": 1,
+        "from": "any"
+      }
+    }
+  ],
+  "srd:trait/human-versatile": [
+    {
+      "type": "feat",
+      "choose": {
+        "category": [
+          "origin"
+        ],
+        "recommended": [
+          "srd:feat/skilled"
+        ]
+      }
+    }
+  ],
+  "srd:trait/orc-adrenaline-rush": [
+    {
+      "type": "resource",
+      "id": "adrenalineRush",
+      "name": "Adrenaline Rush",
+      "max": "pb",
+      "recharge": [
+        {
+          "on": "short",
+          "amount": "all"
+        },
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "Adrenaline Rush",
+      "cost": "bonusAction",
+      "uses": "adrenalineRush",
+      "text": "Dash, and gain Temporary Hit Points equal to your Proficiency Bonus."
+    }
+  ],
+  "srd:trait/orc-darkvision": [
+    {
+      "type": "sense",
+      "kind": "darkvision",
+      "range": 120
+    }
+  ],
+  "srd:trait/orc-relentless-endurance": [
+    {
+      "type": "resource",
+      "id": "relentlessEndurance",
+      "name": "Relentless Endurance",
+      "max": 1,
+      "recharge": [
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "Relentless Endurance",
+      "cost": "free",
+      "uses": "relentlessEndurance",
+      "text": "When reduced to 0 Hit Points but not killed outright, drop to 1 instead."
+    }
+  ],
+  "srd:trait/tiefling-darkvision": [
+    {
+      "type": "sense",
+      "kind": "darkvision",
+      "range": 60
+    }
+  ],
+  "srd:trait/tiefling-fiendish-legacy": [
+    {
+      "type": "choice",
+      "id": "fiendishLegacy",
+      "name": "Fiendish Legacy",
+      "options": [
+        {
+          "id": "abyssal",
+          "name": "Abyssal",
+          "effects": [
+            {
+              "type": "resistance",
+              "damage": [
+                "poison"
+              ]
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/poison-spray",
+              "mode": "known",
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ]
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/ray-of-sickness",
+              "mode": "alwaysPrepared",
+              "when": {
+                "characterLevel": 3
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/ray-of-sickness",
+              "mode": "perLongRest",
+              "uses": 1,
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ],
+              "when": {
+                "characterLevel": 3
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/hold-person",
+              "mode": "alwaysPrepared",
+              "when": {
+                "characterLevel": 5
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/hold-person",
+              "mode": "perLongRest",
+              "uses": 1,
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ],
+              "when": {
+                "characterLevel": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "chthonic",
+          "name": "Chthonic",
+          "effects": [
+            {
+              "type": "resistance",
+              "damage": [
+                "necrotic"
+              ]
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/chill-touch",
+              "mode": "known",
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ]
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/false-life",
+              "mode": "alwaysPrepared",
+              "when": {
+                "characterLevel": 3
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/false-life",
+              "mode": "perLongRest",
+              "uses": 1,
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ],
+              "when": {
+                "characterLevel": 3
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/ray-of-enfeeblement",
+              "mode": "alwaysPrepared",
+              "when": {
+                "characterLevel": 5
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/ray-of-enfeeblement",
+              "mode": "perLongRest",
+              "uses": 1,
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ],
+              "when": {
+                "characterLevel": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "infernal",
+          "name": "Infernal",
+          "effects": [
+            {
+              "type": "resistance",
+              "damage": [
+                "fire"
+              ]
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/fire-bolt",
+              "mode": "known",
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ]
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/hellish-rebuke",
+              "mode": "alwaysPrepared",
+              "when": {
+                "characterLevel": 3
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/hellish-rebuke",
+              "mode": "perLongRest",
+              "uses": 1,
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ],
+              "when": {
+                "characterLevel": 3
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/darkness",
+              "mode": "alwaysPrepared",
+              "when": {
+                "characterLevel": 5
+              }
+            },
+            {
+              "type": "grantSpell",
+              "spell": "srd:spell/darkness",
+              "mode": "perLongRest",
+              "uses": 1,
+              "ability": [
+                "int",
+                "wis",
+                "cha"
+              ],
+              "when": {
+                "characterLevel": 5
+              }
+            }
+          ]
+        }
+      ],
+      "note": "Choose Intelligence, Wisdom or Charisma as the spellcasting ability for these spells."
+    }
+  ],
+  "srd:trait/tiefling-otherworldly-presence": [
+    {
+      "type": "grantSpell",
+      "spell": "srd:spell/thaumaturgy",
+      "mode": "known",
+      "note": "Uses your Fiendish Legacy spellcasting ability."
+    }
+  ]
+}

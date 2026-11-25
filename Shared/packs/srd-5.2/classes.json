@@ -10357,25 +10357,92 @@
     "id": "srd:feature/warlock-eldritch-invocations",
     "name": "Eldritch Invocations",
     "level": 1,
-    "text": "You have unearthed Eldritch Invocations, pieces of forbidden knowledge that imbue you with an abiding magical ability or other lessons. You gain one invocation of your choice, such as Pact of the Tome. Invocations are described in the “Eldritch Invocation Options” section later in this class’s description.\n\n*Prerequisites.* If an invocation has a prerequisite, you must meet it to learn that invocation. For example, if an invocation requires you to be a level 5+ Warlock, you can select the invocation once you reach Warlock level 5.\n\n*Replacing and Gaining Invocations.* Whenever you gain a Warlock level, you can replace one of your invocations with another one for which you qualify. You can’t replace an invocation if it’s a prerequisite for another invocation that you have.\n\nWhen you gain certain Warlock levels, you gain more invocations of your choice, as shown in the Invocations column of the Warlock Features table.\n\nYou can’t pick the same invocation more than once unless its description says otherwise."
+    "text": "You have unearthed Eldritch Invocations, pieces of forbidden knowledge that imbue you with an abiding magical ability or other lessons. You gain one invocation of your choice, such as Pact of the Tome. Invocations are described in the “Eldritch Invocation Options” section later in this class’s description.\n\n*Prerequisites.* If an invocation has a prerequisite, you must meet it to learn that invocation. For example, if an invocation requires you to be a level 5+ Warlock, you can select the invocation once you reach Warlock level 5.\n\n*Replacing and Gaining Invocations.* Whenever you gain a Warlock level, you can replace one of your invocations with another one for which you qualify. You can’t replace an invocation if it’s a prerequisite for another invocation that you have.\n\nWhen you gain certain Warlock levels, you gain more invocations of your choice, as shown in the Invocations column of the Warlock Features table.\n\nYou can’t pick the same invocation more than once unless its description says otherwise.",
+    "effects": [
+     {
+      "type": "choice",
+      "id": "invocations",
+      "name": "Eldritch Invocations",
+      "count": "col.eldritchInvocations",
+      "from": "srd:optionGroup/eldritch-invocation",
+      "change": "levelUp"
+     }
+    ]
    },
    {
     "id": "srd:feature/warlock-pact-magic",
     "name": "Pact Magic",
     "level": 1,
-    "text": "Through occult ceremony, you have formed a pact with a mysterious entity to gain magical powers. The entity is a voice in the shadows—its identity unclear—but its boon to you is concrete: the ability to cast spells. See “Spells” for the rules on spellcasting. The information below details how you use those rules with Warlock spells, which appear in the Warlock spell list later in the class’s description.\n\n*Cantrips.* You know two Warlock cantrips of your choice. *Eldritch Blast* and *Prestidigitation* are recommended. Whenever you gain a Warlock level, you can replace one of your cantrips from this feature with another Warlock cantrip of your choice.\n\nWhen you reach Warlock levels 4 and 10, you learn another Warlock cantrip of your choice, as shown in the Cantrips column of the Warlock Features table.\n\n*Spell Slots.* The Warlock Features table shows how many spell slots you have to cast your Warlock spells of levels 1–5. The table also shows the level of those slots, all of which are the same level. You regain all expended Pact Magic spell slots when you finish a Short or Long Rest.\n\nFor example, when you’re a level 5 Warlock, you have two level 3 spell slots. To cast the level 1 spell *Charm Person*, you must spend one of those slots, and you cast it as a level 3 spell.\n\n*Prepared Spells of Level 1+.* You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose two level 1 Warlock spells. *Charm Person* and *Hex* are recommended.\n\nThe number of spells on your list increases as you gain Warlock levels, as shown in the Prepared Spells column of the Warlock Features table. Whenever that number increases, choose additional Warlock spells until the number of spells on your list matches the number in the table. The chosen spells must be of a level no higher than what’s shown in the table’s Slot Level column for your level. When you reach level 6, for example, you learn a new Warlock spell, which can be of levels 1–3.\n\nIf another Warlock feature gives you spells that you always have prepared, those spells don’t count against the number of spells you can prepare with this feature, but those spells otherwise count as Warlock spells for you.\n\n*Changing Your Prepared Spells.* Whenever you gain a Warlock level, you can replace one spell on your list with another Warlock spell of an eligible level.\n\n*Spellcasting Ability.* Charisma is the spellcasting ability for your Warlock spells.\n\n*Spellcasting Focus.* You can use an Arcane Focus as a Spellcasting Focus for your Warlock spells."
+    "text": "Through occult ceremony, you have formed a pact with a mysterious entity to gain magical powers. The entity is a voice in the shadows—its identity unclear—but its boon to you is concrete: the ability to cast spells. See “Spells” for the rules on spellcasting. The information below details how you use those rules with Warlock spells, which appear in the Warlock spell list later in the class’s description.\n\n*Cantrips.* You know two Warlock cantrips of your choice. *Eldritch Blast* and *Prestidigitation* are recommended. Whenever you gain a Warlock level, you can replace one of your cantrips from this feature with another Warlock cantrip of your choice.\n\nWhen you reach Warlock levels 4 and 10, you learn another Warlock cantrip of your choice, as shown in the Cantrips column of the Warlock Features table.\n\n*Spell Slots.* The Warlock Features table shows how many spell slots you have to cast your Warlock spells of levels 1–5. The table also shows the level of those slots, all of which are the same level. You regain all expended Pact Magic spell slots when you finish a Short or Long Rest.\n\nFor example, when you’re a level 5 Warlock, you have two level 3 spell slots. To cast the level 1 spell *Charm Person*, you must spend one of those slots, and you cast it as a level 3 spell.\n\n*Prepared Spells of Level 1+.* You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose two level 1 Warlock spells. *Charm Person* and *Hex* are recommended.\n\nThe number of spells on your list increases as you gain Warlock levels, as shown in the Prepared Spells column of the Warlock Features table. Whenever that number increases, choose additional Warlock spells until the number of spells on your list matches the number in the table. The chosen spells must be of a level no higher than what’s shown in the table’s Slot Level column for your level. When you reach level 6, for example, you learn a new Warlock spell, which can be of levels 1–3.\n\nIf another Warlock feature gives you spells that you always have prepared, those spells don’t count against the number of spells you can prepare with this feature, but those spells otherwise count as Warlock spells for you.\n\n*Changing Your Prepared Spells.* Whenever you gain a Warlock level, you can replace one spell on your list with another Warlock spell of an eligible level.\n\n*Spellcasting Ability.* Charisma is the spellcasting ability for your Warlock spells.\n\n*Spellcasting Focus.* You can use an Arcane Focus as a Spellcasting Focus for your Warlock spells.",
+    "effects": [
+     {
+      "type": "spellcasting",
+      "ability": "cha",
+      "progression": "pact",
+      "list": "srd:class/warlock",
+      "cantrips": "col.cantrips",
+      "prepared": "col.preparedSpells",
+      "changePrepared": "levelUp",
+      "focus": [
+       "srd:item/arcane-focus"
+      ]
+     },
+     {
+      "type": "resource",
+      "id": "pactSlots",
+      "name": "Pact Magic slots",
+      "max": "col.pactSlots",
+      "recharge": [
+       {
+        "on": "short",
+        "amount": "all"
+       },
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ],
+      "note": "All of level col.pactSlotLevel."
+     }
+    ]
    },
    {
     "id": "srd:feature/warlock-magical-cunning",
     "name": "Magical Cunning",
     "level": 2,
-    "text": "You can perform an esoteric rite for 1 minute. At the end of it, you regain expended Pact Magic spell slots but no more than a number equal to half your maximum (round up). Once you use this feature, you can’t do so again until you finish a Long Rest."
+    "text": "You can perform an esoteric rite for 1 minute. At the end of it, you regain expended Pact Magic spell slots but no more than a number equal to half your maximum (round up). Once you use this feature, you can’t do so again until you finish a Long Rest.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "magicalCunning",
+      "name": "Magical Cunning",
+      "max": 1,
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ]
+     },
+     {
+      "type": "action",
+      "name": "Magical Cunning",
+      "cost": "none",
+      "uses": "magicalCunning",
+      "text": "A 1-minute rite: regain up to half your Pact Magic slots (round up); all of them from level 20."
+     }
+    ]
    },
    {
     "id": "srd:feature/warlock-warlock-subclass",
     "name": "Warlock Subclass",
     "level": 3,
-    "text": "You gain a Warlock subclass of your choice. The Fiend Patron subclass is detailed after this class’s description. A subclass is a specialization that grants you features at certain Warlock levels. For the rest of your career, you gain each of your subclass’s features that are of your Warlock level or lower."
+    "text": "You gain a Warlock subclass of your choice. The Fiend Patron subclass is detailed after this class’s description. A subclass is a specialization that grants you features at certain Warlock levels. For the rest of your career, you gain each of your subclass’s features that are of your Warlock level or lower.",
+    "effects": [
+     {
+      "type": "subclass"
+     }
+    ]
    },
    {
     "id": "srd:feature/warlock-ability-score-improvement",
@@ -10387,13 +10454,41 @@
      8,
      12,
      16
+    ],
+    "effects": [
+     {
+      "type": "feat",
+      "choose": {
+       "default": "srd:feat/ability-score-improvement"
+      },
+      "atLevels": [
+       4,
+       8,
+       12,
+       16
+      ]
+     }
     ]
    },
    {
     "id": "srd:feature/warlock-contact-patron",
     "name": "Contact Patron",
     "level": 9,
-    "text": "In the past, you usually contacted your patron through intermediaries. Now you can communicate directly; you always have the *Contact Other Plane* spell prepared. With this feature, you can cast the spell without expending a spell slot to contact your patron, and you automatically succeed on the spell’s saving throw.\n\nOnce you cast the spell with this feature, you can’t do so in this way again until you finish a Long Rest."
+    "text": "In the past, you usually contacted your patron through intermediaries. Now you can communicate directly; you always have the *Contact Other Plane* spell prepared. With this feature, you can cast the spell without expending a spell slot to contact your patron, and you automatically succeed on the spell’s saving throw.\n\nOnce you cast the spell with this feature, you can’t do so in this way again until you finish a Long Rest.",
+    "effects": [
+     {
+      "type": "grantSpell",
+      "spell": "srd:spell/contact-other-plane",
+      "mode": "alwaysPrepared"
+     },
+     {
+      "type": "grantSpell",
+      "spell": "srd:spell/contact-other-plane",
+      "mode": "perLongRest",
+      "uses": 1,
+      "note": "Without a slot, to contact your patron; you automatically succeed on its saving throw."
+     }
+    ]
    },
    {
     "id": "srd:feature/warlock-mystic-arcanum",
@@ -10405,19 +10500,94 @@
      13,
      15,
      17
+    ],
+    "effects": [
+     {
+      "type": "grantSpell",
+      "mode": "perLongRest",
+      "uses": 1,
+      "choose": {
+       "count": 1,
+       "list": [
+        "srd:class/warlock"
+       ],
+       "level": 6
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "perLongRest",
+      "uses": 1,
+      "choose": {
+       "count": 1,
+       "list": [
+        "srd:class/warlock"
+       ],
+       "level": 7
+      },
+      "when": {
+       "classLevel": 13
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "perLongRest",
+      "uses": 1,
+      "choose": {
+       "count": 1,
+       "list": [
+        "srd:class/warlock"
+       ],
+       "level": 8
+      },
+      "when": {
+       "classLevel": 15
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "perLongRest",
+      "uses": 1,
+      "choose": {
+       "count": 1,
+       "list": [
+        "srd:class/warlock"
+       ],
+       "level": 9
+      },
+      "when": {
+       "classLevel": 17
+      }
+     }
     ]
    },
    {
     "id": "srd:feature/warlock-epic-boon",
     "name": "Epic Boon",
     "level": 19,
-    "text": "You gain an Epic Boon feat (see “Feats”) or another feat of your choice for which you qualify. Boon of Fate is recommended."
+    "text": "You gain an Epic Boon feat (see “Feats”) or another feat of your choice for which you qualify. Boon of Fate is recommended.",
+    "effects": [
+     {
+      "type": "feat",
+      "choose": {
+       "recommended": [
+        "srd:feat/boon-of-fate"
+       ]
+      }
+     }
+    ]
    },
    {
     "id": "srd:feature/warlock-eldritch-master",
     "name": "Eldritch Master",
     "level": 20,
-    "text": "When you use your Magical Cunning feature, you regain all your expended Pact Magic spell slots."
+    "text": "When you use your Magical Cunning feature, you regain all your expended Pact Magic spell slots.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "Magical Cunning restores all your Pact Magic slots."
+     }
+    ]
    }
   ],
   "intro": "As a Warlock, you gain the following class features when you reach the specified Warlock levels. These features are listed in the Warlock Features table.",
@@ -10437,168 +10607,476 @@
       "id": "srd:option/eldritch-invocation-agonizing-blast",
       "name": "Agonizing Blast",
       "prerequisite": "Level 2+ Warlock, a Warlock Cantrip That Deals Damage",
+      "requires": {
+       "classLevel": 2,
+       "cantrip": "damage"
+      },
       "repeatable": true,
-      "text": "Choose one of your known Warlock cantrips that deals damage. You can add your Charisma modifier to that spell’s damage rolls.\n\n*Repeatable.* You can gain this invocation more than once. Each time you do so, choose a different eligible cantrip."
+      "text": "Choose one of your known Warlock cantrips that deals damage. You can add your Charisma modifier to that spell’s damage rolls.\n\n*Repeatable.* You can gain this invocation more than once. Each time you do so, choose a different eligible cantrip.",
+      "effects": [
+       {
+        "type": "damageBonus",
+        "amount": "cha",
+        "attacks": "cantrip",
+        "note": "One chosen Warlock damage cantrip (repeatable for another)."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-armor-of-shadows",
       "name": "Armor of Shadows",
-      "text": "You can cast *Mage Armor* on yourself without expending a spell slot."
+      "text": "You can cast *Mage Armor* on yourself without expending a spell slot.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/mage-armor",
+        "mode": "atWill",
+        "note": "On yourself."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-ascendant-step",
       "name": "Ascendant Step",
       "prerequisite": "Level 5+ Warlock",
-      "text": "You can cast *Levitate* on yourself without expending a spell slot."
+      "requires": {
+       "classLevel": 5
+      },
+      "text": "You can cast *Levitate* on yourself without expending a spell slot.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/levitate",
+        "mode": "atWill",
+        "note": "On yourself."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-devils-sight",
       "name": "Devil’s Sight",
       "prerequisite": "Level 2+ Warlock",
-      "text": "You can see normally in Dim Light and Darkness—both magical and nonmagical—within 120 feet of yourself."
+      "requires": {
+       "classLevel": 2
+      },
+      "text": "You can see normally in Dim Light and Darkness—both magical and nonmagical—within 120 feet of yourself.",
+      "effects": [
+       {
+        "type": "text",
+        "text": "See normally in Dim Light and Darkness (magical or not) within 120 feet."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-devouring-blade",
       "name": "Devouring Blade",
       "prerequisite": "Level 12+ Warlock, Thirsting Blade Invocation",
-      "text": "The Extra Attack of your Thirsting Blade invocation confers two extra attacks rather than one."
+      "requires": {
+       "classLevel": 12,
+       "option": "srd:option/eldritch-invocation-thirsting-blade"
+      },
+      "text": "The Extra Attack of your Thirsting Blade invocation confers two extra attacks rather than one.",
+      "effects": [
+       {
+        "type": "text",
+        "text": "Thirsting Blade gives three attacks with your pact weapon."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-eldritch-mind",
       "name": "Eldritch Mind",
-      "text": "You have Advantage on Constitution saving throws that you make to maintain Concentration."
+      "text": "You have Advantage on Constitution saving throws that you make to maintain Concentration.",
+      "effects": [
+       {
+        "type": "advantage",
+        "on": [
+         "concentration"
+        ]
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-eldritch-smite",
       "name": "Eldritch Smite",
       "prerequisite": "Level 5+ Warlock, Pact of the Blade Invocation",
-      "text": "Once per turn when you hit a creature with your pact weapon, you can expend a Pact Magic spell slot to deal an extra 1d8 Force damage to the target, plus another 1d8 per level of the spell slot, and you can give the target the Prone condition if it is Huge or smaller."
+      "requires": {
+       "classLevel": 5,
+       "option": "srd:option/eldritch-invocation-pact-of-the-blade"
+      },
+      "text": "Once per turn when you hit a creature with your pact weapon, you can expend a Pact Magic spell slot to deal an extra 1d8 Force damage to the target, plus another 1d8 per level of the spell slot, and you can give the target the Prone condition if it is Huge or smaller.",
+      "effects": [
+       {
+        "type": "text",
+        "text": "Once per turn on a pact weapon hit: expend a Pact Magic slot for 1d8 + 1d8 per slot level Force damage, and Prone if Huge or smaller."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-eldritch-spear",
       "name": "Eldritch Spear",
       "prerequisite": "Level 2+ Warlock, a Warlock Cantrip That Deals Damage",
+      "requires": {
+       "classLevel": 2,
+       "cantrip": "damage"
+      },
       "repeatable": true,
-      "text": "Choose one of your known Warlock cantrips that deals damage and has a range of 10+ feet. When you cast that spell, its range increases by a number of feet equal to 30 times your Warlock level.\n\n*Repeatable.* You can gain this invocation more than once. Each time you do so, choose a different eligible cantrip."
+      "text": "Choose one of your known Warlock cantrips that deals damage and has a range of 10+ feet. When you cast that spell, its range increases by a number of feet equal to 30 times your Warlock level.\n\n*Repeatable.* You can gain this invocation more than once. Each time you do so, choose a different eligible cantrip.",
+      "effects": [
+       {
+        "type": "text",
+        "text": "One chosen Warlock damage cantrip with a range of 10+ feet gains 30 × Warlock level feet of range (repeatable)."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-fiendish-vigor",
       "name": "Fiendish Vigor",
       "prerequisite": "Level 2+ Warlock",
-      "text": "You can cast *False Life* on yourself without expending a spell slot. When you cast the spell with this feature, you don’t roll the die for the Temporary Hit Points; you automatically get the highest number on the die."
+      "requires": {
+       "classLevel": 2
+      },
+      "text": "You can cast *False Life* on yourself without expending a spell slot. When you cast the spell with this feature, you don’t roll the die for the Temporary Hit Points; you automatically get the highest number on the die.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/false-life",
+        "mode": "atWill",
+        "note": "On yourself; maximum Temporary Hit Points."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-gaze-of-two-minds",
       "name": "Gaze of Two Minds",
       "prerequisite": "Level 5+ Warlock",
-      "text": "You can use a Bonus Action to touch a willing creature and perceive through its senses until the end of your next turn. As long as the creature is on the same plane of existence as you, you can take a Bonus Action on subsequent turns to maintain this connection, extending the duration until the end of your next turn. The connection ends if you don’t maintain it in this way.\n\nWhile perceiving through the other creature’s senses, you benefit from any special senses possessed by that creature, and you can cast spells as if you were in your space or the other creature’s space if the two of you are within 60 feet of each other."
+      "requires": {
+       "classLevel": 5
+      },
+      "text": "You can use a Bonus Action to touch a willing creature and perceive through its senses until the end of your next turn. As long as the creature is on the same plane of existence as you, you can take a Bonus Action on subsequent turns to maintain this connection, extending the duration until the end of your next turn. The connection ends if you don’t maintain it in this way.\n\nWhile perceiving through the other creature’s senses, you benefit from any special senses possessed by that creature, and you can cast spells as if you were in your space or the other creature’s space if the two of you are within 60 feet of each other.",
+      "effects": [
+       {
+        "type": "action",
+        "name": "Gaze of Two Minds",
+        "cost": "bonusAction",
+        "text": "Perceive through a willing touched creature's senses until the end of your next turn."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-gift-of-the-depths",
       "name": "Gift of the Depths",
       "prerequisite": "Level 5+ Warlock",
-      "text": "You can breathe underwater, and you gain a Swim Speed equal to your Speed.\n\nYou can also cast *Water Breathing* once without expending a spell slot. You regain the ability to cast it in this way again when you finish a Long Rest."
+      "requires": {
+       "classLevel": 5
+      },
+      "text": "You can breathe underwater, and you gain a Swim Speed equal to your Speed.\n\nYou can also cast *Water Breathing* once without expending a spell slot. You regain the ability to cast it in this way again when you finish a Long Rest.",
+      "effects": [
+       {
+        "type": "speed",
+        "kind": "swim",
+        "set": "walk"
+       },
+       {
+        "type": "text",
+        "text": "You can breathe underwater."
+       },
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/water-breathing",
+        "mode": "perLongRest",
+        "uses": 1
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-gift-of-the-protectors",
       "name": "Gift of the Protectors",
       "prerequisite": "Level 9+ Warlock, Pact of the Tome Invocation",
-      "text": "A new page appears in your *Book of Shadows* when you conjure it. With your permission, a creature can take an action to write its name on that page, which can contain a number of names equal to your Charisma modifier (minimum of one name).\n\nWhen any creature whose name is on the page is reduced to 0 Hit Points but not killed outright, the creature magically drops to 1 Hit Point instead. Once this magic is triggered, no creature can benefit from it until you finish a Long Rest.\n\nAs a Magic action, you can erase a name on the page by touching it."
+      "requires": {
+       "classLevel": 9,
+       "option": "srd:option/eldritch-invocation-pact-of-the-tome"
+      },
+      "text": "A new page appears in your *Book of Shadows* when you conjure it. With your permission, a creature can take an action to write its name on that page, which can contain a number of names equal to your Charisma modifier (minimum of one name).\n\nWhen any creature whose name is on the page is reduced to 0 Hit Points but not killed outright, the creature magically drops to 1 Hit Point instead. Once this magic is triggered, no creature can benefit from it until you finish a Long Rest.\n\nAs a Magic action, you can erase a name on the page by touching it.",
+      "effects": [
+       {
+        "type": "text",
+        "text": "Up to max(1, CHA) creatures named in your Book of Shadows drop to 1 Hit Point instead of 0, once per Long Rest."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-investment-of-the-chain-master",
       "name": "Investment of the Chain Master",
       "prerequisite": "Level 5+ Warlock, Pact of the Chain Invocation",
-      "text": "When you cast *Find Familiar*, you infuse the summoned familiar with a measure of your eldritch power, granting the creature the following benefits.\n\n*Aerial or Aquatic.* The familiar gains either a Fly Speed or a Swim Speed (your choice) of 40 feet.\n\n*Quick Attack.* As a Bonus Action, you can command the familiar to take the Attack action.\n\n*Necrotic or Radiant Damage.* Whenever the familiar deals Bludgeoning, Piercing, or Slashing damage, you can make it deal Necrotic or Radiant damage instead.\n\n*Your Save DC.* If the familiar forces a creature to make a saving throw, it uses your spell save DC.\n\n*Resistance.* When the familiar takes damage, you can take a Reaction to grant it Resistance against that damage."
+      "requires": {
+       "classLevel": 5,
+       "option": "srd:option/eldritch-invocation-pact-of-the-chain"
+      },
+      "text": "When you cast *Find Familiar*, you infuse the summoned familiar with a measure of your eldritch power, granting the creature the following benefits.\n\n*Aerial or Aquatic.* The familiar gains either a Fly Speed or a Swim Speed (your choice) of 40 feet.\n\n*Quick Attack.* As a Bonus Action, you can command the familiar to take the Attack action.\n\n*Necrotic or Radiant Damage.* Whenever the familiar deals Bludgeoning, Piercing, or Slashing damage, you can make it deal Necrotic or Radiant damage instead.\n\n*Your Save DC.* If the familiar forces a creature to make a saving throw, it uses your spell save DC.\n\n*Resistance.* When the familiar takes damage, you can take a Reaction to grant it Resistance against that damage.",
+      "effects": [
+       {
+        "type": "text",
+        "text": "Your Find Familiar familiar gains a 40-foot Fly or Swim Speed, a Bonus Action Attack, your save DC, and more."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-lessons-of-the-first-ones",
       "name": "Lessons of the First Ones",
       "prerequisite": "Level 2+ Warlock",
+      "requires": {
+       "classLevel": 2
+      },
       "repeatable": true,
-      "text": "You have received knowledge from an elder entity of the multiverse, allowing you to gain one Origin feat of your choice (see “Feats”).\n\n*Repeatable.* You can gain this invocation more than once. Each time you do so, choose a different Origin feat."
+      "text": "You have received knowledge from an elder entity of the multiverse, allowing you to gain one Origin feat of your choice (see “Feats”).\n\n*Repeatable.* You can gain this invocation more than once. Each time you do so, choose a different Origin feat.",
+      "effects": [
+       {
+        "type": "feat",
+        "choose": {
+         "category": [
+          "origin"
+         ]
+        },
+        "note": "Repeatable, a different Origin feat each time."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-lifedrinker",
       "name": "Lifedrinker",
       "prerequisite": "Level 9+ Warlock, Pact of the Blade Invocation",
-      "text": "Once per turn when you hit a creature with your pact weapon, you can deal an extra 1d6 Necrotic, Psychic, or Radiant damage (your choice) to the creature, and you can expend one of your Hit Point Dice to roll it and regain a number of Hit Points equal to the roll plus your Constitution modifier (minimum of 1 Hit Point)."
+      "requires": {
+       "classLevel": 9,
+       "option": "srd:option/eldritch-invocation-pact-of-the-blade"
+      },
+      "text": "Once per turn when you hit a creature with your pact weapon, you can deal an extra 1d6 Necrotic, Psychic, or Radiant damage (your choice) to the creature, and you can expend one of your Hit Point Dice to roll it and regain a number of Hit Points equal to the roll plus your Constitution modifier (minimum of 1 Hit Point).",
+      "effects": [
+       {
+        "type": "text",
+        "text": "Once per turn on a pact weapon hit: +1d6 Necrotic, Psychic or Radiant damage; you can spend a Hit Point Die to heal."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-mask-of-many-faces",
       "name": "Mask of Many Faces",
       "prerequisite": "Level 2+ Warlock",
-      "text": "You can cast *Disguise Self* without expending a spell slot."
+      "requires": {
+       "classLevel": 2
+      },
+      "text": "You can cast *Disguise Self* without expending a spell slot.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/disguise-self",
+        "mode": "atWill"
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-master-of-myriad-forms",
       "name": "Master of Myriad Forms",
       "prerequisite": "Level 5+ Warlock",
-      "text": "You can cast *Alter Self* without expending a spell slot."
+      "requires": {
+       "classLevel": 5
+      },
+      "text": "You can cast *Alter Self* without expending a spell slot.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/alter-self",
+        "mode": "atWill"
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-misty-visions",
       "name": "Misty Visions",
       "prerequisite": "Level 2+ Warlock",
-      "text": "You can cast *Silent Image* without expending a spell slot."
+      "requires": {
+       "classLevel": 2
+      },
+      "text": "You can cast *Silent Image* without expending a spell slot.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/silent-image",
+        "mode": "atWill"
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-one-with-shadows",
       "name": "One with Shadows",
       "prerequisite": "Level 5+ Warlock",
-      "text": "While you’re in an area of Dim Light or Darkness, you can cast *Invisibility* on yourself without expending a spell slot."
+      "requires": {
+       "classLevel": 5
+      },
+      "text": "While you’re in an area of Dim Light or Darkness, you can cast *Invisibility* on yourself without expending a spell slot.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/invisibility",
+        "mode": "atWill",
+        "note": "On yourself, while in Dim Light or Darkness."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-otherworldly-leap",
       "name": "Otherworldly Leap",
       "prerequisite": "Level 2+ Warlock",
-      "text": "You can cast *Jump* on yourself without expending a spell slot."
+      "requires": {
+       "classLevel": 2
+      },
+      "text": "You can cast *Jump* on yourself without expending a spell slot.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/jump",
+        "mode": "atWill",
+        "note": "On yourself."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-pact-of-the-blade",
       "name": "Pact of the Blade",
-      "text": "As a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can’t bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.\n\nWhenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.\n\nYour bond with the weapon ends if you use this feature’s Bonus Action again, if the weapon is more than 5 feet away from you for 1 minute or more, or if you die. A conjured weapon disappears when the bond ends."
+      "text": "As a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can’t bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.\n\nWhenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.\n\nYour bond with the weapon ends if you use this feature’s Bonus Action again, if the weapon is more than 5 feet away from you for 1 minute or more, or if you die. A conjured weapon disappears when the bond ends.",
+      "effects": [
+       {
+        "type": "action",
+        "name": "Conjure pact weapon",
+        "cost": "bonusAction",
+        "text": "Conjure or bond a Simple or Martial Melee weapon: you're proficient, it's a Spellcasting Focus, you can use CHA for its attacks and damage, and it can deal Necrotic, Psychic or Radiant damage."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-pact-of-the-chain",
       "name": "Pact of the Chain",
-      "text": "You learn the *Find Familiar* spell and can cast it as a Magic action without expending a spell slot.\n\nWhen you cast the spell, you choose one of the normal forms for your familiar or one of the following special forms: **Imp, Pseudodragon, Quasit, Skeleton, Sphinx of Wonder, Sprite,** or **Venomous Snake** (see “Monsters” for the familiar’s stat block).\n\nAdditionally, when you take the Attack action, you can forgo one of your own attacks to allow your familiar to make one attack of its own with its Reaction."
+      "text": "You learn the *Find Familiar* spell and can cast it as a Magic action without expending a spell slot.\n\nWhen you cast the spell, you choose one of the normal forms for your familiar or one of the following special forms: **Imp, Pseudodragon, Quasit, Skeleton, Sphinx of Wonder, Sprite,** or **Venomous Snake** (see “Monsters” for the familiar’s stat block).\n\nAdditionally, when you take the Attack action, you can forgo one of your own attacks to allow your familiar to make one attack of its own with its Reaction.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/find-familiar",
+        "mode": "atWill",
+        "note": "As a Magic action; special forms available (Imp, Pseudodragon, Quasit, Skeleton, Sphinx of Wonder, Sprite, Venomous Snake)."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-pact-of-the-tome",
       "name": "Pact of the Tome",
-      "text": "Stitching together strands of shadow, you conjure forth a book in your hand at the end of a Short or Long Rest. This *Book of Shadows* (you determine its appearance) contains eldritch magic that only you can access, granting you the benefits below. The book disappears if you conjure another book with this feature or if you die.\n\n*Cantrips and Rituals.* When the book appears, choose three cantrips, and choose two level 1 spells that have the Ritual tag. The spells can be from any class’s spell list, and they must be spells you don’t already have prepared. While the book is on your person, you have the chosen spells prepared, and they function as Warlock spells for you.\n\n*Spellcasting Focus.* You can use the book as a Spellcasting Focus."
+      "text": "Stitching together strands of shadow, you conjure forth a book in your hand at the end of a Short or Long Rest. This *Book of Shadows* (you determine its appearance) contains eldritch magic that only you can access, granting you the benefits below. The book disappears if you conjure another book with this feature or if you die.\n\n*Cantrips and Rituals.* When the book appears, choose three cantrips, and choose two level 1 spells that have the Ritual tag. The spells can be from any class’s spell list, and they must be spells you don’t already have prepared. While the book is on your person, you have the chosen spells prepared, and they function as Warlock spells for you.\n\n*Spellcasting Focus.* You can use the book as a Spellcasting Focus.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "mode": "alwaysPrepared",
+        "choose": {
+         "count": 3,
+         "level": 0
+        },
+        "note": "From any class's list, while the Book of Shadows is on you."
+       },
+       {
+        "type": "grantSpell",
+        "mode": "alwaysPrepared",
+        "choose": {
+         "count": 2,
+         "level": 1,
+         "ritual": true
+        },
+        "note": "Ritual spells from any class's list."
+       },
+       {
+        "type": "text",
+        "text": "The Book of Shadows is a Spellcasting Focus for you."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-repelling-blast",
       "name": "Repelling Blast",
       "prerequisite": "Level 2+ Warlock, a Warlock Cantrip That Deals Damage via an Attack Roll",
+      "requires": {
+       "classLevel": 2,
+       "cantrip": "attackRoll"
+      },
       "repeatable": true,
-      "text": "Choose one of your known Warlock cantrips that requires an attack roll. When you hit a Large or smaller creature with that cantrip, you can push the creature up to 10 feet straight away from you.\n\n*Repeatable.* You can gain this invocation more than once. Each time you do so, choose a different eligible cantrip."
+      "text": "Choose one of your known Warlock cantrips that requires an attack roll. When you hit a Large or smaller creature with that cantrip, you can push the creature up to 10 feet straight away from you.\n\n*Repeatable.* You can gain this invocation more than once. Each time you do so, choose a different eligible cantrip.",
+      "effects": [
+       {
+        "type": "text",
+        "text": "One chosen Warlock attack cantrip pushes a Large or smaller target 10 feet on a hit (repeatable)."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-thirsting-blade",
       "name": "Thirsting Blade",
       "prerequisite": "Level 5+ Warlock, Pact of the Blade Invocation",
-      "text": "You gain the Extra Attack feature for your pact weapon only. With that feature, you can attack twice with the weapon instead of once when you take the Attack action on your turn."
+      "requires": {
+       "classLevel": 5,
+       "option": "srd:option/eldritch-invocation-pact-of-the-blade"
+      },
+      "text": "You gain the Extra Attack feature for your pact weapon only. With that feature, you can attack twice with the weapon instead of once when you take the Attack action on your turn.",
+      "effects": [
+       {
+        "type": "extraAttack",
+        "attacks": 2,
+        "note": "With your pact weapon only."
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-visions-of-distant-realms",
       "name": "Visions of Distant Realms",
       "prerequisite": "Level 9+ Warlock",
-      "text": "You can cast *Arcane Eye* without expending a spell slot."
+      "requires": {
+       "classLevel": 9
+      },
+      "text": "You can cast *Arcane Eye* without expending a spell slot.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/arcane-eye",
+        "mode": "atWill"
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-whispers-of-the-grave",
       "name": "Whispers of the Grave",
       "prerequisite": "Level 7+ Warlock",
-      "text": "You can cast *Speak with Dead* without expending a spell slot."
+      "requires": {
+       "classLevel": 7
+      },
+      "text": "You can cast *Speak with Dead* without expending a spell slot.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/speak-with-dead",
+        "mode": "atWill"
+       }
+      ]
      },
      {
       "id": "srd:option/eldritch-invocation-witch-sight",
       "name": "Witch Sight",
       "prerequisite": "Level 15+ Warlock",
-      "text": "You have Truesight with a range of 30 feet."
+      "requires": {
+       "classLevel": 15
+      },
+      "text": "You have Truesight with a range of 30 feet.",
+      "effects": [
+       {
+        "type": "sense",
+        "kind": "truesight",
+        "range": 30
+       }
+      ]
      }
     ]
    }
@@ -11459,31 +11937,96 @@
     "id": "srd:feature/wizard-spellcasting",
     "name": "Spellcasting",
     "level": 1,
-    "text": "As a student of arcane magic, you have learned to cast spells. See “Spells” for the rules on spellcasting. The information below details how you use those rules with Wizard spells, which appear in the Wizard spell list later in the class’s description.\n\n*Cantrips.* You know three Wizard cantrips of your choice. *Light*, *Mage Hand*, and *Ray of Frost* are recommended. Whenever you finish a Long Rest, you can replace one of your cantrips from this feature with another Wizard cantrip of your choice.\n\nWhen you reach Wizard levels 4 and 10, you learn another Wizard cantrip of your choice, as shown in the Cantrips column of the Wizard Features table.\n\n*Spellbook.* Your wizardly apprenticeship culminated in the creation of a unique book: your spellbook. It is a Tiny object that weighs 3 pounds, contains 100 pages, and can be read only by you or someone casting *Identify*. You determine the book’s appearance and materials, such as a gilt-edged tome or a collection of vellum bound with twine.\n\nThe book contains the level 1+ spells you know. It starts with six level 1 Wizard spells of your choice. *Detect Magic*, *Feather Fall*, *Mage Armor*, *Magic Missile*, *Sleep*, and *Thunderwave* are recommended.\n\nWhenever you gain a Wizard level after 1, add two Wizard spells of your choice to your spellbook. Each of these spells must be of a level for which you have spell slots, as shown in the Wizard Features table. The spells are the culmination of arcane research you do regularly.\n\n*Spell Slots.* The Wizard Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n*Prepared Spells of Level 1+.* You prepare the list of level 1+ spells that are available for you to cast with this feature. To do so, choose four spells from your spellbook. The chosen spells must be of a level for which you have spell slots.\n\nThe number of spells on your list increases as you gain Wizard levels, as shown in the Prepared Spells column of the Wizard Features table. Whenever that number increases, choose additional Wizard spells until the number of spells on your list matches the number in the table. The chosen spells must be of a level for which you have spell slots. For example, if you’re a level 3 Wizard, your list of prepared spells can include six spells of levels 1 and 2 in any combination, chosen from your spellbook.\n\nIf another Wizard feature gives you spells that you always have prepared, those spells don’t count against the number of spells you can prepare with this feature, but those spells otherwise count as Wizard spells for you.\n\n*Changing Your Prepared Spells.* Whenever you finish a Long Rest, you can change your list of prepared spells, replacing any of the spells there with spells from your spellbook.\n\n*Spellcasting Ability.* Intelligence is your spellcasting ability for your Wizard spells.\n\n*Spellcasting Focus.* You can use an Arcane Focus or your spellbook as a Spellcasting Focus for your Wizard spells."
+    "text": "As a student of arcane magic, you have learned to cast spells. See “Spells” for the rules on spellcasting. The information below details how you use those rules with Wizard spells, which appear in the Wizard spell list later in the class’s description.\n\n*Cantrips.* You know three Wizard cantrips of your choice. *Light*, *Mage Hand*, and *Ray of Frost* are recommended. Whenever you finish a Long Rest, you can replace one of your cantrips from this feature with another Wizard cantrip of your choice.\n\nWhen you reach Wizard levels 4 and 10, you learn another Wizard cantrip of your choice, as shown in the Cantrips column of the Wizard Features table.\n\n*Spellbook.* Your wizardly apprenticeship culminated in the creation of a unique book: your spellbook. It is a Tiny object that weighs 3 pounds, contains 100 pages, and can be read only by you or someone casting *Identify*. You determine the book’s appearance and materials, such as a gilt-edged tome or a collection of vellum bound with twine.\n\nThe book contains the level 1+ spells you know. It starts with six level 1 Wizard spells of your choice. *Detect Magic*, *Feather Fall*, *Mage Armor*, *Magic Missile*, *Sleep*, and *Thunderwave* are recommended.\n\nWhenever you gain a Wizard level after 1, add two Wizard spells of your choice to your spellbook. Each of these spells must be of a level for which you have spell slots, as shown in the Wizard Features table. The spells are the culmination of arcane research you do regularly.\n\n*Spell Slots.* The Wizard Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n*Prepared Spells of Level 1+.* You prepare the list of level 1+ spells that are available for you to cast with this feature. To do so, choose four spells from your spellbook. The chosen spells must be of a level for which you have spell slots.\n\nThe number of spells on your list increases as you gain Wizard levels, as shown in the Prepared Spells column of the Wizard Features table. Whenever that number increases, choose additional Wizard spells until the number of spells on your list matches the number in the table. The chosen spells must be of a level for which you have spell slots. For example, if you’re a level 3 Wizard, your list of prepared spells can include six spells of levels 1 and 2 in any combination, chosen from your spellbook.\n\nIf another Wizard feature gives you spells that you always have prepared, those spells don’t count against the number of spells you can prepare with this feature, but those spells otherwise count as Wizard spells for you.\n\n*Changing Your Prepared Spells.* Whenever you finish a Long Rest, you can change your list of prepared spells, replacing any of the spells there with spells from your spellbook.\n\n*Spellcasting Ability.* Intelligence is your spellcasting ability for your Wizard spells.\n\n*Spellcasting Focus.* You can use an Arcane Focus or your spellbook as a Spellcasting Focus for your Wizard spells.",
+    "effects": [
+     {
+      "type": "spellcasting",
+      "ability": "int",
+      "progression": "full",
+      "list": "srd:class/wizard",
+      "cantrips": "col.cantrips",
+      "prepared": "col.preparedSpells",
+      "changePrepared": "longRest",
+      "spellbook": true,
+      "focus": [
+       "srd:item/arcane-focus"
+      ],
+      "note": "Spellbook: six level 1 Wizard spells, plus two per Wizard level after 1; prepare from the book. Cantrips can be swapped on a Long Rest."
+     }
+    ]
    },
    {
     "id": "srd:feature/wizard-ritual-adept",
     "name": "Ritual Adept",
     "level": 1,
-    "text": "You can cast any spell as a Ritual if that spell has the Ritual tag and the spell is in your spellbook. You needn’t have the spell prepared, but you must read from the book to cast a spell in this way."
+    "text": "You can cast any spell as a Ritual if that spell has the Ritual tag and the spell is in your spellbook. You needn’t have the spell prepared, but you must read from the book to cast a spell in this way.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "Cast any Ritual spell in your spellbook as a Ritual without preparing it."
+     }
+    ]
    },
    {
     "id": "srd:feature/wizard-arcane-recovery",
     "name": "Arcane Recovery",
     "level": 1,
-    "text": "You can regain some of your magical energy by studying your spellbook. When you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level equal to no more than half your Wizard level (round up), and none of the slots can be level 6 or higher. For example, if you’re a level 4 Wizard, you can recover up to two levels’ worth of spell slots, regaining either one level 2 spell slot or two level 1 spell slots.\n\nOnce you use this feature, you can’t do so again until you finish a Long Rest."
+    "text": "You can regain some of your magical energy by studying your spellbook. When you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level equal to no more than half your Wizard level (round up), and none of the slots can be level 6 or higher. For example, if you’re a level 4 Wizard, you can recover up to two levels’ worth of spell slots, regaining either one level 2 spell slot or two level 1 spell slots.\n\nOnce you use this feature, you can’t do so again until you finish a Long Rest.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "arcaneRecovery",
+      "name": "Arcane Recovery",
+      "max": 1,
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ]
+     },
+     {
+      "type": "action",
+      "name": "Arcane Recovery",
+      "cost": "none",
+      "uses": "arcaneRecovery",
+      "text": "On a Short Rest, recover spell slots totalling up to half your Wizard level (round up), none of level 6+."
+     }
+    ]
    },
    {
     "id": "srd:feature/wizard-scholar",
     "name": "Scholar",
     "level": 2,
-    "text": "While studying magic, you also specialized in another field of study. Choose one of the following skills in which you have proficiency: Arcana, History, Investigation, Medicine, Nature, or Religion. You have Expertise in the chosen skill."
+    "text": "While studying magic, you also specialized in another field of study. Choose one of the following skills in which you have proficiency: Arcana, History, Investigation, Medicine, Nature, or Religion. You have Expertise in the chosen skill.",
+    "effects": [
+     {
+      "type": "expertise",
+      "choose": {
+       "count": 1,
+       "from": [
+        "srd:skill/arcana",
+        "srd:skill/history",
+        "srd:skill/investigation",
+        "srd:skill/medicine",
+        "srd:skill/nature",
+        "srd:skill/religion"
+       ]
+      },
+      "note": "One you're proficient in."
+     }
+    ]
    },
    {
     "id": "srd:feature/wizard-wizard-subclass",
     "name": "Wizard Subclass",
     "level": 3,
-    "text": "You gain a Wizard subclass of your choice. The Evoker subclass is detailed after this class’s description. A subclass is a specialization that grants you features at certain Wizard levels. For the rest of your career, you gain each of your subclass’s features that are of your Wizard level or lower.\n\n> **Expanding and Replacing a Spellbook**\n>\n> The spells you add to your spellbook as you gain levels reflect your ongoing magical research, but you might find other spells during your adventures that you can add to the book. You could discover a Wizard spell on a *Spell Scroll*, for example, and then copy it into your spellbook.\n>\n> *Copying a Spell into the Book.* When you find a level 1+ Wizard spell, you can copy it into your spellbook if it’s of a level you can prepare and if you have time to copy it. For each level of the spell, the transcription takes 2 hours and costs 50 GP. Afterward you can prepare the spell like the other spells in your spellbook.\n>\n> *Copying the Book.* You can copy a spell from your spellbook into another book. This is like copying a new spell into your spellbook but faster, since you already know how to cast the spell. You need spend only 1 hour and 10 GP for each level of the copied spell.\n>\n> If you lose your spellbook, you can use the same procedure to transcribe the Wizard spells that you have prepared into a new spellbook. Filling out the remainder of the new book requires you to find new spells to do so. For this reason, many wizards keep a backup spellbook."
+    "text": "You gain a Wizard subclass of your choice. The Evoker subclass is detailed after this class’s description. A subclass is a specialization that grants you features at certain Wizard levels. For the rest of your career, you gain each of your subclass’s features that are of your Wizard level or lower.\n\n> **Expanding and Replacing a Spellbook**\n>\n> The spells you add to your spellbook as you gain levels reflect your ongoing magical research, but you might find other spells during your adventures that you can add to the book. You could discover a Wizard spell on a *Spell Scroll*, for example, and then copy it into your spellbook.\n>\n> *Copying a Spell into the Book.* When you find a level 1+ Wizard spell, you can copy it into your spellbook if it’s of a level you can prepare and if you have time to copy it. For each level of the spell, the transcription takes 2 hours and costs 50 GP. Afterward you can prepare the spell like the other spells in your spellbook.\n>\n> *Copying the Book.* You can copy a spell from your spellbook into another book. This is like copying a new spell into your spellbook but faster, since you already know how to cast the spell. You need spend only 1 hour and 10 GP for each level of the copied spell.\n>\n> If you lose your spellbook, you can use the same procedure to transcribe the Wizard spells that you have prepared into a new spellbook. Filling out the remainder of the new book requires you to find new spells to do so. For this reason, many wizards keep a backup spellbook.",
+    "effects": [
+     {
+      "type": "subclass"
+     }
+    ]
    },
    {
     "id": "srd:feature/wizard-ability-score-improvement",
@@ -11495,31 +12038,103 @@
      8,
      12,
      16
+    ],
+    "effects": [
+     {
+      "type": "feat",
+      "choose": {
+       "default": "srd:feat/ability-score-improvement"
+      },
+      "atLevels": [
+       4,
+       8,
+       12,
+       16
+      ]
+     }
     ]
    },
    {
     "id": "srd:feature/wizard-memorize-spell",
     "name": "Memorize Spell",
     "level": 5,
-    "text": "Whenever you finish a Short Rest, you can study your spellbook and replace one of the level 1+ Wizard spells you have prepared for your Spellcasting feature with another level 1+ spell from the book."
+    "text": "Whenever you finish a Short Rest, you can study your spellbook and replace one of the level 1+ Wizard spells you have prepared for your Spellcasting feature with another level 1+ spell from the book.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "On a Short Rest, swap one prepared level 1+ Wizard spell for another from your spellbook."
+     }
+    ]
    },
    {
     "id": "srd:feature/wizard-spell-mastery",
     "name": "Spell Mastery",
     "level": 18,
-    "text": "You have achieved such mastery over certain spells that you can cast them at will. Choose a level 1 and a level 2 spell in your spellbook that have a casting time of an action. You always have those spells prepared, and you can cast them at their lowest level without expending a spell slot. To cast either spell at a higher level, you must expend a spell slot.\n\nWhenever you finish a Long Rest, you can study your spellbook and replace one of those spells with an eligible spell of the same level from the book."
+    "text": "You have achieved such mastery over certain spells that you can cast them at will. Choose a level 1 and a level 2 spell in your spellbook that have a casting time of an action. You always have those spells prepared, and you can cast them at their lowest level without expending a spell slot. To cast either spell at a higher level, you must expend a spell slot.\n\nWhenever you finish a Long Rest, you can study your spellbook and replace one of those spells with an eligible spell of the same level from the book.",
+    "effects": [
+     {
+      "type": "grantSpell",
+      "mode": "atWill",
+      "choose": {
+       "count": 1,
+       "list": [
+        "srd:class/wizard"
+       ],
+       "level": 1
+      },
+      "note": "From your spellbook, casting time of an action; at its lowest level. Swap on a Long Rest."
+     },
+     {
+      "type": "grantSpell",
+      "mode": "atWill",
+      "choose": {
+       "count": 1,
+       "list": [
+        "srd:class/wizard"
+       ],
+       "level": 2
+      },
+      "note": "From your spellbook, casting time of an action; at its lowest level. Swap on a Long Rest."
+     }
+    ]
    },
    {
     "id": "srd:feature/wizard-epic-boon",
     "name": "Epic Boon",
     "level": 19,
-    "text": "You gain an Epic Boon feat (see “Feats”) or another feat of your choice for which you qualify. Boon of Spell Recall is recommended."
+    "text": "You gain an Epic Boon feat (see “Feats”) or another feat of your choice for which you qualify. Boon of Spell Recall is recommended.",
+    "effects": [
+     {
+      "type": "feat",
+      "choose": {
+       "recommended": [
+        "srd:feat/boon-of-spell-recall"
+       ]
+      }
+     }
+    ]
    },
    {
     "id": "srd:feature/wizard-signature-spells",
     "name": "Signature Spells",
     "level": 20,
-    "text": "Choose two level 3 spells in your spellbook as your signature spells. You always have these spells prepared, and you can cast each of them once at level 3 without expending a spell slot. When you do so, you can’t cast them in this way again until you finish a Short or Long Rest. To cast either spell at a higher level, you must expend a spell slot."
+    "text": "Choose two level 3 spells in your spellbook as your signature spells. You always have these spells prepared, and you can cast each of them once at level 3 without expending a spell slot. When you do so, you can’t cast them in this way again until you finish a Short or Long Rest. To cast either spell at a higher level, you must expend a spell slot.",
+    "effects": [
+     {
+      "type": "grantSpell",
+      "mode": "perShortRest",
+      "uses": 1,
+      "slotLevel": 3,
+      "choose": {
+       "count": 2,
+       "list": [
+        "srd:class/wizard"
+       ],
+       "level": 3
+      },
+      "note": "Always prepared; each once at level 3 without a slot per Short or Long Rest."
+     }
+    ]
    }
   ],
   "intro": "As a Wizard, you gain the following class features when you reach the specified Wizard levels. These features are listed in the Wizard Features table.",

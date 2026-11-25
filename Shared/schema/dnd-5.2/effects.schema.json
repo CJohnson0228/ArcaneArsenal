@@ -1460,6 +1460,10 @@
               },
               "requires": {
                 "$ref": "#/$defs/when"
+              },
+              "value": {
+                "type": "string",
+                "description": "A value other effects read as choice:<id> (a damage type for Draconic Ancestry)."
               }
             },
             "additionalProperties": false

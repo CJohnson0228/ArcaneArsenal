@@ -64,27 +64,171 @@
        ]
       ]
      }
+    ],
+    "effects": [
+     {
+      "type": "choice",
+      "id": "draconicAncestry",
+      "name": "Draconic Ancestry",
+      "options": [
+       {
+        "id": "black",
+        "name": "Black",
+        "value": "acid"
+       },
+       {
+        "id": "blue",
+        "name": "Blue",
+        "value": "lightning"
+       },
+       {
+        "id": "brass",
+        "name": "Brass",
+        "value": "fire"
+       },
+       {
+        "id": "bronze",
+        "name": "Bronze",
+        "value": "lightning"
+       },
+       {
+        "id": "copper",
+        "name": "Copper",
+        "value": "acid"
+       },
+       {
+        "id": "gold",
+        "name": "Gold",
+        "value": "fire"
+       },
+       {
+        "id": "green",
+        "name": "Green",
+        "value": "poison"
+       },
+       {
+        "id": "red",
+        "name": "Red",
+        "value": "fire"
+       },
+       {
+        "id": "silver",
+        "name": "Silver",
+        "value": "cold"
+       },
+       {
+        "id": "white",
+        "name": "White",
+        "value": "cold"
+       }
+      ]
+     }
     ]
    },
    {
     "id": "srd:trait/dragonborn-breath-weapon",
     "name": "Breath Weapon",
-    "text": "When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in that area must make a Dexterity saving throw (DC 8 plus your Constitution modifier and Proficiency Bonus). On a failed save, a creature takes 1d10 damage of the type determined by your Draconic Ancestry trait. On a successful save, a creature takes half as much damage. This damage increases by 1d10 when you reach character levels 5 (2d10), 11 (3d10), and 17 (4d10).\n\nYou can use this Breath Weapon a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+    "text": "When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in that area must make a Dexterity saving throw (DC 8 plus your Constitution modifier and Proficiency Bonus). On a failed save, a creature takes 1d10 damage of the type determined by your Draconic Ancestry trait. On a successful save, a creature takes half as much damage. This damage increases by 1d10 when you reach character levels 5 (2d10), 11 (3d10), and 17 (4d10).\n\nYou can use this Breath Weapon a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "breathWeapon",
+      "name": "Breath Weapon",
+      "max": "pb",
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ]
+     },
+     {
+      "type": "attack",
+      "name": "Breath Weapon",
+      "kind": "save",
+      "save": "dex",
+      "dc": "8 + con + pb",
+      "uses": "breathWeapon",
+      "replacesAttack": true,
+      "damage": {
+       "dice": {
+        "byLevel": {
+         "1": "1d10",
+         "5": "2d10",
+         "11": "3d10",
+         "17": "4d10"
+        },
+        "of": "character"
+       },
+       "type": "choice:draconicAncestry"
+      },
+      "range": "15-foot Cone or 30-foot Line (5 feet wide)",
+      "note": "Half damage on a success."
+     }
+    ]
    },
    {
     "id": "srd:trait/dragonborn-damage-resistance",
     "name": "Damage Resistance",
-    "text": "You have Resistance to the damage type determined by your Draconic Ancestry trait."
+    "text": "You have Resistance to the damage type determined by your Draconic Ancestry trait.",
+    "effects": [
+     {
+      "type": "resistance",
+      "damage": "choice:draconicAncestry"
+     }
+    ]
    },
    {
     "id": "srd:trait/dragonborn-darkvision",
     "name": "Darkvision",
-    "text": "You have Darkvision with a range of 60 feet."
+    "text": "You have Darkvision with a range of 60 feet.",
+    "effects": [
+     {
+      "type": "sense",
+      "kind": "darkvision",
+      "range": 60
+     }
+    ]
    },
    {
     "id": "srd:trait/dragonborn-draconic-flight",
     "name": "Draconic Flight",
-    "text": "When you reach character level 5, you can channel draconic magic to give yourself temporary flight. As a Bonus Action, you sprout spectral wings on your back that last for 10 minutes or until you retract the wings (no action required) or have the Incapacitated condition. During that time, you have a Fly Speed equal to your Speed. Your wings appear to be made of the same energy as your Breath Weapon. Once you use this trait, you can’t use it again until you finish a Long Rest."
+    "text": "When you reach character level 5, you can channel draconic magic to give yourself temporary flight. As a Bonus Action, you sprout spectral wings on your back that last for 10 minutes or until you retract the wings (no action required) or have the Incapacitated condition. During that time, you have a Fly Speed equal to your Speed. Your wings appear to be made of the same energy as your Breath Weapon. Once you use this trait, you can’t use it again until you finish a Long Rest.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "draconicFlight",
+      "name": "Draconic Flight",
+      "max": 1,
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ],
+      "when": {
+       "characterLevel": 5
+      }
+     },
+     {
+      "type": "toggle",
+      "id": "draconicFlightActive",
+      "name": "Draconic Flight",
+      "action": "bonusAction",
+      "spend": "draconicFlight",
+      "duration": "10 minutes",
+      "when": {
+       "characterLevel": 5
+      },
+      "effects": [
+       {
+        "type": "speed",
+        "kind": "fly",
+        "set": "walk"
+       }
+      ]
+     }
+    ]
    }
   ],
   "source": {
@@ -105,22 +249,77 @@
    {
     "id": "srd:trait/dwarf-darkvision",
     "name": "Darkvision",
-    "text": "You have Darkvision with a range of 120 feet."
+    "text": "You have Darkvision with a range of 120 feet.",
+    "effects": [
+     {
+      "type": "sense",
+      "kind": "darkvision",
+      "range": 120
+     }
+    ]
    },
    {
     "id": "srd:trait/dwarf-dwarven-resilience",
     "name": "Dwarven Resilience",
-    "text": "You have Resistance to Poison damage. You also have Advantage on saving throws you make to avoid or end the Poisoned condition."
+    "text": "You have Resistance to Poison damage. You also have Advantage on saving throws you make to avoid or end the Poisoned condition.",
+    "effects": [
+     {
+      "type": "resistance",
+      "damage": [
+       "poison"
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Advantage on saving throws to avoid or end the Poisoned condition."
+     }
+    ]
    },
    {
     "id": "srd:trait/dwarf-dwarven-toughness",
     "name": "Dwarven Toughness",
-    "text": "Your Hit Point maximum increases by 1, and it increases by 1 again whenever you gain a level."
+    "text": "Your Hit Point maximum increases by 1, and it increases by 1 again whenever you gain a level.",
+    "effects": [
+     {
+      "type": "hpBonus",
+      "amount": "level"
+     }
+    ]
    },
    {
     "id": "srd:trait/dwarf-stonecunning",
     "name": "Stonecunning",
-    "text": "As a Bonus Action, you gain Tremorsense with a range of 60 feet for 10 minutes. You must be on a stone surface or touching a stone surface to use this Tremorsense. The stone can be natural or worked.\n\nYou can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+    "text": "As a Bonus Action, you gain Tremorsense with a range of 60 feet for 10 minutes. You must be on a stone surface or touching a stone surface to use this Tremorsense. The stone can be natural or worked.\n\nYou can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "stonecunning",
+      "name": "Stonecunning",
+      "max": "pb",
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ]
+     },
+     {
+      "type": "toggle",
+      "id": "stonecunningActive",
+      "name": "Stonecunning",
+      "action": "bonusAction",
+      "spend": "stonecunning",
+      "duration": "10 minutes",
+      "effects": [
+       {
+        "type": "sense",
+        "kind": "tremorsense",
+        "range": 60,
+        "note": "While on or touching stone."
+       }
+      ]
+     }
+    ]
    }
   ],
   "source": {
@@ -141,7 +340,14 @@
    {
     "id": "srd:trait/elf-darkvision",
     "name": "Darkvision",
-    "text": "You have Darkvision with a range of 60 feet."
+    "text": "You have Darkvision with a range of 60 feet.",
+    "effects": [
+     {
+      "type": "sense",
+      "kind": "darkvision",
+      "range": 60
+     }
+    ]
    },
    {
     "id": "srd:trait/elf-elven-lineage",
@@ -177,22 +383,252 @@
        ]
       ]
      }
+    ],
+    "effects": [
+     {
+      "type": "choice",
+      "id": "elvenLineage",
+      "name": "Elven Lineage",
+      "options": [
+       {
+        "id": "drow",
+        "name": "Drow",
+        "effects": [
+         {
+          "type": "sense",
+          "kind": "darkvision",
+          "range": 120
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/dancing-lights",
+          "mode": "known",
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ]
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/faerie-fire",
+          "mode": "alwaysPrepared",
+          "when": {
+           "characterLevel": 3
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/faerie-fire",
+          "mode": "perLongRest",
+          "uses": 1,
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ],
+          "when": {
+           "characterLevel": 3
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/darkness",
+          "mode": "alwaysPrepared",
+          "when": {
+           "characterLevel": 5
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/darkness",
+          "mode": "perLongRest",
+          "uses": 1,
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ],
+          "when": {
+           "characterLevel": 5
+          }
+         }
+        ]
+       },
+       {
+        "id": "high-elf",
+        "name": "High Elf",
+        "effects": [
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/prestidigitation",
+          "mode": "known",
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ]
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/detect-magic",
+          "mode": "alwaysPrepared",
+          "when": {
+           "characterLevel": 3
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/detect-magic",
+          "mode": "perLongRest",
+          "uses": 1,
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ],
+          "when": {
+           "characterLevel": 3
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/misty-step",
+          "mode": "alwaysPrepared",
+          "when": {
+           "characterLevel": 5
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/misty-step",
+          "mode": "perLongRest",
+          "uses": 1,
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ],
+          "when": {
+           "characterLevel": 5
+          }
+         },
+         {
+          "type": "text",
+          "text": "After a Long Rest you can replace Prestidigitation with another Wizard cantrip."
+         }
+        ]
+       },
+       {
+        "id": "wood-elf",
+        "name": "Wood Elf",
+        "effects": [
+         {
+          "type": "speed",
+          "kind": "walk",
+          "set": 35
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/druidcraft",
+          "mode": "known",
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ]
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/longstrider",
+          "mode": "alwaysPrepared",
+          "when": {
+           "characterLevel": 3
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/longstrider",
+          "mode": "perLongRest",
+          "uses": 1,
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ],
+          "when": {
+           "characterLevel": 3
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/pass-without-trace",
+          "mode": "alwaysPrepared",
+          "when": {
+           "characterLevel": 5
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/pass-without-trace",
+          "mode": "perLongRest",
+          "uses": 1,
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ],
+          "when": {
+           "characterLevel": 5
+          }
+         }
+        ]
+       }
+      ],
+      "note": "Choose Intelligence, Wisdom or Charisma as the spellcasting ability for these spells."
+     }
     ]
    },
    {
     "id": "srd:trait/elf-fey-ancestry",
     "name": "Fey Ancestry",
-    "text": "You have Advantage on saving throws you make to avoid or end the Charmed condition."
+    "text": "You have Advantage on saving throws you make to avoid or end the Charmed condition.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "Advantage on saving throws to avoid or end the Charmed condition."
+     }
+    ]
    },
    {
     "id": "srd:trait/elf-keen-senses",
     "name": "Keen Senses",
-    "text": "You have proficiency in the Insight, Perception, or Survival skill."
+    "text": "You have proficiency in the Insight, Perception, or Survival skill.",
+    "effects": [
+     {
+      "type": "proficiency",
+      "kind": "skill",
+      "choose": {
+       "count": 1,
+       "from": [
+        "srd:skill/insight",
+        "srd:skill/perception",
+        "srd:skill/survival"
+       ]
+      }
+     }
+    ]
    },
    {
     "id": "srd:trait/elf-trance",
     "name": "Trance",
-    "text": "You don’t need to sleep, and magic can’t put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trancelike meditation, during which you retain consciousness."
+    "text": "You don’t need to sleep, and magic can’t put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trancelike meditation, during which you retain consciousness.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "You don't need sleep, magic can't put you to sleep, and a Long Rest takes 4 hours of trance."
+     }
+    ]
    }
   ],
   "source": {
@@ -213,12 +649,29 @@
    {
     "id": "srd:trait/gnome-darkvision",
     "name": "Darkvision",
-    "text": "You have Darkvision with a range of 60 feet."
+    "text": "You have Darkvision with a range of 60 feet.",
+    "effects": [
+     {
+      "type": "sense",
+      "kind": "darkvision",
+      "range": 60
+     }
+    ]
    },
    {
     "id": "srd:trait/gnome-gnomish-cunning",
     "name": "Gnomish Cunning",
-    "text": "You have Advantage on Intelligence, Wisdom, and Charisma saving throws."
+    "text": "You have Advantage on Intelligence, Wisdom, and Charisma saving throws.",
+    "effects": [
+     {
+      "type": "advantage",
+      "on": [
+       "save:int",
+       "save:wis",
+       "save:cha"
+      ]
+     }
+    ]
    },
    {
     "id": "srd:trait/gnome-gnomish-lineage",
@@ -228,12 +681,75 @@
      {
       "id": "srd:option/gnome-gnomish-lineage-forest-gnome",
       "name": "Forest Gnome",
-      "text": "You know the *Minor Illusion* cantrip. You also always have the *Speak with Animals* spell prepared. You can cast it without a spell slot a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest. You can also use any spell slots you have to cast the spell."
+      "text": "You know the *Minor Illusion* cantrip. You also always have the *Speak with Animals* spell prepared. You can cast it without a spell slot a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest. You can also use any spell slots you have to cast the spell.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/minor-illusion",
+        "mode": "known",
+        "ability": [
+         "int",
+         "wis",
+         "cha"
+        ]
+       },
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/speak-with-animals",
+        "mode": "alwaysPrepared"
+       },
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/speak-with-animals",
+        "mode": "perLongRest",
+        "uses": "pb",
+        "ability": [
+         "int",
+         "wis",
+         "cha"
+        ]
+       }
+      ]
      },
      {
       "id": "srd:option/gnome-gnomish-lineage-rock-gnome",
       "name": "Rock Gnome",
-      "text": "You know the *Mending* and *Prestidigitation* cantrips. In addition, you can spend 10 minutes casting *Prestidigitation* to create a Tiny clockwork device (AC 5, 1 HP), such as a toy, fire starter, or music box. When you create the device, you determine its function by choosing one effect from *Prestidigitation*; the device produces that effect whenever you or another creature takes a Bonus Action to activate it with a touch. If the chosen effect has options within it, you choose one of those options for the device when you create it. For example, if you choose the spell’s ignite-extinguish effect, you determine whether the device ignites or extinguishes fire; the device doesn’t do both. You can have three such devices in existence at a time, and each falls apart 8 hours after its creation or when you dismantle it with a touch as a Utilize action."
+      "text": "You know the *Mending* and *Prestidigitation* cantrips. In addition, you can spend 10 minutes casting *Prestidigitation* to create a Tiny clockwork device (AC 5, 1 HP), such as a toy, fire starter, or music box. When you create the device, you determine its function by choosing one effect from *Prestidigitation*; the device produces that effect whenever you or another creature takes a Bonus Action to activate it with a touch. If the chosen effect has options within it, you choose one of those options for the device when you create it. For example, if you choose the spell’s ignite-extinguish effect, you determine whether the device ignites or extinguishes fire; the device doesn’t do both. You can have three such devices in existence at a time, and each falls apart 8 hours after its creation or when you dismantle it with a touch as a Utilize action.",
+      "effects": [
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/mending",
+        "mode": "known",
+        "ability": [
+         "int",
+         "wis",
+         "cha"
+        ]
+       },
+       {
+        "type": "grantSpell",
+        "spell": "srd:spell/prestidigitation",
+        "mode": "known",
+        "ability": [
+         "int",
+         "wis",
+         "cha"
+        ]
+       },
+       {
+        "type": "text",
+        "text": "Spend 10 minutes casting Prestidigitation to make a Tiny clockwork device (up to three at once)."
+       }
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "type": "choice",
+      "id": "gnomishLineage",
+      "name": "Gnomish Lineage",
+      "from": "options:srd:trait/gnome-gnomish-lineage",
+      "note": "Choose Intelligence, Wisdom or Charisma as the spellcasting ability for these spells."
      }
     ]
    }
@@ -261,44 +777,169 @@
      {
       "id": "srd:option/goliath-giant-ancestry-clouds-jaunt-cloud-giant",
       "name": "Cloud’s Jaunt (Cloud Giant)",
-      "text": "As a Bonus Action, you magically teleport up to 30 feet to an unoccupied space you can see."
+      "text": "As a Bonus Action, you magically teleport up to 30 feet to an unoccupied space you can see.",
+      "effects": [
+       {
+        "type": "action",
+        "name": "Cloud’s Jaunt",
+        "cost": "bonusAction",
+        "uses": "giantAncestry",
+        "text": "Teleport up to 30 feet to an unoccupied space you can see."
+       }
+      ]
      },
      {
       "id": "srd:option/goliath-giant-ancestry-fires-burn-fire-giant",
       "name": "Fire’s Burn (Fire Giant)",
-      "text": "When you hit a target with an attack roll and deal damage to it, you can also deal 1d10 Fire damage to that target."
+      "text": "When you hit a target with an attack roll and deal damage to it, you can also deal 1d10 Fire damage to that target.",
+      "effects": [
+       {
+        "type": "action",
+        "name": "Fire’s Burn",
+        "cost": "free",
+        "uses": "giantAncestry",
+        "text": "On a hit that deals damage: +1d10 Fire damage."
+       }
+      ]
      },
      {
       "id": "srd:option/goliath-giant-ancestry-frosts-chill-frost-giant",
       "name": "Frost’s Chill (Frost Giant)",
-      "text": "When you hit a target with an attack roll and deal damage to it, you can also deal 1d6 Cold damage to that target and reduce its Speed by 10 feet until the start of your next turn."
+      "text": "When you hit a target with an attack roll and deal damage to it, you can also deal 1d6 Cold damage to that target and reduce its Speed by 10 feet until the start of your next turn.",
+      "effects": [
+       {
+        "type": "action",
+        "name": "Frost’s Chill",
+        "cost": "free",
+        "uses": "giantAncestry",
+        "text": "On a hit that deals damage: +1d6 Cold damage and the target's Speed drops by 10 feet until the start of your next turn."
+       }
+      ]
      },
      {
       "id": "srd:option/goliath-giant-ancestry-hills-tumble-hill-giant",
       "name": "Hill’s Tumble (Hill Giant)",
-      "text": "When you hit a Large or smaller creature with an attack roll and deal damage to it, you can give that target the Prone condition."
+      "text": "When you hit a Large or smaller creature with an attack roll and deal damage to it, you can give that target the Prone condition.",
+      "effects": [
+       {
+        "type": "action",
+        "name": "Hill’s Tumble",
+        "cost": "free",
+        "uses": "giantAncestry",
+        "text": "On a hit that deals damage to a Large or smaller creature: it has the Prone condition."
+       }
+      ]
      },
      {
       "id": "srd:option/goliath-giant-ancestry-stones-endurance-stone-giant",
       "name": "Stone’s Endurance (Stone Giant)",
-      "text": "When you take damage, you can take a Reaction to roll 1d12. Add your Constitution modifier to the number rolled and reduce the damage by that total."
+      "text": "When you take damage, you can take a Reaction to roll 1d12. Add your Constitution modifier to the number rolled and reduce the damage by that total.",
+      "effects": [
+       {
+        "type": "action",
+        "name": "Stone’s Endurance",
+        "cost": "reaction",
+        "uses": "giantAncestry",
+        "text": "When you take damage: reduce it by 1d12 + CON."
+       }
+      ]
      },
      {
       "id": "srd:option/goliath-giant-ancestry-storms-thunder-storm-giant",
       "name": "Storm’s Thunder (Storm Giant)",
-      "text": "When you take damage from a creature within 60 feet of you, you can take a Reaction to deal 1d8 Thunder damage to that creature."
+      "text": "When you take damage from a creature within 60 feet of you, you can take a Reaction to deal 1d8 Thunder damage to that creature.",
+      "effects": [
+       {
+        "type": "action",
+        "name": "Storm’s Thunder",
+        "cost": "reaction",
+        "uses": "giantAncestry",
+        "text": "When a creature within 60 feet damages you: 1d8 Thunder damage to it."
+       }
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "type": "resource",
+      "id": "giantAncestry",
+      "name": "Giant Ancestry",
+      "max": "pb",
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ]
+     },
+     {
+      "type": "choice",
+      "id": "giantAncestryBoon",
+      "name": "Giant Ancestry",
+      "from": "options:srd:trait/goliath-giant-ancestry"
      }
     ]
    },
    {
     "id": "srd:trait/goliath-large-form",
     "name": "Large Form",
-    "text": "Starting at character level 5, you can change your size to Large as a Bonus Action if you’re in a big enough space. This transformation lasts for 10 minutes or until you end it (no action required). For that duration, you have Advantage on Strength checks, and your Speed increases by 10 feet. Once you use this trait, you can’t use it again until you finish a Long Rest."
+    "text": "Starting at character level 5, you can change your size to Large as a Bonus Action if you’re in a big enough space. This transformation lasts for 10 minutes or until you end it (no action required). For that duration, you have Advantage on Strength checks, and your Speed increases by 10 feet. Once you use this trait, you can’t use it again until you finish a Long Rest.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "largeForm",
+      "name": "Large Form",
+      "max": 1,
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ],
+      "when": {
+       "characterLevel": 5
+      }
+     },
+     {
+      "type": "toggle",
+      "id": "largeFormActive",
+      "name": "Large Form",
+      "action": "bonusAction",
+      "spend": "largeForm",
+      "duration": "10 minutes",
+      "when": {
+       "characterLevel": 5
+      },
+      "effects": [
+       {
+        "type": "advantage",
+        "on": [
+         "check:str"
+        ]
+       },
+       {
+        "type": "speed",
+        "kind": "walk",
+        "bonus": 10
+       },
+       {
+        "type": "text",
+        "text": "Your size is Large."
+       }
+      ]
+     }
+    ]
    },
    {
     "id": "srd:trait/goliath-powerful-build",
     "name": "Powerful Build",
-    "text": "You have Advantage on any ability check you make to end the Grappled condition. You also count as one size larger when determining your carrying capacity."
+    "text": "You have Advantage on any ability check you make to end the Grappled condition. You also count as one size larger when determining your carrying capacity.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "Advantage on checks to end the Grappled condition; count as one size larger for carrying capacity."
+     }
+    ]
    }
   ],
   "source": {
@@ -319,22 +960,44 @@
    {
     "id": "srd:trait/halfling-brave",
     "name": "Brave",
-    "text": "You have Advantage on saving throws you make to avoid or end the Frightened condition."
+    "text": "You have Advantage on saving throws you make to avoid or end the Frightened condition.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "Advantage on saving throws to avoid or end the Frightened condition."
+     }
+    ]
    },
    {
     "id": "srd:trait/halfling-halfling-nimbleness",
     "name": "Halfling Nimbleness",
-    "text": "You can move through the space of any creature that is a size larger than you, but you can’t stop in the same space."
+    "text": "You can move through the space of any creature that is a size larger than you, but you can’t stop in the same space.",
+    "effects": [
+     {
+      "type": "text"
+     }
+    ]
    },
    {
     "id": "srd:trait/halfling-luck",
     "name": "Luck",
-    "text": "When you roll a 1 on the d20 of a D20 Test, you can reroll the die, and you must use the new roll."
+    "text": "When you roll a 1 on the d20 of a D20 Test, you can reroll the die, and you must use the new roll.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "Reroll a 1 on the d20 of a D20 Test; use the new roll."
+     }
+    ]
    },
    {
     "id": "srd:trait/halfling-naturally-stealthy",
     "name": "Naturally Stealthy",
-    "text": "You can take the Hide action even when you are obscured only by a creature that is at least one size larger than you."
+    "text": "You can take the Hide action even when you are obscured only by a creature that is at least one size larger than you.",
+    "effects": [
+     {
+      "type": "text"
+     }
+    ]
    }
   ],
   "source": {
@@ -356,17 +1019,46 @@
    {
     "id": "srd:trait/human-resourceful",
     "name": "Resourceful",
-    "text": "You gain Heroic Inspiration whenever you finish a Long Rest."
+    "text": "You gain Heroic Inspiration whenever you finish a Long Rest.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "Gain Heroic Inspiration whenever you finish a Long Rest."
+     }
+    ]
    },
    {
     "id": "srd:trait/human-skillful",
     "name": "Skillful",
-    "text": "You gain proficiency in one skill of your choice."
+    "text": "You gain proficiency in one skill of your choice.",
+    "effects": [
+     {
+      "type": "proficiency",
+      "kind": "skill",
+      "choose": {
+       "count": 1,
+       "from": "any"
+      }
+     }
+    ]
    },
    {
     "id": "srd:trait/human-versatile",
     "name": "Versatile",
-    "text": "You gain an Origin feat of your choice (see “Feats”). Skilled is recommended."
+    "text": "You gain an Origin feat of your choice (see “Feats”). Skilled is recommended.",
+    "effects": [
+     {
+      "type": "feat",
+      "choose": {
+       "category": [
+        "origin"
+       ],
+       "recommended": [
+        "srd:feat/skilled"
+       ]
+      }
+     }
+    ]
    }
   ],
   "source": {
@@ -387,17 +1079,70 @@
    {
     "id": "srd:trait/orc-adrenaline-rush",
     "name": "Adrenaline Rush",
-    "text": "You can take the Dash action as a Bonus Action. When you do so, you gain a number of Temporary Hit Points equal to your Proficiency Bonus.\n\nYou can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Short or Long Rest."
+    "text": "You can take the Dash action as a Bonus Action. When you do so, you gain a number of Temporary Hit Points equal to your Proficiency Bonus.\n\nYou can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Short or Long Rest.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "adrenalineRush",
+      "name": "Adrenaline Rush",
+      "max": "pb",
+      "recharge": [
+       {
+        "on": "short",
+        "amount": "all"
+       },
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ]
+     },
+     {
+      "type": "action",
+      "name": "Adrenaline Rush",
+      "cost": "bonusAction",
+      "uses": "adrenalineRush",
+      "text": "Dash, and gain Temporary Hit Points equal to your Proficiency Bonus."
+     }
+    ]
    },
    {
     "id": "srd:trait/orc-darkvision",
     "name": "Darkvision",
-    "text": "You have Darkvision with a range of 120 feet."
+    "text": "You have Darkvision with a range of 120 feet.",
+    "effects": [
+     {
+      "type": "sense",
+      "kind": "darkvision",
+      "range": 120
+     }
+    ]
    },
    {
     "id": "srd:trait/orc-relentless-endurance",
     "name": "Relentless Endurance",
-    "text": "When you are reduced to 0 Hit Points but not killed outright, you can drop to 1 Hit Point instead. Once you use this trait, you can’t do so again until you finish a Long Rest."
+    "text": "When you are reduced to 0 Hit Points but not killed outright, you can drop to 1 Hit Point instead. Once you use this trait, you can’t do so again until you finish a Long Rest.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "relentlessEndurance",
+      "name": "Relentless Endurance",
+      "max": 1,
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ]
+     },
+     {
+      "type": "action",
+      "name": "Relentless Endurance",
+      "cost": "free",
+      "uses": "relentlessEndurance",
+      "text": "When reduced to 0 Hit Points but not killed outright, drop to 1 instead."
+     }
+    ]
    }
   ],
   "source": {
@@ -419,7 +1164,14 @@
    {
     "id": "srd:trait/tiefling-darkvision",
     "name": "Darkvision",
-    "text": "You have Darkvision with a range of 60 feet."
+    "text": "You have Darkvision with a range of 60 feet.",
+    "effects": [
+     {
+      "type": "sense",
+      "kind": "darkvision",
+      "range": 60
+     }
+    ]
    },
    {
     "id": "srd:trait/tiefling-fiendish-legacy",
@@ -455,12 +1207,228 @@
        ]
       ]
      }
+    ],
+    "effects": [
+     {
+      "type": "choice",
+      "id": "fiendishLegacy",
+      "name": "Fiendish Legacy",
+      "options": [
+       {
+        "id": "abyssal",
+        "name": "Abyssal",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "poison"
+          ]
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/poison-spray",
+          "mode": "known",
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ]
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/ray-of-sickness",
+          "mode": "alwaysPrepared",
+          "when": {
+           "characterLevel": 3
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/ray-of-sickness",
+          "mode": "perLongRest",
+          "uses": 1,
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ],
+          "when": {
+           "characterLevel": 3
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/hold-person",
+          "mode": "alwaysPrepared",
+          "when": {
+           "characterLevel": 5
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/hold-person",
+          "mode": "perLongRest",
+          "uses": 1,
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ],
+          "when": {
+           "characterLevel": 5
+          }
+         }
+        ]
+       },
+       {
+        "id": "chthonic",
+        "name": "Chthonic",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "necrotic"
+          ]
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/chill-touch",
+          "mode": "known",
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ]
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/false-life",
+          "mode": "alwaysPrepared",
+          "when": {
+           "characterLevel": 3
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/false-life",
+          "mode": "perLongRest",
+          "uses": 1,
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ],
+          "when": {
+           "characterLevel": 3
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/ray-of-enfeeblement",
+          "mode": "alwaysPrepared",
+          "when": {
+           "characterLevel": 5
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/ray-of-enfeeblement",
+          "mode": "perLongRest",
+          "uses": 1,
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ],
+          "when": {
+           "characterLevel": 5
+          }
+         }
+        ]
+       },
+       {
+        "id": "infernal",
+        "name": "Infernal",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "fire"
+          ]
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/fire-bolt",
+          "mode": "known",
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ]
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/hellish-rebuke",
+          "mode": "alwaysPrepared",
+          "when": {
+           "characterLevel": 3
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/hellish-rebuke",
+          "mode": "perLongRest",
+          "uses": 1,
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ],
+          "when": {
+           "characterLevel": 3
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/darkness",
+          "mode": "alwaysPrepared",
+          "when": {
+           "characterLevel": 5
+          }
+         },
+         {
+          "type": "grantSpell",
+          "spell": "srd:spell/darkness",
+          "mode": "perLongRest",
+          "uses": 1,
+          "ability": [
+           "int",
+           "wis",
+           "cha"
+          ],
+          "when": {
+           "characterLevel": 5
+          }
+         }
+        ]
+       }
+      ],
+      "note": "Choose Intelligence, Wisdom or Charisma as the spellcasting ability for these spells."
+     }
     ]
    },
    {
     "id": "srd:trait/tiefling-otherworldly-presence",
     "name": "Otherworldly Presence",
-    "text": "You know the *Thaumaturgy* cantrip. When you cast it with this trait, the spell uses the same spellcasting ability you use for your Fiendish Legacy trait."
+    "text": "You know the *Thaumaturgy* cantrip. When you cast it with this trait, the spell uses the same spellcasting ability you use for your Fiendish Legacy trait.",
+    "effects": [
+     {
+      "type": "grantSpell",
+      "spell": "srd:spell/thaumaturgy",
+      "mode": "known",
+      "note": "Uses your Fiendish Legacy spellcasting ability."
+     }
+    ]
    }
   ],
   "source": {

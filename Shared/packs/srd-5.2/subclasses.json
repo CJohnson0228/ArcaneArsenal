@@ -1710,7 +1710,13 @@
     "id": "srd:feature/fiend-patron-dark-ones-blessing",
     "name": "Dark One’s Blessing",
     "level": 3,
-    "text": "When you reduce an enemy to 0 Hit Points, you gain Temporary Hit Points equal to your Charisma modifier plus your Warlock level (minimum of 1 Temporary Hit Point). You also gain this benefit if someone else reduces an enemy within 10 feet of you to 0 Hit Points."
+    "text": "When you reduce an enemy to 0 Hit Points, you gain Temporary Hit Points equal to your Charisma modifier plus your Warlock level (minimum of 1 Temporary Hit Point). You also gain this benefit if someone else reduces an enemy within 10 feet of you to 0 Hit Points.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "When you (or someone within 10 feet of you) reduce an enemy to 0 Hit Points: gain CHA + Warlock level Temporary Hit Points (minimum 1)."
+     }
+    ]
    },
    {
     "id": "srd:feature/fiend-patron-fiend-spells",
@@ -1743,25 +1749,298 @@
        ]
       ]
      }
+    ],
+    "effects": [
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/burning-hands"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/command"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/scorching-ray"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/suggestion"
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/fireball",
+      "when": {
+       "classLevel": 5
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/stinking-cloud",
+      "when": {
+       "classLevel": 5
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/fire-shield",
+      "when": {
+       "classLevel": 7
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/wall-of-fire",
+      "when": {
+       "classLevel": 7
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/geas",
+      "when": {
+       "classLevel": 9
+      }
+     },
+     {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "spell": "srd:spell/insect-plague",
+      "when": {
+       "classLevel": 9
+      }
+     }
     ]
    },
    {
     "id": "srd:feature/fiend-patron-dark-ones-own-luck",
     "name": "Dark One’s Own Luck",
     "level": 6,
-    "text": "You can call on your fiendish patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the roll but before any of the roll’s effects occur.\n\nYou can use this feature a number of times equal to your Charisma modifier (minimum of once), but you can use it no more than once per roll. You regain all expended uses when you finish a Long Rest."
+    "text": "You can call on your fiendish patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the roll but before any of the roll’s effects occur.\n\nYou can use this feature a number of times equal to your Charisma modifier (minimum of once), but you can use it no more than once per roll. You regain all expended uses when you finish a Long Rest.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "darkOnesOwnLuck",
+      "name": "Dark One’s Own Luck",
+      "max": "max(1, cha)",
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ]
+     },
+     {
+      "type": "action",
+      "name": "Dark One’s Own Luck",
+      "cost": "free",
+      "uses": "darkOnesOwnLuck",
+      "text": "Add 1d10 to an ability check or saving throw (once per roll)."
+     }
+    ]
    },
    {
     "id": "srd:feature/fiend-patron-fiendish-resilience",
     "name": "Fiendish Resilience",
     "level": 10,
-    "text": "Choose one damage type, other than Force, whenever you finish a Short or Long Rest. You have Resistance to that damage type until you choose a different one with this feature."
+    "text": "Choose one damage type, other than Force, whenever you finish a Short or Long Rest. You have Resistance to that damage type until you choose a different one with this feature.",
+    "effects": [
+     {
+      "type": "choice",
+      "id": "fiendishResilience",
+      "name": "Fiendish Resilience",
+      "change": "shortRest",
+      "options": [
+       {
+        "id": "acid",
+        "name": "Acid",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "acid"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bludgeoning",
+        "name": "Bludgeoning",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "bludgeoning"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "cold",
+        "name": "Cold",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "cold"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "fire",
+        "name": "Fire",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "fire"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "lightning",
+        "name": "Lightning",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "lightning"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "necrotic",
+        "name": "Necrotic",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "necrotic"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "piercing",
+        "name": "Piercing",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "piercing"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "poison",
+        "name": "Poison",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "poison"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "psychic",
+        "name": "Psychic",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "psychic"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "radiant",
+        "name": "Radiant",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "radiant"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "slashing",
+        "name": "Slashing",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "slashing"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "thunder",
+        "name": "Thunder",
+        "effects": [
+         {
+          "type": "resistance",
+          "damage": [
+           "thunder"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "id": "srd:feature/fiend-patron-hurl-through-hell",
     "name": "Hurl Through Hell",
     "level": 14,
-    "text": "Once per turn when you hit a creature with an attack roll, you can try to instantly transport the target through the Lower Planes. The target must succeed on a Charisma saving throw against your spell save DC, or the target disappears and hurtles through a nightmare landscape. The target takes 8d10 Psychic damage if it isn’t a Fiend, and it has the Incapacitated condition until the end of your next turn, when it returns to the space it previously occupied or the nearest unoccupied space.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a Pact Magic spell slot (no action required) to restore your use of it."
+    "text": "Once per turn when you hit a creature with an attack roll, you can try to instantly transport the target through the Lower Planes. The target must succeed on a Charisma saving throw against your spell save DC, or the target disappears and hurtles through a nightmare landscape. The target takes 8d10 Psychic damage if it isn’t a Fiend, and it has the Incapacitated condition until the end of your next turn, when it returns to the space it previously occupied or the nearest unoccupied space.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a Pact Magic spell slot (no action required) to restore your use of it.",
+    "effects": [
+     {
+      "type": "resource",
+      "id": "hurlThroughHell",
+      "name": "Hurl Through Hell",
+      "max": 1,
+      "recharge": [
+       {
+        "on": "long",
+        "amount": "all"
+       }
+      ],
+      "note": "Or restore it by expending a Pact Magic slot."
+     },
+     {
+      "type": "attack",
+      "name": "Hurl Through Hell",
+      "kind": "save",
+      "save": "cha",
+      "dc": "8 + cha + pb",
+      "uses": "hurlThroughHell",
+      "damage": {
+       "dice": "8d10",
+       "type": "psychic"
+      },
+      "note": "Once per turn on a hit. Fail: vanishes until the end of your next turn, Incapacitated; no damage to Fiends."
+     }
+    ]
    }
   ]
  },
@@ -1776,31 +2055,66 @@
     "id": "srd:feature/evoker-evocation-savant",
     "name": "Evocation Savant",
     "level": 3,
-    "text": "Choose two Wizard spells from the Evocation school, each of which must be no higher than level 2, and add them to your spellbook for free.\n\nIn addition, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Evocation school to your spellbook for free. The chosen spell must be of a level for which you have spell slots."
+    "text": "Choose two Wizard spells from the Evocation school, each of which must be no higher than level 2, and add them to your spellbook for free.\n\nIn addition, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Evocation school to your spellbook for free. The chosen spell must be of a level for which you have spell slots.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "Add two Evocation Wizard spells of level 2 or lower to your spellbook free, and one more whenever you gain a new spell slot level."
+     }
+    ]
    },
    {
     "id": "srd:feature/evoker-potent-cantrip",
     "name": "Potent Cantrip",
     "level": 3,
-    "text": "Your damaging cantrips affect even creatures that avoid the brunt of the effect. When you cast a cantrip at a creature and you miss with the attack roll or the target succeeds on a saving throw against the cantrip, the target takes half the cantrip’s damage (if any) but suffers no additional effect from the cantrip."
+    "text": "Your damaging cantrips affect even creatures that avoid the brunt of the effect. When you cast a cantrip at a creature and you miss with the attack roll or the target succeeds on a saving throw against the cantrip, the target takes half the cantrip’s damage (if any) but suffers no additional effect from the cantrip.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "A cantrip that misses or is saved against still deals half damage (no other effect)."
+     }
+    ]
    },
    {
     "id": "srd:feature/evoker-sculpt-spells",
     "name": "Sculpt Spells",
     "level": 6,
-    "text": "You can create pockets of relative safety within the effects of your evocations. When you cast an Evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 plus the spell’s level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save."
+    "text": "You can create pockets of relative safety within the effects of your evocations. When you cast an Evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 plus the spell’s level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save.",
+    "effects": [
+     {
+      "type": "text",
+      "text": "Choose 1 + the spell's level creatures to succeed on your Evocation spell's saves, taking no damage instead of half."
+     }
+    ]
    },
    {
     "id": "srd:feature/evoker-empowered-evocation",
     "name": "Empowered Evocation",
     "level": 10,
-    "text": "Whenever you cast a Wizard spell from the Evocation school, you can add your Intelligence modifier to one damage roll of that spell."
+    "text": "Whenever you cast a Wizard spell from the Evocation school, you can add your Intelligence modifier to one damage roll of that spell.",
+    "effects": [
+     {
+      "type": "damageBonus",
+      "amount": "int",
+      "attacks": "spell",
+      "note": "One damage roll of a Wizard Evocation spell."
+     }
+    ]
    },
    {
     "id": "srd:feature/evoker-overchannel",
     "name": "Overchannel",
     "level": 14,
-    "text": "You can increase the power of your spells. When you cast a Wizard spell with a spell slot of levels 1–5 that deals damage, you can deal maximum damage with that spell on the turn you cast it.\n\nThe first time you do so, you suffer no adverse effect. If you use this feature again before you finish a Long Rest, you take 2d12 Necrotic damage for each level of the spell slot immediately after you cast it. This damage ignores Resistance and Immunity.\n\nEach time you use this feature again before finishing a Long Rest, the Necrotic damage per spell level increases by 1d12."
+    "text": "You can increase the power of your spells. When you cast a Wizard spell with a spell slot of levels 1–5 that deals damage, you can deal maximum damage with that spell on the turn you cast it.\n\nThe first time you do so, you suffer no adverse effect. If you use this feature again before you finish a Long Rest, you take 2d12 Necrotic damage for each level of the spell slot immediately after you cast it. This damage ignores Resistance and Immunity.\n\nEach time you use this feature again before finishing a Long Rest, the Necrotic damage per spell level increases by 1d12.",
+    "effects": [
+     {
+      "type": "text",
+      "counter": {
+       "name": "Overchannel uses since a Long Rest"
+      },
+      "text": "Deal maximum damage with a damaging level 1–5 Wizard spell. Each use after the first before a Long Rest deals 2d12 Necrotic per slot level to you (+1d12 per further use)."
+     }
+    ]
    }
   ]
  }

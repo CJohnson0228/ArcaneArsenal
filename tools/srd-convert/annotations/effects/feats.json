@@ -1,0 +1,354 @@
+{
+  "_about": "Feat benefits.",
+  "srd:benefit/alert-initiative-proficiency": [
+    {
+      "type": "rollBonus",
+      "on": [
+        "initiative"
+      ],
+      "amount": "pb"
+    }
+  ],
+  "srd:benefit/alert-initiative-swap": [
+    {
+      "type": "text"
+    }
+  ],
+  "srd:benefit/magic-initiate-two-cantrips": [
+    {
+      "type": "grantSpell",
+      "mode": "known",
+      "choose": {
+        "count": 2,
+        "list": [
+          "srd:class/cleric",
+          "srd:class/druid",
+          "srd:class/wizard"
+        ],
+        "level": 0
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "note": "All of this feat's spells come from one chosen list."
+    }
+  ],
+  "srd:benefit/magic-initiate-level-1-spell": [
+    {
+      "type": "grantSpell",
+      "mode": "alwaysPrepared",
+      "choose": {
+        "count": 1,
+        "list": [
+          "srd:class/cleric",
+          "srd:class/druid",
+          "srd:class/wizard"
+        ],
+        "level": 1
+      }
+    },
+    {
+      "type": "text",
+      "text": "Cast it once without a spell slot per Long Rest."
+    }
+  ],
+  "srd:benefit/magic-initiate-spell-change": [
+    {
+      "type": "text"
+    }
+  ],
+  "srd:benefit/savage-attacker-benefit": [
+    {
+      "type": "text",
+      "text": "Once per turn on a weapon hit, roll the damage dice twice and use either."
+    }
+  ],
+  "srd:benefit/skilled-benefit": [
+    {
+      "type": "proficiency",
+      "kind": "skill",
+      "choose": {
+        "count": 3,
+        "from": "any"
+      },
+      "note": "Any combination of three skills or tools."
+    }
+  ],
+  "srd:benefit/ability-score-improvement-benefit": [
+    {
+      "type": "abilityScore",
+      "choose": {
+        "from": [
+          "str",
+          "dex",
+          "con",
+          "int",
+          "wis",
+          "cha"
+        ],
+        "amount": 2,
+        "split": true
+      },
+      "max": 20
+    }
+  ],
+  "srd:benefit/grappler-ability-score-increase": [
+    {
+      "type": "abilityScore",
+      "choose": {
+        "from": [
+          "str",
+          "dex"
+        ],
+        "amount": 1
+      },
+      "max": 20
+    }
+  ],
+  "srd:benefit/grappler-punch-and-grab": [
+    {
+      "type": "text"
+    }
+  ],
+  "srd:benefit/grappler-attack-advantage": [
+    {
+      "type": "text",
+      "text": "Advantage on attack rolls against a creature you're grappling."
+    }
+  ],
+  "srd:benefit/grappler-fast-wrestler": [
+    {
+      "type": "text"
+    }
+  ],
+  "srd:benefit/archery-benefit": [
+    {
+      "type": "rollBonus",
+      "on": [
+        "attack:ranged"
+      ],
+      "amount": 2
+    }
+  ],
+  "srd:benefit/defense-benefit": [
+    {
+      "type": "acBonus",
+      "amount": 1,
+      "when": {
+        "not": {
+          "armor": "none"
+        }
+      }
+    }
+  ],
+  "srd:benefit/great-weapon-fighting-benefit": [
+    {
+      "type": "text",
+      "text": "Two-handed melee damage dice of 1 or 2 count as 3 (Two-Handed or Versatile weapons)."
+    }
+  ],
+  "srd:benefit/two-weapon-fighting-benefit": [
+    {
+      "type": "text",
+      "text": "Add your ability modifier to the damage of the Light property's extra attack."
+    }
+  ],
+  "srd:benefit/boon-of-combat-prowess-ability-score-increase": [
+    {
+      "type": "abilityScore",
+      "choose": {
+        "from": [
+          "str",
+          "dex",
+          "con",
+          "int",
+          "wis",
+          "cha"
+        ],
+        "amount": 1
+      },
+      "max": 30,
+      "raiseMax": 30
+    }
+  ],
+  "srd:benefit/boon-of-combat-prowess-peerless-aim": [
+    {
+      "type": "text",
+      "text": "Turn a miss into a hit, once per round."
+    }
+  ],
+  "srd:benefit/boon-of-dimensional-travel-ability-score-increase": [
+    {
+      "type": "abilityScore",
+      "choose": {
+        "from": [
+          "str",
+          "dex",
+          "con",
+          "int",
+          "wis",
+          "cha"
+        ],
+        "amount": 1
+      },
+      "max": 30,
+      "raiseMax": 30
+    }
+  ],
+  "srd:benefit/boon-of-dimensional-travel-blink-steps": [
+    {
+      "type": "text"
+    }
+  ],
+  "srd:benefit/boon-of-fate-ability-score-increase": [
+    {
+      "type": "abilityScore",
+      "choose": {
+        "from": [
+          "str",
+          "dex",
+          "con",
+          "int",
+          "wis",
+          "cha"
+        ],
+        "amount": 1
+      },
+      "max": 30,
+      "raiseMax": 30
+    }
+  ],
+  "srd:benefit/boon-of-fate-improve-fate": [
+    {
+      "type": "resource",
+      "id": "improveFate",
+      "name": "Improve Fate",
+      "max": 1,
+      "recharge": [
+        {
+          "on": "initiative",
+          "amount": "all"
+        },
+        {
+          "on": "short",
+          "amount": "all"
+        },
+        {
+          "on": "long",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "name": "Improve Fate",
+      "cost": "free",
+      "uses": "improveFate",
+      "text": "Add or subtract 2d4 to a D20 Test by you or a creature within 60 feet."
+    }
+  ],
+  "srd:benefit/boon-of-irresistible-offense-ability-score-increase": [
+    {
+      "type": "abilityScore",
+      "choose": {
+        "from": [
+          "str",
+          "dex"
+        ],
+        "amount": 1
+      },
+      "max": 30,
+      "raiseMax": 30
+    }
+  ],
+  "srd:benefit/boon-of-irresistible-offense-overcome-defenses": [
+    {
+      "type": "text",
+      "text": "Your Bludgeoning, Piercing and Slashing damage ignores Resistance."
+    }
+  ],
+  "srd:benefit/boon-of-irresistible-offense-overwhelming-strike": [
+    {
+      "type": "text"
+    }
+  ],
+  "srd:benefit/boon-of-spell-recall-ability-score-increase": [
+    {
+      "type": "abilityScore",
+      "choose": {
+        "from": [
+          "int",
+          "wis",
+          "cha"
+        ],
+        "amount": 1
+      },
+      "max": 30,
+      "raiseMax": 30
+    }
+  ],
+  "srd:benefit/boon-of-spell-recall-free-casting": [
+    {
+      "type": "text"
+    }
+  ],
+  "srd:benefit/boon-of-the-night-spirit-ability-score-increase": [
+    {
+      "type": "abilityScore",
+      "choose": {
+        "from": [
+          "str",
+          "dex",
+          "con",
+          "int",
+          "wis",
+          "cha"
+        ],
+        "amount": 1
+      },
+      "max": 30,
+      "raiseMax": 30
+    }
+  ],
+  "srd:benefit/boon-of-the-night-spirit-merge-with-shadows": [
+    {
+      "type": "action",
+      "name": "Merge with Shadows",
+      "cost": "bonusAction",
+      "text": "In Dim Light or Darkness: Invisible until you take an action, Bonus Action or Reaction."
+    }
+  ],
+  "srd:benefit/boon-of-the-night-spirit-shadowy-form": [
+    {
+      "type": "text",
+      "text": "In Dim Light or Darkness: Resistance to all damage except Psychic and Radiant."
+    }
+  ],
+  "srd:benefit/boon-of-truesight-ability-score-increase": [
+    {
+      "type": "abilityScore",
+      "choose": {
+        "from": [
+          "str",
+          "dex",
+          "con",
+          "int",
+          "wis",
+          "cha"
+        ],
+        "amount": 1
+      },
+      "max": 30,
+      "raiseMax": 30
+    }
+  ],
+  "srd:benefit/boon-of-truesight-truesight": [
+    {
+      "type": "sense",
+      "kind": "truesight",
+      "range": 60
+    }
+  ]
+}

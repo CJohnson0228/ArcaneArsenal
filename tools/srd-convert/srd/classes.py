@@ -329,6 +329,8 @@ def option_group(owner_key: str, h: Heading, part: list[Block]) -> dict:
         while rest and isinstance(rest[0], Paragraph) and (rest[0].lead in ("Prerequisite", "Cost") or re.match(r"^(Prerequisite|Cost):", rest[0].text)):
             k, _, v = rest.pop(0).text.partition(":")
             entry[k.strip().lower()] = v.strip()
+        if "prerequisite" in entry:
+            entry["requires"] = option_prerequisite(entry["prerequisite"])
         repeat = next((b for b in rest if isinstance(b, Paragraph) and b.lead == "Repeatable"), None)
         if repeat:
             entry["repeatable"] = True
@@ -340,6 +342,23 @@ def option_group(owner_key: str, h: Heading, part: list[Block]) -> dict:
         "intro": markdown(_until_heading(part)),
         "options": options,
     }
+
+
+def option_prerequisite(text: str) -> dict:
+    """'Level 5+ Warlock, Pact of the Blade Invocation', 'a Warlock Cantrip That Deals Damage'…"""
+    out: dict = {}
+    for part in (p.strip() for p in text.split(",")):
+        if m := re.fullmatch(r"Level (\d+)\+ (\w+)", part):
+            out["classLevel"] = int(m[1])
+        elif m := re.fullmatch(r"(.+) Invocation", part):
+            out["option"] = f"srd:option/eldritch-invocation-{slug(m[1])}"
+        elif part == "a Warlock Cantrip That Deals Damage":
+            out["cantrip"] = "damage"
+        elif part == "a Warlock Cantrip That Deals Damage via an Attack Roll":
+            out["cantrip"] = "attackRoll"
+        else:
+            raise ClassError(f"unknown option prerequisite {part!r}")
+    return out
 
 
 def subclass(class_id: str, name: str, part: list[Block], errors: list[str]) -> dict:

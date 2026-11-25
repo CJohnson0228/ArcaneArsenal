@@ -1,0 +1,59 @@
+{
+  "_about": "Wizard and Evoker.",
+
+  "srd:feature/wizard-spellcasting": [
+    { "type": "spellcasting", "ability": "int", "progression": "full", "list": "srd:class/wizard",
+      "cantrips": "col.cantrips", "prepared": "col.preparedSpells", "changePrepared": "longRest", "spellbook": true,
+      "focus": ["srd:item/arcane-focus"],
+      "note": "Spellbook: six level 1 Wizard spells, plus two per Wizard level after 1; prepare from the book. Cantrips can be swapped on a Long Rest." }
+  ],
+  "srd:feature/wizard-ritual-adept": [
+    { "type": "text", "text": "Cast any Ritual spell in your spellbook as a Ritual without preparing it." }
+  ],
+  "srd:feature/wizard-arcane-recovery": [
+    { "type": "resource", "id": "arcaneRecovery", "name": "Arcane Recovery", "max": 1, "recharge": [{ "on": "long", "amount": "all" }] },
+    { "type": "action", "name": "Arcane Recovery", "cost": "none", "uses": "arcaneRecovery",
+      "text": "On a Short Rest, recover spell slots totalling up to half your Wizard level (round up), none of level 6+." }
+  ],
+  "srd:feature/wizard-scholar": [
+    { "type": "expertise", "choose": { "count": 1, "from": ["srd:skill/arcana", "srd:skill/history", "srd:skill/investigation",
+                                                         "srd:skill/medicine", "srd:skill/nature", "srd:skill/religion"] },
+      "note": "One you're proficient in." }
+  ],
+  "srd:feature/wizard-wizard-subclass": [{ "type": "subclass" }],
+  "srd:feature/wizard-ability-score-improvement": [
+    { "type": "feat", "choose": { "default": "srd:feat/ability-score-improvement" }, "atLevels": [4, 8, 12, 16] }
+  ],
+  "srd:feature/wizard-memorize-spell": [
+    { "type": "text", "text": "On a Short Rest, swap one prepared level 1+ Wizard spell for another from your spellbook." }
+  ],
+  "srd:feature/wizard-spell-mastery": [
+    { "type": "grantSpell", "mode": "atWill", "choose": { "count": 1, "list": ["srd:class/wizard"], "level": 1 },
+      "note": "From your spellbook, casting time of an action; at its lowest level. Swap on a Long Rest." },
+    { "type": "grantSpell", "mode": "atWill", "choose": { "count": 1, "list": ["srd:class/wizard"], "level": 2 },
+      "note": "From your spellbook, casting time of an action; at its lowest level. Swap on a Long Rest." }
+  ],
+  "srd:feature/wizard-epic-boon": [{ "type": "feat", "choose": { "recommended": ["srd:feat/boon-of-spell-recall"] } }],
+  "srd:feature/wizard-signature-spells": [
+    { "type": "grantSpell", "mode": "perShortRest", "uses": 1, "slotLevel": 3,
+      "choose": { "count": 2, "list": ["srd:class/wizard"], "level": 3 },
+      "note": "Always prepared; each once at level 3 without a slot per Short or Long Rest." }
+  ],
+
+  "srd:feature/evoker-evocation-savant": [
+    { "type": "text", "text": "Add two Evocation Wizard spells of level 2 or lower to your spellbook free, and one more whenever you gain a new spell slot level." }
+  ],
+  "srd:feature/evoker-potent-cantrip": [
+    { "type": "text", "text": "A cantrip that misses or is saved against still deals half damage (no other effect)." }
+  ],
+  "srd:feature/evoker-sculpt-spells": [
+    { "type": "text", "text": "Choose 1 + the spell's level creatures to succeed on your Evocation spell's saves, taking no damage instead of half." }
+  ],
+  "srd:feature/evoker-empowered-evocation": [
+    { "type": "damageBonus", "amount": "int", "attacks": "spell", "note": "One damage roll of a Wizard Evocation spell." }
+  ],
+  "srd:feature/evoker-overchannel": [
+    { "type": "text", "counter": { "name": "Overchannel uses since a Long Rest" },
+      "text": "Deal maximum damage with a damaging level 1–5 Wizard spell. Each use after the first before a Long Rest deals 2d12 Necrotic per slot level to you (+1d12 per further use)." }
+  ]
+}
